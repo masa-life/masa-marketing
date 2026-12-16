@@ -16,8 +16,8 @@ export const pressIos = {
     ).join("\n      ");
     const shots = cfg.press.screenshots
       .map(
-        (s) => `  <figure class="asset">
-    <div class="asset-art"><img src="/assets/press/${esc(s.file)}" alt="${esc(s.alt)}" width="390" height="844" decoding="async" /></div>
+        (s) => `  <figure>
+    <div class="shot"><img src="/assets/press/${esc(s.file)}" alt="${esc(s.alt)}" decoding="async" /></div>
     <figcaption>
       <p>${esc(s.alt)}</p>
       <a class="pill" href="/assets/press/${esc(s.file)}" download="${esc(s.file)}">Download PNG ↓</a>
@@ -41,7 +41,7 @@ export const pressIos = {
       </p>
     </div>
   </div>
-  <div class="assets">
+  <div class="gallery">
 ${shots}
   </div>
 </section>`,

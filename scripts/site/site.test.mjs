@@ -237,7 +237,7 @@ test("with IOS_LIVE on, the press page has the app: link, icons, screenshots and
   assert.match(app, /ct=site_press"/);
   assert.match(app, /masa-app-icon-1024\.png/);
   assert.match(app, /masa-app-icon-512\.png/);
-  assert.equal((app.match(/class="asset"/g) || []).length, 3);
+  assert.equal((app.match(/<figure>/g) || []).length, 3);
   assert.match(app, /Masa is on iPhone\./);
   assert.doesNotMatch(app, /founder/i);
 });
