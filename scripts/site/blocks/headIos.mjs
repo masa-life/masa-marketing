@@ -3,13 +3,17 @@
 // hero. The script runs before the body paints, so nothing jumps.
 // Without JavaScript, html has no data-device: the badge and web sign-up
 // both show, and the QR code (desktop only) stays hidden.
+// On a phone-width screen "Get the app" leaves the nav: beside "Open Masa"
+// it wrapped the sticky header onto a second row, and the hero badge and
+// Smart App Banner are already there.
 import { masaDevice } from "../device.mjs";
 import { indent } from "../html.mjs";
 
 const CSS = `.store-qr { display: none; }
 html[data-device="desktop"] .store-qr { display: flex; }
 html[data-device="desktop"] .hero-badge, html[data-device="other"] .hero-badge, html[data-device="other"] .store-link { display: none !important; }
-html[data-device="ios"] .hero-signup { background: transparent !important; color: #4A4E5A !important; border: 1px solid #4A4E5A; }`;
+html[data-device="ios"] .hero-signup { background: transparent !important; color: #4A4E5A !important; border: 1px solid #4A4E5A; }
+@media (max-width: 520px) { .nav-get-app { display: none !important; } }`;
 
 export const headIos = {
   render(cfg, { pad, page }) {

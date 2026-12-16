@@ -146,7 +146,7 @@ test("every App Store link carries a campaign from the allowed list", () => {
 
 test("with IOS_LIVE on: Get the app in the nav, and a badge under Charter's web sign-up", () => {
   const html = liveFixture().pages["index.html"].after;
-  assert.match(html, /class="store-link" href="https:\/\/apps\.apple\.com\/app\/id1234567890\?pt=118000&ct=site_nav"[^>]*>Get the app</);
+  assert.match(html, /class="store-link nav-get-app" href="https:\/\/apps\.apple\.com\/app\/id1234567890\?pt=118000&ct=site_nav"[^>]*>Get the app</);
   assert.match(html, /ct=site_charter"[^>]*><img src="\/assets\/app-store-badge\.svg" alt="Download Masa on the App Store"/);
   // Charter is still bought on the web: its purchase CTA never points at the store.
   assert.match(html, /href="https:\/\/app\.masa\.life\/login\?mode=signup"[^>]*>Create your account</);

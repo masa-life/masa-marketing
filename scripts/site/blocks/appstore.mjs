@@ -19,7 +19,7 @@ export const navCta = {
   render(cfg, { pad }) {
     const open = `<a href="https://app.masa.life" class="cta" style="font-size:14px; font-weight:500; color:#FAF8F5; background:#4A4E5A; padding:10px 20px; border-radius:24px;">Open Masa</a>`;
     if (!cfg.IOS_LIVE) return indent(open, pad);
-    const get = `<a class="store-link" href="${appStoreLink(cfg, "site_nav")}" style="font-size:14px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:9px 19px; border-radius:24px;">Get the app</a>`;
+    const get = `<a class="store-link nav-get-app" href="${appStoreLink(cfg, "site_nav")}" style="font-size:14px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:9px 19px; border-radius:24px;">Get the app</a>`;
     return indent(`${get}\n${open}`, pad);
   },
   launchProblems(cfg, root) {
