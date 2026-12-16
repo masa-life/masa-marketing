@@ -205,7 +205,7 @@ test("with IOS_LIVE on, the hero has the badge, web sign-up and QR, and the page
   };
   assert.equal(run(UA.iphone, 5), "ios");
   assert.equal(run(UA.mac, 0), "desktop");
-  assert.equal(run(UA.ipadMac, 5), "desktop");
+  assert.equal(run(UA.ipadMac, 5), cfg.ipadSupported ? "ios" : "desktop");
   assert.equal(run(UA.android, 5), "other");
 });
 

@@ -1,7 +1,7 @@
 {
   "IOS_LIVE": false,
   "iosLaunchDate": "January 15",
-  "ipadSupported": false,
+  "ipadSupported": true,
   "appStore": {
     "appId": "",
     "providerToken": "",
