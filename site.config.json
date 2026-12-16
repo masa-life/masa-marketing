@@ -1,0 +1,93 @@
+{
+  "IOS_LIVE": false,
+  "iosLaunchDate": "January 15",
+  "ipadSupported": true,
+  "appStore": {
+    "appId": "",
+    "providerToken": "",
+    "siteCampaigns": [
+      "site_hero",
+      "site_nav",
+      "site_charter",
+      "site_qr",
+      "site_press"
+    ],
+    "offSiteCampaigns": [
+      "flyer_clinic",
+      "ig_bio"
+    ]
+  },
+  "pricing": {
+    "note": "Pro and Life cost more on iPhone, where Apple sets the price. The web price is the best price.",
+    "plans": [
+      {
+        "id": "core",
+        "name": "Core",
+        "price": "Free",
+        "per": "forever"
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "price": "$12.99",
+        "per": "/mo",
+        "alt": "or $140/yr",
+        "detail": "14-day free trial."
+      },
+      {
+        "id": "life",
+        "name": "Life",
+        "price": "$19.99",
+        "per": "/mo",
+        "alt": "or $215/yr",
+        "detail": "Includes Guide."
+      },
+      {
+        "id": "guide",
+        "name": "Guide add-on",
+        "price": "+$9.99",
+        "per": "/mo",
+        "alt": "or +$107/yr",
+        "detail": "For Core and Pro."
+      },
+      {
+        "id": "charter",
+        "name": "Charter",
+        "price": "$299",
+        "per": "once",
+        "detail": "First 500 members.",
+        "href": "#charter",
+        "linkText": "About Charter"
+      }
+    ]
+  },
+  "testimonials": [
+    {
+      "id": "marie-resting",
+      "visible": true,
+      "quote": "Masa is like my virtual companion that doesn’t judge me. It helps me reflect on how I felt in certain situations, so I can better understand myself.",
+      "caption": "Marie S. · on a resting journey"
+    },
+    {
+      "id": "verses-checkins-journal",
+      "visible": true,
+      "quote": "I especially love the verses, emotion check-ins, and journal feature.",
+      "caption": "Masa member"
+    },
+    {
+      "id": "write-it-down",
+      "visible": true,
+      "quote": "Sometimes it’s difficult to talk about what I’m feeling with other people, so being able to write it down privately is really helpful.",
+      "caption": "Masa member"
+    }
+  ],
+  "support": {
+    "email": "hello@masa.life",
+    "memberEmail": "support@masa.life",
+    "hours": null
+  },
+  "press": {
+    "launchNote": "Masa is now on iPhone. Masa is a private app for a woman’s whole reproductive story: cycles, trying to conceive, IUI and IVF, pregnancy and postpartum, in one account whose history carries forward as her seasons change. It shows her numbers plainly, with no streaks, no confetti and no false certainty, and there are no ads in any tier. Masa Core is free. One account works in the iPhone app and on the web at app.masa.life.",
+    "screenshots": []
+  }
+}

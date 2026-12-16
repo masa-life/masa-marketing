@@ -1,0 +1,14 @@
+// Item 2 and item 13: where Charter is claimed. Charter is bought on the web
+// only, never through the App Store; once the iPhone app is live the line
+// says it carries over there.
+import { indent } from "../html.mjs";
+
+export const charterClaim = {
+  render(cfg, { pad }) {
+    const iphone = cfg.IOS_LIVE ? " It works in the iPhone app too." : "";
+    return indent(
+      `<p style="font-size:13px; color:rgba(250,248,245,0.6); margin:0 0 28px;">Charter is claimed on the web at app.masa.life while seats remain.${iphone}</p>`,
+      pad,
+    );
+  },
+};
