@@ -247,3 +247,33 @@ test("IOS_LIVE on refuses the press page without a launch note or with too few s
   assert.throws(() => renderAll({ ...live, press: { ...live.press, launchNote: null } }, root), /launchNote/);
   assert.throws(() => renderAll({ ...live, press: { ...live.press, screenshots: live.press.screenshots.slice(0, 2) } }, root), /3 to 5/);
 });
+
+test("the switch removes \"Coming to iPhone\" from every page (item 15)", () => {
+  assert.match(page("index.html"), /Coming to iPhone on/);
+  for (const [name, p] of Object.entries(liveFixture().pages)) assert.doesNotMatch(p.after, /Coming to iPhone/, name);
+});
+
+// Standing rule: no third-party scripts, fonts, images or CDNs.
+test("no page or stylesheet loads anything from another host, before or after launch", () => {
+  // Anything the browser fetches: scripts, stylesheets, icons, preloads, images, frames, CSS urls.
+  const FETCHED = /(<script[^>]+src=|<link[^>]+rel=["']?(?:stylesheet|icon|apple-touch-icon|preload|modulepreload|manifest|prefetch|preconnect|dns-prefetch)[^>]*href=|<img[^>]+src=|<source[^>]+srcset=|<iframe[^>]+src=|url\(|@import\s+)["']?((?:https?:)?\/\/[^"')\s>]*)/gi;
+  const check = (name, raw) => {
+    const text = raw.replace(/<!--[\s\S]*?-->/g, ""); // comments explain history; they fetch nothing
+    for (const m of text.matchAll(FETCHED)) {
+      if (!/^(https:)?\/\/masa\.life\//.test(m[2])) assert.fail(`${name} loads from another host: ${m[0]}`);
+    }
+    assert.doesNotMatch(text, /fonts\.googleapis|fonts\.gstatic|cdnjs|jsdelivr|unpkg|googletagmanager|google-analytics|connect\.facebook|tools\.applemarketingtools/i, name);
+  };
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "_headers"]) check(name, page(name));
+  for (const [name, p] of Object.entries(liveFixture().pages)) check(`${name} (IOS_LIVE)`, p.after);
+});
+
+test("no underlined text links in the blocks this change adds", () => {
+  const { pages } = liveFixture();
+  for (const [name, p] of Object.entries(pages)) {
+    for (const m of p.after.matchAll(/<!-- render:([a-z-]+) -->([\s\S]*?)<!-- \/render:\1 -->/g)) {
+      assert.doesNotMatch(m[2], /text-decoration:\s*underline|class="(file-link|story-link)"/, `${name} ${m[1]}`);
+    }
+  }
+  assert.match(page("support.html"), /a \{ color: #4A4E5A; text-decoration: none;/);
+});
