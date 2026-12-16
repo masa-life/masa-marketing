@@ -10,18 +10,18 @@ const card = (p) => {
     : "";
   return `  <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
     <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">${esc(p.name)}</h3>
-    <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">${esc(p.price)}</span> <span style="font-size:14px; color:#64748B;">${esc(p.per)}</span></p>${alt}${p.detail ? `\n    <p style="font-size:14px; color:#64748B; margin:0; line-height:1.5;">${esc(p.detail)}</p>` : ""}${link}
+    <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">${esc(p.price)}</span> <span style="font-size:14px; color:#4A4E5A;">${esc(p.per)}</span></p>${alt}${p.detail ? `\n    <p style="font-size:14px; color:#4A4E5A; margin:0; line-height:1.5;">${esc(p.detail)}</p>` : ""}${link}
   </li>`;
 };
 
 export const pricing = {
   render(cfg, { pad }) {
     const note = cfg.pricing.note
-      ? `\n  <p style="font-size:14px; color:#64748B; margin:28px 0 0; text-align:center;">${esc(cfg.pricing.note)}</p>`
+      ? `\n  <p style="font-size:14px; color:#4A4E5A; margin:28px 0 0; text-align:center;">${esc(cfg.pricing.note)}</p>`
       : "";
     return indent(
       `<div id="pricing" style="max-width:1160px; margin:0 auto; padding:72px 32px 0;">
-  <div style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#64748B; margin-bottom:10px; text-align:center;">Pricing</div>
+  <div style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#4A4E5A; margin-bottom:10px; text-align:center;">Pricing</div>
   <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(26px,3vw,36px); margin:0 0 36px; letter-spacing:-0.02em; color:#2f323b; text-align:center;">Plans and prices</h2>
   <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px;">
 ${cfg.pricing.plans.map(card).join("\n")}

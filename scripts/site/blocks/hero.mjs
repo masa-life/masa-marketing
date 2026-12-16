@@ -34,7 +34,7 @@ function afterLaunch(cfg) {
   <a href="#offerings" style="font-size:15px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:14px 28px; border-radius:26px;">See what Masa offers</a>
   <figure class="store-qr" style="margin:0; align-items:center; gap:12px;">
     <img src="/${QR}" alt="QR code that opens Masa on the App Store" width="88" height="88" decoding="async" />
-    <figcaption style="font-size:13px; color:#64748B; max-width:150px; line-height:1.4;">Scan with your iPhone camera to get Masa.</figcaption>
+    <figcaption style="font-size:13px; color:#4A4E5A; max-width:150px; line-height:1.4;">Scan with your iPhone camera to get Masa.</figcaption>
   </figure>
 </div>`;
 }
