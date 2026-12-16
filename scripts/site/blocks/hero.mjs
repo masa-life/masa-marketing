@@ -23,8 +23,7 @@ function beforeLaunch(cfg) {
   return `<div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
   <a href="${SIGNUP}" class="cta" style="font-size:15px; font-weight:500; color:#FAF8F5; background:#4A4E5A; padding:14px 28px; border-radius:26px;">Create your free account</a>
   <a href="#offerings" style="font-size:15px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:14px 28px; border-radius:26px;">See what Masa offers</a>
-</div>
-<p style="font-size:14px; font-weight:500; color:#4A4E5A; margin:18px 0 0;">Coming to iPhone on ${esc(cfg.iosLaunchDate)}.</p>`;
+</div>${cfg.iosLaunchDate ? `\n<p style="font-size:14px; font-weight:500; color:#4A4E5A; margin:18px 0 0;">Coming to iPhone on ${esc(cfg.iosLaunchDate)}.</p>` : ""}`;
 }
 
 function afterLaunch(cfg) {

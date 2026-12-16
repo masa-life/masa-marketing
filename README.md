@@ -32,7 +32,7 @@ the sitemap. If the host ever changes, they all change together.
   /reading list or either page's ItemList JSON-LD drift apart. Add a URL only after it
   returns 200 with no `noindex`.
 - `support.html` — the support page, served at `masa.life/support`: the App Store Connect Support
-  URL. Its contact details and crisis block come from `site.config.json`.
+  URL. Members are sent to Help in the app; its two addresses come from `site.config.json`.
 - `press.html` — the press kit, served at `masa.life/press`. The short description, logo files,
   product screenshots, founder bio, and `press@masa.life`. Screenshots and the fact file live in
   `assets/press/`. `python3 scripts/make-press-kit.py` rebuilds `assets/press/masa-press-kit.zip`
@@ -112,6 +112,13 @@ filled: `appStore.appId` and `appStore.providerToken` (Jerry, from App Store
 Connect). `support.hours` is null by choice, and /support has no crisis block
 (Bella, 15 Dec 2026).
 
+**Copies kept by hand.** The prices and Pro's "14-day free trial" copy masa-app
+`docs/specs/pricing.md`, and the trial length is really set in Paddle. When
+either changes, change `pricing.plans` here in the same week.
+
+**If the launch date slips,** change `iosLaunchDate`, or set it to `""` to
+take the "Coming to iPhone" line off the page, and re-render.
+
 ### App Store links
 
 Every App Store link is built by `appStoreLink()` in
@@ -154,7 +161,11 @@ date, because App Review can slip. Deploy authority: Bella or Jerry.
 4. Set `IOS_LIVE` to `true` (and `ipadSupported` if the build runs on
    iPad), run `node scripts/site/render.mjs` and the tests, and push to
    `master`. Render refuses the switch while anything above is missing.
-5. By hand: iPhone Safari (banner shows, badge opens the store), desktop
+5. In the same change, update what describes Masa as web-only: the JSON-LD
+   `SoftwareApplication` in `index.html` (`operatingSystem`, and a link to the
+   App Store listing now that there is one; see Structured data below),
+   `llms.txt`, and `assets/og-image.png` if the hero copy changed.
+6. By hand: iPhone Safari (banner shows, badge opens the store), desktop
    Chrome (the QR scans to the site_qr link), Android Chrome (web sign-up
    only).
 
@@ -231,6 +242,9 @@ page. The login page is not fixed here; that change belongs in masadev.
 **2026-10-28.** `/press` is the press kit. The sitemap lists 5 pages. After
 this deploys, confirm Search Console re-reads `https://masa.life/sitemap.xml`
 as 5.
+
+**2026-12-15.** `/support` is added for App Store Connect. The sitemap lists 6
+pages; after it deploys, confirm Search Console re-reads it as 6.
 
 After this deploys, Bella:
 

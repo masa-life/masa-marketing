@@ -16,7 +16,9 @@ const card = (p) => {
 
 export const pricing = {
   render(cfg, { pad }) {
-    const note = cfg.pricing.note
+    // The note compares web and iPhone prices, so it waits for the iPhone app:
+    // before launch there is no iPhone price to compare (review round 1, #1).
+    const note = cfg.IOS_LIVE && cfg.pricing.note
       ? `\n  <p style="font-size:14px; color:#4A4E5A; margin:28px 0 0; text-align:center;">${esc(cfg.pricing.note)}</p>`
       : "";
     return indent(

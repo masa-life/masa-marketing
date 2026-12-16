@@ -42,11 +42,16 @@ test("the pricing section shows each web price from the config, with no Offer ma
   assert.doesNotMatch(html.slice(html.indexOf('id="pricing"'), html.indexOf("MEMBER VOICES")), /Your data stays/);
 });
 
-test("the pricing note renders only once it is set", () => {
-  const off = BLOCKS.pricing.render(withCfg({ pricing: { ...cfg.pricing, note: null } }), { pad: "" });
-  const on = BLOCKS.pricing.render(withCfg({ pricing: { ...cfg.pricing, note: "Note <here>" } }), { pad: "" });
+test("the pricing note renders only once it is set, and only once the iPhone app is live", () => {
+  const off = BLOCKS.pricing.render(withCfg({ IOS_LIVE: true, pricing: { ...cfg.pricing, note: null } }), { pad: "" });
+  const on = BLOCKS.pricing.render(withCfg({ IOS_LIVE: true, pricing: { ...cfg.pricing, note: "Note <here>" } }), { pad: "" });
+  const early = BLOCKS.pricing.render(withCfg({ IOS_LIVE: false, pricing: { ...cfg.pricing, note: "Note" } }), { pad: "" });
   assert.ok(!off.includes("Note"));
   assert.ok(on.includes("Note &lt;here&gt;"));
+  assert.ok(!early.includes("Note"));
+  // Guide and Core cost the same on iPhone (masa-app pricing.md), so the note names only Pro and Life.
+  assert.match(cfg.pricing.note, /^Pro and Life cost more on iPhone/);
+  assert.match(liveFixture().pages["index.html"].after, /Pro and Life cost more on iPhone, where Apple sets the price\./);
 });
 
 test("testimonials: all three show by default, a hidden one is not in the HTML, none hides the section", () => {
@@ -91,10 +96,12 @@ test("before launch the hero says it is coming to iPhone, with no badge and no G
   assert.match(off, /Create your free account/);
   assert.doesNotMatch(off, /apps\.apple\.com|Google Play|app-store-badge/);
   assert.match(page("index.html"), /Coming to iPhone on January 15\./);
+  // If the date slips, clearing iosLaunchDate removes the line rather than leaving a past date.
+  assert.doesNotMatch(BLOCKS["hero-cta"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), /Coming to iPhone/);
 });
 
 // Item 9: with the switch off, no page carries anything from Batch 2.
-const IOS_MARKS = [/apps\.apple\.com/, /apple-itunes-app/, /app-store-badge/, /app-store-qr/, /Get the app/, /Already have the iPhone app/, /data-device/];
+const IOS_MARKS = [/on iPhone, where Apple|cost more on iPhone|Prices on iPhone/, /apps\.apple\.com/, /apple-itunes-app/, /app-store-badge/, /app-store-qr/, /Get the app/, /Already have the iPhone app/, /data-device/];
 test("IOS_LIVE is false, and no page carries a badge, banner meta, QR or App Store link", () => {
   assert.equal(cfg.IOS_LIVE, false);
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
