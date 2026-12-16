@@ -3,10 +3,8 @@
   masa.life/support, served at /support with no extension. App Store Connect
   needs a Support URL, and this is it.
 
-  The contact address, hours and crisis block come from site.config.json
-  (support), rendered by scripts/site/render.mjs. While one is null it is left
-  out. The crisis block never gives a US-only number: anyone, anywhere, is
-  told to call their local emergency number.
+  Member support happens in the app's Help, signed in. The addresses come
+  from site.config.json (support), rendered by scripts/site/render.mjs.
 -->
 <html lang="en">
   <head>
@@ -118,8 +116,6 @@
       .wordmark { display: flex; justify-content: space-between; width: 82px; font-family: 'Cormorant Garamond', serif; font-size: 19px; color: #4A4E5A; text-transform: uppercase; }
       .tagline { display: block; font-size: 8px; color: #64748B; letter-spacing: 0.05em; white-space: nowrap; width: 82px; margin-top: -4px; }
       .back { font-size: 14px; text-decoration: none; }
-      .crisis { margin: 48px 0 0; padding: 24px; background: #FAF8F5; border: 1px solid #D9D2C7; border-radius: 16px; }
-      .crisis h2 { margin-top: 0; }
 
       main { max-width: 720px; margin: 0 auto; padding: 72px 32px 96px; }
       .eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B; margin: 0 0 12px; }
@@ -168,9 +164,9 @@
       <h1>Support</h1>
       <!-- render:support -->
       <h2>Members</h2>
-      <p>Sign in and write to us from <a href="https://app.masa.life/help">Help in the app</a>. A person reads every message and replies by email.</p>
-      <h2>Not a member yet, or can't sign in?</h2>
-      <p>Email <a href="mailto:hello@masa.life">hello@masa.life</a>.</p>
+      <p>Sign in and write to us from <a href="https://app.masa.life/help">Help in the app</a>. A person reads every message and replies by email. Can't sign in? Email <a href="mailto:support@masa.life">support@masa.life</a> from the address on your account.</p>
+      <h2>Not a member yet?</h2>
+      <p>Questions about Masa: email <a href="mailto:hello@masa.life">hello@masa.life</a>.</p>
       <!-- /render:support -->
     </main>
     <footer>

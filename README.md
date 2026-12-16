@@ -107,10 +107,10 @@ writes nothing, so no hidden copy reaches the HTML (see Launch phases).
     node scripts/site/render.mjs --check    # fail if a page is out of date
     node --test scripts/site/*.test.mjs     # the site's tests
 
-**Values that wait on a person** are `null` or empty and are left out of the
-page until filled: `pricing.note`, `support.email`, `support.hours`,
-`support.crisis` and `press.launchNote` (Bella); `appStore.appId` and
-`appStore.providerToken` (Jerry, from App Store Connect).
+**Values that wait on a person** are empty and are left out of the page until
+filled: `appStore.appId` and `appStore.providerToken` (Jerry, from App Store
+Connect). `support.hours` is null by choice, and /support has no crisis block
+(Bella, 15 Dec 2026).
 
 ### App Store links
 

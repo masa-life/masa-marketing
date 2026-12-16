@@ -64,22 +64,16 @@ test("testimonials: all three show by default, a hidden one is not in the HTML, 
   assert.ok(!BLOCKS.testimonials.render(withCfg({ testimonials: t }), { pad: "" }).includes("verses"));
 });
 
-test("support page: links to Help, leaves out what is unconfirmed, never a US-only number", async () => {
-  const { US_ONLY_NUMBER } = await import("./blocks/support.mjs");
+test("support page: Help for members, support@ if they can't sign in, hello@ for everyone else, no crisis block", () => {
   const html = page("support.html");
   assert.ok(html.includes('href="https://app.masa.life/help"'));
-  const full = BLOCKS.support.render(
-    withCfg({ support: { email: "x@masa.life", hours: "Mon", crisis: { heading: "H", paragraphs: ["Call your local emergency number."] } } }),
-    { pad: "" },
-  );
-  assert.ok(full.includes('mailto:x@masa.life') && full.includes("support hours, Mon,") && full.includes("local emergency number"));
-  const bare = BLOCKS.support.render(withCfg({ support: { email: null, hours: null, crisis: null } }), { pad: "" });
-  assert.ok(!bare.includes("mailto:") && !bare.includes("crisis"));
-  if (cfg.support.crisis) {
-    const text = [cfg.support.crisis.heading, ...cfg.support.crisis.paragraphs].join(" ");
-    assert.doesNotMatch(text, US_ONLY_NUMBER);
-    assert.match(text, /local emergency number/);
-  }
+  assert.match(html, /Can't sign in\? Email <a href="mailto:support@masa\.life">/);
+  assert.match(html, /Not a member yet\?<\/h2>\s*<p>Questions about Masa: email <a href="mailto:hello@masa\.life">/);
+  assert.doesNotMatch(html, /crisis/i);
+  const full = BLOCKS.support.render(withCfg({ support: { email: "x@masa.life", memberEmail: "m@masa.life", hours: "Mon" } }), { pad: "" });
+  assert.ok(full.includes("support hours, Mon,") && full.includes("mailto:m@masa.life") && full.includes("mailto:x@masa.life"));
+  const bare = BLOCKS.support.render(withCfg({ support: { email: null, memberEmail: null, hours: null } }), { pad: "" });
+  assert.ok(!bare.includes("mailto:"));
 });
 
 test("every page's footer links to /support", () => {

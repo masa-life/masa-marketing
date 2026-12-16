@@ -1,33 +1,25 @@
 // Item 6: masa.life/support, the App Store Connect Support URL.
 //
-// Member support happens in the app's Help, signed in (Bella, 15 Dec 2026).
-// support.email is for anyone else; support.hours and support.crisis are
-// left out while null. The crisis block is copied, never written
-// here: config holds it as { heading, paragraphs[] } in plain text.
+// Member support happens in the app's Help, signed in. support.memberEmail
+// is for a member who can't sign in, support.email for anyone else. No
+// crisis block on this page (Bella, 15 Dec 2026); hours are left off.
 import { esc, indent } from "../html.mjs";
-
-// A number that only works in the US. The page is read anywhere, so the
-// crisis block says "your local emergency number" instead.
-export const US_ONLY_NUMBER = /\b(911|988)\b|1-?800/;
 
 export const support = {
   render(cfg, { pad }) {
-    const { email, hours, crisis } = cfg.support;
+    const { email, memberEmail, hours } = cfg.support;
     const parts = [];
-    // Support is for members, inside the app, where we know who is writing.
-    // The address is for everyone else: someone not yet a member, or a member
-    // who can't sign in.
+    // Support is for members, inside the app, where we know who is writing
+    // (Bella, 15 Dec 2026). A member who can't sign in writes to the support
+    // inbox; anyone not yet a member writes to hello@.
+    const locked = memberEmail
+      ? ` Can't sign in? Email <a href="mailto:${esc(memberEmail)}">${esc(memberEmail)}</a> from the address on your account.`
+      : "";
     parts.push(`<h2>Members</h2>
-<p>Sign in and write to us from <a href="https://app.masa.life/help">Help in the app</a>. A person reads every message${hours ? ` during support hours, ${esc(hours)},` : ""} and replies by email.</p>`);
+<p>Sign in and write to us from <a href="https://app.masa.life/help">Help in the app</a>. A person reads every message${hours ? ` during support hours, ${esc(hours)},` : ""} and replies by email.${locked}</p>`);
     if (email) {
-      parts.push(`<h2>Not a member yet, or can't sign in?</h2>
-<p>Email <a href="mailto:${esc(email)}">${esc(email)}</a>.</p>`);
-    }
-    if (crisis) {
-      parts.push(`<section class="crisis" aria-labelledby="crisis-heading">
-  <h2 id="crisis-heading">${esc(crisis.heading)}</h2>
-${crisis.paragraphs.map((p) => `  <p>${esc(p)}</p>`).join("\n")}
-</section>`);
+      parts.push(`<h2>Not a member yet?</h2>
+<p>Questions about Masa: email <a href="mailto:${esc(email)}">${esc(email)}</a>.</p>`);
     }
     return indent(parts.join("\n"), pad);
   },
