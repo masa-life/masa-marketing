@@ -96,3 +96,12 @@ test("before launch the hero says it is coming to iPhone, with no badge and no G
   assert.doesNotMatch(off, /apps\.apple\.com|Google Play|app-store-badge/);
   assert.match(page("index.html"), /Coming to iPhone on January 15\./);
 });
+
+// Item 9: with the switch off, no page carries anything from Batch 2.
+const IOS_MARKS = [/apps\.apple\.com/, /apple-itunes-app/, /app-store-badge/, /app-store-qr/, /Get the app/, /Already have the iPhone app/, /data-device/];
+test("IOS_LIVE is false, and no page carries a badge, banner meta, QR or App Store link", () => {
+  assert.equal(cfg.IOS_LIVE, false);
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+    for (const mark of IOS_MARKS) assert.doesNotMatch(page(name), mark, `${name} has ${mark}`);
+  }
+});
