@@ -46,3 +46,18 @@ test("the pricing note renders only once it is set", () => {
   assert.ok(!off.includes("Note"));
   assert.ok(on.includes("Note &lt;here&gt;"));
 });
+
+test("testimonials: all three show by default, a hidden one is not in the HTML, none hides the section", () => {
+  assert.equal(cfg.testimonials.length, 3);
+  assert.ok(cfg.testimonials.every((t) => t.visible === true));
+  const t = structuredClone(cfg.testimonials);
+  t[0].visible = false;
+  const some = BLOCKS.testimonials.render(withCfg({ testimonials: t }), { pad: "" });
+  assert.ok(!some.includes("virtual companion"));
+  assert.ok(some.includes("verses, emotion check-ins"));
+  const none = BLOCKS.testimonials.render(withCfg({ testimonials: t.map((x) => ({ ...x, visible: false })) }), { pad: "" });
+  assert.equal(none, "");
+  // Anything but true hides it, so a typo fails closed.
+  t[1].visible = "yes";
+  assert.ok(!BLOCKS.testimonials.render(withCfg({ testimonials: t }), { pad: "" }).includes("verses"));
+});
