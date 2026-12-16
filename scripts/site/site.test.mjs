@@ -88,3 +88,11 @@ test("every page's footer links to /support", () => {
   assert.match(readFileSync(join(ROOT, ".assetsignore"), "utf8"), /^!\/support\.html$/m);
   assert.match(readFileSync(join(ROOT, "sitemap.xml"), "utf8"), /<loc>https:\/\/masa\.life\/support<\/loc>/);
 });
+
+test("before launch the hero says it is coming to iPhone, with no badge and no Google Play", () => {
+  const off = BLOCKS["hero-cta"].render(withCfg({ IOS_LIVE: false }), { pad: "" });
+  assert.match(off, /Coming to iPhone on January 15\./);
+  assert.match(off, /Create your free account/);
+  assert.doesNotMatch(off, /apps\.apple\.com|Google Play|app-store-badge/);
+  assert.match(page("index.html"), /Coming to iPhone on January 15\./);
+});
