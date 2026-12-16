@@ -157,3 +157,60 @@ test("IOS_LIVE on refuses to render without the app ID, provider token or badge"
   cpSync(join(ROOT, "index.html"), join(root, "index.html"));
   assert.throws(() => renderAll(withCfg({ IOS_LIVE: true }), root), /appId[\s\S]*app-store-badge\.svg is missing/);
 });
+
+const UA = {
+  iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+  ipadOld: "Mozilla/5.0 (iPad; CPU OS 12_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/12.1 Mobile/15E148 Safari/604.1",
+  ipadMac: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15",
+  mac: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+  windows: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+  android: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36",
+  androidTablet: "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+};
+
+test("device rules: iPhone gets the badge, desktop the QR, Android and the rest web sign-up", async () => {
+  const { masaDevice } = await import("./device.mjs");
+  assert.equal(masaDevice(UA.iphone, 5, false), "ios");
+  assert.equal(masaDevice(UA.mac, 0, false), "desktop");
+  assert.equal(masaDevice(UA.windows, 0, false), "desktop");
+  assert.equal(masaDevice(UA.android, 5, false), "other");
+  assert.equal(masaDevice(UA.androidTablet, 5, false), "other");
+  assert.equal(masaDevice("", 0, false), "other");
+  // iPadOS Safari says Macintosh; touch points give it away.
+  assert.equal(masaDevice(UA.ipadMac, 5, false), "desktop");
+  assert.equal(masaDevice(UA.ipadMac, 5, true), "ios");
+  assert.equal(masaDevice(UA.ipadOld, 5, true), "ios");
+  assert.equal(masaDevice(UA.ipadOld, 5, false), "desktop");
+});
+
+test("with IOS_LIVE on, the hero has the badge, web sign-up and QR, and the page script sets the device", () => {
+  const html = liveFixture().pages["index.html"].after;
+  const hero = html.slice(html.indexOf("<!-- render:hero-cta -->"), html.indexOf("<!-- /render:hero-cta -->"));
+  assert.match(hero, /class="hero-badge" href="[^"]*ct=site_hero"[^>]*><img src="\/assets\/app-store-badge\.svg" alt="Download Masa on the App Store"/);
+  assert.match(hero, /class="cta hero-signup"[^>]*>Create your free account</);
+  assert.match(hero, /class="store-qr"[\s\S]*src="\/assets\/app-store-qr\.svg"/);
+  assert.doesNotMatch(hero, /Coming to iPhone/);
+  // No JavaScript: no data-device, so nothing hides the badge or sign-up, and the QR's default is hidden.
+  const css = html.slice(html.indexOf("<!-- render:head-ios -->"), html.indexOf("<!-- /render:head-ios -->"));
+  assert.match(css, /^\s*\.store-qr \{ display: none; \}/m);
+  for (const rule of css.match(/^.*\{[^}]*\}$/gm)) {
+    if (/hero-badge|hero-signup|store-link/.test(rule)) assert.match(rule, /html\[data-device=/, rule);
+  }
+  // Run the page's own script with each user agent.
+  const script = css.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const run = (ua, tp) => {
+    const attrs = {};
+    new Function("navigator", "document", script)({ userAgent: ua, maxTouchPoints: tp }, { documentElement: { setAttribute: (k, v) => (attrs[k] = v) } });
+    return attrs["data-device"];
+  };
+  assert.equal(run(UA.iphone, 5), "ios");
+  assert.equal(run(UA.mac, 0), "desktop");
+  assert.equal(run(UA.ipadMac, 5), "desktop");
+  assert.equal(run(UA.android, 5), "other");
+});
+
+test("IOS_LIVE on refuses a QR code that encodes another link", () => {
+  const { root, live } = liveFixture();
+  writeFileSync(join(root, "assets", "app-store-qr.svg"), '<svg data-url="https://apps.apple.com/app/id1?pt=1&amp;ct=site_qr"/>');
+  assert.throws(() => renderAll(live, root), /does not encode/);
+});
