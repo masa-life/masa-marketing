@@ -118,10 +118,10 @@ function liveFixture(patch = {}) {
   mkdirSync(join(root, "assets", "press"), { recursive: true });
   const live = withCfg({ IOS_LIVE: true, ...patch });
   live.appStore = { ...live.appStore, appId: "1234567890", providerToken: "118000", ...(patch.appStore || {}) };
-  live.press = { ...(live.press || {}), screenshots: ["s1.png", "s2.png", "s3.png"], launchNote: "Masa is on iPhone.", ...(patch.press || {}) };
+  live.press = { ...live.press, screenshots: ["s1.png", "s2.png", "s3.png"].map((file) => ({ file, alt: `Masa on iPhone: ${file}` })), launchNote: "Masa is on iPhone.", ...(patch.press || {}) };
   writeFileSync(join(root, "assets", "app-store-badge.svg"), "<svg/>");
   writeFileSync(join(root, "assets", "app-store-qr.svg"), `<svg data-url="${appStoreLink(live, "site_qr")}"/>`);
-  for (const f of live.press.screenshots) writeFileSync(join(root, "assets", "press", f), "png");
+  for (const s of live.press.screenshots) writeFileSync(join(root, "assets", "press", s.file), "png");
   for (const f of ["masa-app-icon-1024.png", "masa-app-icon-512.png"]) writeFileSync(join(root, "assets", "press", f), "png");
   return { live, root, pages: renderAll(live, root) };
 }
@@ -229,4 +229,21 @@ test("with IOS_LIVE on, Charter says it carries over to the iPhone app", () => {
   const line = html.indexOf("Already have the iPhone app? Your Charter membership applies there the moment you claim it.");
   assert.ok(cta > 0 && line > cta, "the line sits under the CTA");
   assert.match(html, /claimed on the web at app\.masa\.life while seats remain\. It works in the iPhone app too\./);
+});
+
+test("with IOS_LIVE on, the press page has the app: link, icons, screenshots and launch note, no founder photo", () => {
+  const html = liveFixture().pages["press.html"].after;
+  const app = html.slice(html.indexOf("<!-- render:press-ios -->"), html.indexOf("<!-- /render:press-ios -->"));
+  assert.match(app, /ct=site_press"/);
+  assert.match(app, /masa-app-icon-1024\.png/);
+  assert.match(app, /masa-app-icon-512\.png/);
+  assert.equal((app.match(/class="asset"/g) || []).length, 3);
+  assert.match(app, /Masa is on iPhone\./);
+  assert.doesNotMatch(app, /founder/i);
+});
+
+test("IOS_LIVE on refuses the press page without a launch note or with too few screenshots", () => {
+  const { root, live } = liveFixture();
+  assert.throws(() => renderAll({ ...live, press: { ...live.press, launchNote: null } }, root), /launchNote/);
+  assert.throws(() => renderAll({ ...live, press: { ...live.press, screenshots: live.press.screenshots.slice(0, 2) } }, root), /3 to 5/);
 });

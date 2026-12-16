@@ -5,27 +5,90 @@
   "appStore": {
     "appId": "",
     "providerToken": "",
-    "siteCampaigns": ["site_hero", "site_nav", "site_charter", "site_qr", "site_press"],
-    "offSiteCampaigns": ["flyer_clinic", "ig_bio"]
+    "siteCampaigns": [
+      "site_hero",
+      "site_nav",
+      "site_charter",
+      "site_qr",
+      "site_press"
+    ],
+    "offSiteCampaigns": [
+      "flyer_clinic",
+      "ig_bio"
+    ]
   },
   "pricing": {
     "note": null,
     "plans": [
-      { "id": "core", "name": "Core", "price": "Free", "per": "forever", "detail": "Free forever." },
-      { "id": "pro", "name": "Pro", "price": "$12.99", "per": "/mo", "alt": "or $140/yr", "detail": "14-day free trial." },
-      { "id": "life", "name": "Life", "price": "$19.99", "per": "/mo", "alt": "or $215/yr", "detail": "Includes Guide." },
-      { "id": "guide", "name": "Guide add-on", "price": "+$9.99", "per": "/mo", "alt": "or +$107/yr", "detail": "For Core and Pro." },
-      { "id": "charter", "name": "Charter", "price": "$299", "per": "once", "detail": "First 500 members.", "href": "#charter", "linkText": "About Charter" }
+      {
+        "id": "core",
+        "name": "Core",
+        "price": "Free",
+        "per": "forever",
+        "detail": "Free forever."
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "price": "$12.99",
+        "per": "/mo",
+        "alt": "or $140/yr",
+        "detail": "14-day free trial."
+      },
+      {
+        "id": "life",
+        "name": "Life",
+        "price": "$19.99",
+        "per": "/mo",
+        "alt": "or $215/yr",
+        "detail": "Includes Guide."
+      },
+      {
+        "id": "guide",
+        "name": "Guide add-on",
+        "price": "+$9.99",
+        "per": "/mo",
+        "alt": "or +$107/yr",
+        "detail": "For Core and Pro."
+      },
+      {
+        "id": "charter",
+        "name": "Charter",
+        "price": "$299",
+        "per": "once",
+        "detail": "First 500 members.",
+        "href": "#charter",
+        "linkText": "About Charter"
+      }
     ]
   },
   "testimonials": [
-    { "id": "marie-resting", "visible": true, "quote": "Masa is like my virtual companion that doesn’t judge me. It helps me reflect on how I felt in certain situations, so I can better understand myself.", "caption": "Marie S. · on a resting journey" },
-    { "id": "verses-checkins-journal", "visible": true, "quote": "I especially love the verses, emotion check-ins, and journal feature.", "caption": "Masa member" },
-    { "id": "write-it-down", "visible": true, "quote": "Sometimes it’s difficult to talk about what I’m feeling with other people, so being able to write it down privately is really helpful.", "caption": "Masa member" }
+    {
+      "id": "marie-resting",
+      "visible": true,
+      "quote": "Masa is like my virtual companion that doesn’t judge me. It helps me reflect on how I felt in certain situations, so I can better understand myself.",
+      "caption": "Marie S. · on a resting journey"
+    },
+    {
+      "id": "verses-checkins-journal",
+      "visible": true,
+      "quote": "I especially love the verses, emotion check-ins, and journal feature.",
+      "caption": "Masa member"
+    },
+    {
+      "id": "write-it-down",
+      "visible": true,
+      "quote": "Sometimes it’s difficult to talk about what I’m feeling with other people, so being able to write it down privately is really helpful.",
+      "caption": "Masa member"
+    }
   ],
   "support": {
     "email": null,
     "hours": null,
     "crisis": null
+  },
+  "press": {
+    "launchNote": null,
+    "screenshots": []
   }
 }

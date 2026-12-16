@@ -7,6 +7,7 @@ import { heroCta } from "./hero.mjs";
 import { navCta } from "./appstore.mjs";
 import { charterIos } from "./charterIos.mjs";
 import { headIos } from "./headIos.mjs";
+import { pressIos } from "./press.mjs";
 
 export const BLOCKS = {
   "charter-claim": charterClaim,
@@ -17,4 +18,5 @@ export const BLOCKS = {
   "nav-cta": navCta,
   "charter-ios": charterIos,
   "head-ios": headIos,
+  "press-ios": pressIos,
 };
