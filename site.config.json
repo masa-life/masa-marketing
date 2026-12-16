@@ -18,7 +18,7 @@
     ]
   },
   "pricing": {
-    "note": null,
+    "note": "Prices on iPhone are set through Apple and are higher. The web price is the best price.",
     "plans": [
       {
         "id": "core",
