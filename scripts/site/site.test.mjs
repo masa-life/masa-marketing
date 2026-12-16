@@ -214,3 +214,11 @@ test("IOS_LIVE on refuses a QR code that encodes another link", () => {
   writeFileSync(join(root, "assets", "app-store-qr.svg"), '<svg data-url="https://apps.apple.com/app/id1?pt=1&amp;ct=site_qr"/>');
   assert.throws(() => renderAll(live, root), /does not encode/);
 });
+
+test("with IOS_LIVE on, every page has the Smart App Banner meta, and only the homepage has the device script", () => {
+  const { pages } = liveFixture();
+  for (const [name, p] of Object.entries(pages)) {
+    assert.match(p.after, /<meta name="apple-itunes-app" content="app-id=1234567890" \/>/, name);
+    assert.equal(/data-device/.test(p.after), name === "index.html", name);
+  }
+});
