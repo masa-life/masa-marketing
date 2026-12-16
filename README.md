@@ -163,8 +163,9 @@ date, because App Review can slip. Deploy authority: Bella or Jerry.
    `master`. Render refuses the switch while anything above is missing.
 5. In the same change, update what describes Masa as web-only: the JSON-LD
    `SoftwareApplication` in `index.html` (`operatingSystem`, and a link to the
-   App Store listing now that there is one; see Structured data below),
-   `llms.txt`, and `assets/og-image.png` if the hero copy changed.
+   App Store listing now that there is one), the Structured data note in
+   this README (it says there is no store listing to cite), `llms.txt`, and
+   `assets/og-image.png` if the hero copy changed.
 6. By hand: iPhone Safari (banner shows, badge opens the store), desktop
    Chrome (the QR scans to the site_qr link), Android Chrome (web sign-up
    only).
