@@ -72,7 +72,7 @@ test("support page: links to Help, leaves out what is unconfirmed, never a US-on
     withCfg({ support: { email: "x@masa.life", hours: "Mon", crisis: { heading: "H", paragraphs: ["Call your local emergency number."] } } }),
     { pad: "" },
   );
-  assert.ok(full.includes('mailto:x@masa.life') && full.includes("support hours, Mon.") && full.includes("local emergency number"));
+  assert.ok(full.includes('mailto:x@masa.life') && full.includes("support hours, Mon,") && full.includes("local emergency number"));
   const bare = BLOCKS.support.render(withCfg({ support: { email: null, hours: null, crisis: null } }), { pad: "" });
   assert.ok(!bare.includes("mailto:") && !bare.includes("crisis"));
   if (cfg.support.crisis) {

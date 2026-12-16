@@ -1,7 +1,8 @@
 // Item 6: masa.life/support, the App Store Connect Support URL.
 //
-// support.email, support.hours and support.crisis wait on Bella's answer;
-// each is left out while null. The crisis block is copied, never written
+// Member support happens in the app's Help, signed in (Bella, 15 Dec 2026).
+// support.email is for anyone else; support.hours and support.crisis are
+// left out while null. The crisis block is copied, never written
 // here: config holds it as { heading, paragraphs[] } in plain text.
 import { esc, indent } from "../html.mjs";
 
@@ -13,13 +14,15 @@ export const support = {
   render(cfg, { pad }) {
     const { email, hours, crisis } = cfg.support;
     const parts = [];
+    // Support is for members, inside the app, where we know who is writing.
+    // The address is for everyone else: someone not yet a member, or a member
+    // who can't sign in.
+    parts.push(`<h2>Members</h2>
+<p>Sign in and write to us from <a href="https://app.masa.life/help">Help in the app</a>. A person reads every message${hours ? ` during support hours, ${esc(hours)},` : ""} and replies by email.</p>`);
     if (email) {
-      const read = hours ? ` A person reads during support hours, ${esc(hours)}.` : "";
-      parts.push(`<h2>Write to us</h2>
-<p>Email <a href="mailto:${esc(email)}">${esc(email)}</a>.${read} Tell us what happened and on which device, and we will reply by email.</p>`);
+      parts.push(`<h2>Not a member yet, or can't sign in?</h2>
+<p>Email <a href="mailto:${esc(email)}">${esc(email)}</a>.</p>`);
     }
-    parts.push(`<h2>Help inside Masa</h2>
-<p>Signed in, you can write to us from <a href="https://app.masa.life/help">Help in the app</a>. Your message reaches the same people.</p>`);
     if (crisis) {
       parts.push(`<section class="crisis" aria-labelledby="crisis-heading">
   <h2 id="crisis-heading">${esc(crisis.heading)}</h2>
