@@ -31,6 +31,8 @@ the sitemap. If the host ever changes, they all change together.
   homepage does not render this list. `node scripts/check-reading-links.mjs` fails if the
   /reading list or either page's ItemList JSON-LD drift apart. Add a URL only after it
   returns 200 with no `noindex`.
+- `support.html` — the support page, served at `masa.life/support`: the App Store Connect Support
+  URL. Its contact details and crisis block come from `site.config.json`.
 - `press.html` — the press kit, served at `masa.life/press`. The short description, logo files,
   product screenshots, founder bio, and `press@masa.life`. Screenshots and the fact file live in
   `assets/press/`. `python3 scripts/make-press-kit.py` rebuilds `assets/press/masa-press-kit.zip`
@@ -58,7 +60,7 @@ the sitemap. If the host ever changes, they all change together.
   copy were removed on 3 Nov 2026; see **Launch phases (retired)** below.
 - Contact email: `hello@masa.life`. Press is `press@masa.life`, on `/press` only.
 - Footer links: Website privacy (this site's notice), App privacy policy and App terms (the app's,
-  on app.masa.life), Accessibility, Contact, then a hairline and the Instagram mark. The hairline
+  on app.masa.life), Accessibility, Press, Support, Contact, then a hairline and the Instagram mark. The hairline
   is there because the links before it are obligations and the mark is an invitation; in one
   plain row the invitation read as the least important of them.
 - **Social profiles** are listed twice and both copies have to agree: as a
@@ -133,6 +135,36 @@ Store Connect's campaign report stays readable. The campaigns:
 Flyers and Instagram are not on this site, but use these exact tokens so
 the report adds up. Print one with
 `node scripts/site/render.mjs --link flyer_clinic`.
+
+### Launch day (IOS_LIVE)
+
+`IOS_LIVE` is flipped by hand once Apple has released the app, never by
+date, because App Review can slip. Deploy authority: Bella or Jerry.
+
+1. Jerry puts `appStore.appId` and `appStore.providerToken` in
+   `site.config.json`, and Apple's official black "Download on the App
+   Store" badge (SVG, from Apple's Marketing Resources) at
+   `assets/app-store-badge.svg`. Never hotlink it.
+2. `pip install segno` then
+   `python3 -I scripts/site/make-qr.py "$(node scripts/site/render.mjs --link site_qr)"`
+   writes `assets/app-store-qr.svg`.
+3. Add 3 to 5 iPhone screenshots from the App Store set to `assets/press/`
+   and list them, with alt text, in `press.screenshots`; Bella writes
+   `press.launchNote`.
+4. Set `IOS_LIVE` to `true` (and `ipadSupported` if the build runs on
+   iPad), run `node scripts/site/render.mjs` and the tests, and push to
+   `master`. Render refuses the switch while anything above is missing.
+5. By hand: iPhone Safari (banner shows, badge opens the store), desktop
+   Chrome (the QR scans to the site_qr link), Android Chrome (web sign-up
+   only).
+
+What changes: the hero leads with the badge on iPhone and shows a QR code
+beside web sign-up on desktop (decided in the browser from the user agent,
+nothing stored or sent; with JavaScript off the badge and sign-up both
+show); "Get the app" in the nav; a badge and the "Already have the iPhone
+app?" line under Charter; the Smart App Banner meta on every page; the app
+on /press; and "Coming to iPhone" goes. Charter is still bought on the web
+only.
 
 ## Search and sharing
 
