@@ -222,3 +222,11 @@ test("with IOS_LIVE on, every page has the Smart App Banner meta, and only the h
     assert.equal(/data-device/.test(p.after), name === "index.html", name);
   }
 });
+
+test("with IOS_LIVE on, Charter says it carries over to the iPhone app", () => {
+  const html = liveFixture().pages["index.html"].after;
+  const cta = html.indexOf(">Create your account<");
+  const line = html.indexOf("Already have the iPhone app? Your Charter membership applies there the moment you claim it.");
+  assert.ok(cta > 0 && line > cta, "the line sits under the CTA");
+  assert.match(html, /claimed on the web at app\.masa\.life while seats remain\. It works in the iPhone app too\./);
+});
