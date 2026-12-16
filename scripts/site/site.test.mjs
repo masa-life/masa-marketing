@@ -1,8 +1,10 @@
 // node --test scripts/site/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { appStoreLink, allowedCampaigns } from "./appstore.mjs";
 import { ROOT, loadConfig, renderAll, renderPage } from "./render.mjs";
 import { BLOCKS } from "./blocks/index.mjs";
 
@@ -104,4 +106,54 @@ test("IOS_LIVE is false, and no page carries a badge, banner meta, QR or App Sto
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
     for (const mark of IOS_MARKS) assert.doesNotMatch(page(name), mark, `${name} has ${mark}`);
   }
+});
+
+// A copy of the site with IOS_LIVE on and stand-in launch files, so the
+// launch-day render can be tested before Jerry has the real values.
+function liveFixture(patch = {}) {
+  const root = mkdtempSync(join(tmpdir(), "masa-live-"));
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+    cpSync(join(ROOT, name), join(root, name));
+  }
+  mkdirSync(join(root, "assets", "press"), { recursive: true });
+  const live = withCfg({ IOS_LIVE: true, ...patch });
+  live.appStore = { ...live.appStore, appId: "1234567890", providerToken: "118000", ...(patch.appStore || {}) };
+  live.press = { ...(live.press || {}), screenshots: ["s1.png", "s2.png", "s3.png"], launchNote: "Masa is on iPhone.", ...(patch.press || {}) };
+  writeFileSync(join(root, "assets", "app-store-badge.svg"), "<svg/>");
+  writeFileSync(join(root, "assets", "app-store-qr.svg"), `<svg data-url="${appStoreLink(live, "site_qr")}"/>`);
+  for (const f of live.press.screenshots) writeFileSync(join(root, "assets", "press", f), "png");
+  for (const f of ["masa-app-icon-1024.png", "masa-app-icon-512.png"]) writeFileSync(join(root, "assets", "press", f), "png");
+  return { live, root, pages: renderAll(live, root) };
+}
+
+test("every App Store link carries a campaign from the allowed list", () => {
+  const live = liveFixture().live;
+  for (const ct of allowedCampaigns(live)) {
+    assert.equal(appStoreLink(live, ct), `https://apps.apple.com/app/id1234567890?pt=118000&ct=${ct}`);
+  }
+  assert.throws(() => appStoreLink(live, "site_footer"), /not on the allowed list/);
+  assert.throws(() => appStoreLink(live, ""), /not on the allowed list/);
+  assert.throws(() => appStoreLink({ ...live, appStore: { ...live.appStore, appId: "" } }, "site_hero"), /appId/);
+  assert.throws(() => appStoreLink({ ...live, appStore: { ...live.appStore, providerToken: "a&b" } }, "site_hero"), /providerToken/);
+  const { pages } = liveFixture();
+  for (const [name, p] of Object.entries(pages)) {
+    for (const m of p.after.matchAll(/https:\/\/apps\.apple\.com[^"'\s<]*/g)) {
+      const ct = new URL(m[0].replace(/&amp;/g, "&")).searchParams.get("ct");
+      assert.ok(allowedCampaigns(live).includes(ct), `${name}: ${m[0]}`);
+    }
+  }
+});
+
+test("with IOS_LIVE on: Get the app in the nav, and a badge under Charter's web sign-up", () => {
+  const html = liveFixture().pages["index.html"].after;
+  assert.match(html, /class="store-link" href="https:\/\/apps\.apple\.com\/app\/id1234567890\?pt=118000&ct=site_nav"[^>]*>Get the app</);
+  assert.match(html, /ct=site_charter"[^>]*><img src="\/assets\/app-store-badge\.svg" alt="Download Masa on the App Store"/);
+  // Charter is still bought on the web: its purchase CTA never points at the store.
+  assert.match(html, /href="https:\/\/app\.masa\.life\/login\?mode=signup"[^>]*>Create your account</);
+});
+
+test("IOS_LIVE on refuses to render without the app ID, provider token or badge", () => {
+  const root = mkdtempSync(join(tmpdir(), "masa-live-"));
+  cpSync(join(ROOT, "index.html"), join(root, "index.html"));
+  assert.throws(() => renderAll(withCfg({ IOS_LIVE: true }), root), /appId[\s\S]*app-store-badge\.svg is missing/);
 });

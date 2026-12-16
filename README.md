@@ -90,6 +90,50 @@ the sitemap. If the host ever changes, they all change together.
   lands; Search Console is the only feedback loop the page currently has.
 - `index`able (the previous `noindex` has been removed so Apple can verify the site).
 
+## Site config, render script and the iPhone launch
+
+`site.config.json` holds what changes without a redesign: prices, the
+testimonial flags, the support details, and the iPhone launch switch.
+`node scripts/site/render.mjs` writes the parts of each page that sit
+between `<!-- render:NAME -->` and `<!-- /render:NAME -->` from it (the
+blocks are in `scripts/site/blocks/`). Edit the config or the block, never
+the text between the markers, then run the script and commit the pages.
+The output is committed because there is no build step; a block that is off
+writes nothing, so no hidden copy reaches the HTML (see Launch phases).
+
+    node scripts/site/render.mjs            # rewrite the pages
+    node scripts/site/render.mjs --check    # fail if a page is out of date
+    node --test scripts/site/*.test.mjs     # the site's tests
+
+**Values that wait on a person** are `null` or empty and are left out of the
+page until filled: `pricing.note`, `support.email`, `support.hours`,
+`support.crisis` and `press.launchNote` (Bella); `appStore.appId` and
+`appStore.providerToken` (Jerry, from App Store Connect).
+
+### App Store links
+
+Every App Store link is built by `appStoreLink()` in
+`scripts/site/appstore.mjs`:
+
+    https://apps.apple.com/app/id<APP_ID>?pt=<PROVIDER_TOKEN>&ct=<campaign>
+
+and refuses a campaign that is not on the list in `site.config.json`, so App
+Store Connect's campaign report stays readable. The campaigns:
+
+| Campaign | Where |
+|---|---|
+| `site_hero` | Hero badge (masa.life) |
+| `site_nav` | "Get the app" in the nav |
+| `site_charter` | Badge in the Charter section |
+| `site_qr` | The QR code beside desktop sign-up |
+| `site_press` | masa.life/press |
+| `flyer_clinic` | Printed clinic flyers |
+| `ig_bio` | The Instagram bio link |
+
+Flyers and Instagram are not on this site, but use these exact tokens so
+the report adds up. Print one with
+`node scripts/site/render.mjs --link flyer_clinic`.
+
 ## Search and sharing
 
 - **Share card.** `assets/og-image.png`, 1200×630, built by

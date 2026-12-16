@@ -4,6 +4,8 @@ import { pricing } from "./pricing.mjs";
 import { testimonials } from "./testimonials.mjs";
 import { support } from "./support.mjs";
 import { heroCta } from "./hero.mjs";
+import { navCta } from "./appstore.mjs";
+import { charterIos } from "./charterIos.mjs";
 
 export const BLOCKS = {
   "charter-claim": charterClaim,
@@ -11,4 +13,6 @@ export const BLOCKS = {
   testimonials,
   support,
   "hero-cta": heroCta,
+  "nav-cta": navCta,
+  "charter-ios": charterIos,
 };
