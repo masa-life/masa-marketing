@@ -24,8 +24,7 @@
         "id": "core",
         "name": "Core",
         "price": "Free",
-        "per": "forever",
-        "detail": "Free forever."
+        "per": "forever"
       },
       {
         "id": "pro",

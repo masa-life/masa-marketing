@@ -10,8 +10,7 @@ const card = (p) => {
     : "";
   return `  <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
     <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">${esc(p.name)}</h3>
-    <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">${esc(p.price)}</span> <span style="font-size:14px; color:#64748B;">${esc(p.per)}</span></p>${alt}
-    <p style="font-size:14px; color:#64748B; margin:0; line-height:1.5;">${esc(p.detail)}</p>${link}
+    <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">${esc(p.price)}</span> <span style="font-size:14px; color:#64748B;">${esc(p.per)}</span></p>${alt}${p.detail ? `\n    <p style="font-size:14px; color:#64748B; margin:0; line-height:1.5;">${esc(p.detail)}</p>` : ""}${link}
   </li>`;
 };
 
