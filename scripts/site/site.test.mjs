@@ -92,12 +92,14 @@ test("every page's footer links to /support", () => {
 
 test("before launch the hero says it is coming to iPhone, with no badge and no Google Play", () => {
   const off = BLOCKS["hero-cta"].render(withCfg({ IOS_LIVE: false }), { pad: "" });
-  assert.match(off, /Coming to iPhone on January 15\./);
+  assert.match(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false }), { pad: "" }), /Coming to iPhone <span[^>]*>on January 15\.<\/span>/);
   assert.match(off, /Create your free account/);
   assert.doesNotMatch(off, /apps\.apple\.com|Google Play|app-store-badge/);
-  assert.match(page("index.html"), /Coming to iPhone on January 15\./);
+  // It sits above the headline, so a phone shows it before anything else.
+  const index = page("index.html");
+  assert.ok(index.indexOf("Coming to iPhone") < index.indexOf("<h1"), "the line comes before the headline");
   // If the date slips, clearing iosLaunchDate removes the line rather than leaving a past date.
-  assert.doesNotMatch(BLOCKS["hero-cta"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), /Coming to iPhone/);
+  assert.equal(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), "");
 });
 
 // Item 9: with the switch off, no page carries anything from Batch 2.
@@ -250,7 +252,7 @@ test("IOS_LIVE on refuses the press page without a launch note or with too few s
 });
 
 test("the switch removes \"Coming to iPhone\" from every page (item 15)", () => {
-  assert.match(page("index.html"), /Coming to iPhone on/);
+  assert.match(page("index.html"), /Coming to iPhone <span[^>]*>on January 15\./);
   for (const [name, p] of Object.entries(liveFixture().pages)) assert.doesNotMatch(p.after, /Coming to iPhone/, name);
 });
 
