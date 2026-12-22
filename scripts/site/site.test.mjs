@@ -97,7 +97,8 @@ test("before launch the hero says it is coming to iPhone, with no badge and no G
   assert.doesNotMatch(off, /apps\.apple\.com|Google Play|app-store-badge/);
   // It sits above the headline, so a phone shows it before anything else.
   const index = page("index.html");
-  assert.ok(index.indexOf("Coming to iPhone") < index.indexOf("<h1"), "the line comes before the headline");
+  const line = index.indexOf("Coming to iPhone");
+  assert.ok(line !== -1 && line < index.indexOf("<h1"), "the line is there, before the headline");
   // If the date slips, clearing iosLaunchDate removes the line rather than leaving a past date.
   assert.equal(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), "");
 });
