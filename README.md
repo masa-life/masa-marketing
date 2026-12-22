@@ -31,6 +31,8 @@ the sitemap. If the host ever changes, they all change together.
   homepage does not render this list. `node scripts/check-reading-links.mjs` fails if the
   /reading list or either page's ItemList JSON-LD drift apart. Add a URL only after it
   returns 200 with no `noindex`.
+- `support.html` — the support page, served at `masa.life/support`: the App Store Connect Support
+  URL. Members are sent to Help in the app; its two addresses come from `site.config.json`.
 - `press.html` — the press kit, served at `masa.life/press`. The short description, logo files,
   product screenshots, founder bio, and `press@masa.life`. Screenshots and the fact file live in
   `assets/press/`. `python3 scripts/make-press-kit.py` rebuilds `assets/press/masa-press-kit.zip`
@@ -58,7 +60,7 @@ the sitemap. If the host ever changes, they all change together.
   copy were removed on 3 Nov 2026; see **Launch phases (retired)** below.
 - Contact email: `hello@masa.life`. Press is `press@masa.life`, on `/press` only.
 - Footer links: Website privacy (this site's notice), App privacy policy and App terms (the app's,
-  on app.masa.life), Accessibility, Contact, then a hairline and the Instagram mark. The hairline
+  on app.masa.life), Accessibility, Press, Support, Contact, then a hairline and the Instagram mark. The hairline
   is there because the links before it are obligations and the mark is an invitation; in one
   plain row the invitation read as the least important of them.
 - **Social profiles** are listed twice and both copies have to agree: as a
@@ -89,6 +91,92 @@ the sitemap. If the host ever changes, they all change together.
 - No analytics. Nothing here measures whether any of the search work below
   lands; Search Console is the only feedback loop the page currently has.
 - `index`able (the previous `noindex` has been removed so Apple can verify the site).
+
+## Site config, render script and the iPhone launch
+
+`site.config.json` holds what changes without a redesign: prices, the
+testimonial flags, the support details, and the iPhone launch switch.
+`node scripts/site/render.mjs` writes the parts of each page that sit
+between `<!-- render:NAME -->` and `<!-- /render:NAME -->` from it (the
+blocks are in `scripts/site/blocks/`). Edit the config or the block, never
+the text between the markers, then run the script and commit the pages.
+The output is committed because there is no build step; a block that is off
+writes nothing, so no hidden copy reaches the HTML (see Launch phases).
+
+    node scripts/site/render.mjs            # rewrite the pages
+    node scripts/site/render.mjs --check    # fail if a page is out of date
+    node --test scripts/site/*.test.mjs     # the site's tests
+
+**Values that wait on a person** are empty and are left out of the page until
+filled: `appStore.appId` and `appStore.providerToken` (Jerry, from App Store
+Connect). `support.hours` is null by choice, and /support has no crisis block
+(Bella, 15 Dec 2026).
+
+**Copies kept by hand.** The prices and Pro's "14-day free trial" copy masa-app
+`docs/specs/pricing.md`, and the trial length is really set in Paddle. When
+either changes, change `pricing.plans` here in the same week.
+
+**If the launch date slips,** change `iosLaunchDate`, or set it to `""` to
+take the "Coming to iPhone" line off the page, and re-render.
+
+### App Store links
+
+Every App Store link is built by `appStoreLink()` in
+`scripts/site/appstore.mjs`:
+
+    https://apps.apple.com/app/id<APP_ID>?pt=<PROVIDER_TOKEN>&ct=<campaign>
+
+and refuses a campaign that is not on the list in `site.config.json`, so App
+Store Connect's campaign report stays readable. The campaigns:
+
+| Campaign | Where |
+|---|---|
+| `site_hero` | Hero badge (masa.life) |
+| `site_nav` | "Get the app" in the nav |
+| `site_charter` | Badge in the Charter section |
+| `site_qr` | The QR code beside desktop sign-up |
+| `site_press` | masa.life/press |
+| `flyer_clinic` | Printed clinic flyers |
+| `ig_bio` | The Instagram bio link |
+
+Flyers and Instagram are not on this site, but use these exact tokens so
+the report adds up. Print one with
+`node scripts/site/render.mjs --link flyer_clinic`.
+
+### Launch day (IOS_LIVE)
+
+`IOS_LIVE` is flipped by hand once Apple has released the app, never by
+date, because App Review can slip. Deploy authority: Bella or Jerry.
+
+1. Jerry puts `appStore.appId` and `appStore.providerToken` in
+   `site.config.json`, and Apple's official black "Download on the App
+   Store" badge (SVG, from Apple's Marketing Resources) at
+   `assets/app-store-badge.svg`. Never hotlink it.
+2. `pip install segno` then
+   `python3 -I scripts/site/make-qr.py "$(node scripts/site/render.mjs --link site_qr)"`
+   writes `assets/app-store-qr.svg`.
+3. Add 3 to 5 iPhone screenshots from the App Store set to `assets/press/`
+   and list them, with alt text, in `press.screenshots`; Bella writes
+   `press.launchNote`.
+4. Set `IOS_LIVE` to `true` (and `ipadSupported` if the build runs on
+   iPad), run `node scripts/site/render.mjs` and the tests, and push to
+   `master`. Render refuses the switch while anything above is missing.
+5. In the same change, update what describes Masa as web-only: the JSON-LD
+   `SoftwareApplication` in `index.html` (`operatingSystem`, and a link to the
+   App Store listing now that there is one), the Structured data note in
+   this README (it says there is no store listing to cite), `llms.txt`, and
+   `assets/og-image.png` if the hero copy changed.
+6. By hand: iPhone Safari (banner shows, badge opens the store), desktop
+   Chrome (the QR scans to the site_qr link), Android Chrome (web sign-up
+   only).
+
+What changes: the hero leads with the badge on iPhone and shows a QR code
+beside web sign-up on desktop (decided in the browser from the user agent,
+nothing stored or sent; with JavaScript off the badge and sign-up both
+show); "Get the app" in the nav; a badge and the "Already have the iPhone
+app?" line under Charter; the Smart App Banner meta on every page; the app
+on /press; and "Coming to iPhone" goes. Charter is still bought on the web
+only.
 
 ## Search and sharing
 
@@ -155,6 +243,9 @@ page. The login page is not fixed here; that change belongs in masadev.
 **2026-10-28.** `/press` is the press kit. The sitemap lists 5 pages. After
 this deploys, confirm Search Console re-reads `https://masa.life/sitemap.xml`
 as 5.
+
+**2026-12-15.** `/support` is added for App Store Connect. The sitemap lists 6
+pages; after it deploys, confirm Search Console re-reads it as 6.
 
 After this deploys, Bella:
 

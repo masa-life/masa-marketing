@@ -1,0 +1,280 @@
+// node --test scripts/site/
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { appStoreLink, allowedCampaigns } from "./appstore.mjs";
+import { ROOT, loadConfig, renderAll, renderPage } from "./render.mjs";
+import { BLOCKS } from "./blocks/index.mjs";
+
+const cfg = loadConfig();
+const page = (name) => readFileSync(join(ROOT, name), "utf8");
+const withCfg = (patch) => ({ ...structuredClone(cfg), ...patch });
+
+test("the committed pages are what site.config.json renders", () => {
+  for (const [name, p] of Object.entries(renderAll(cfg))) {
+    assert.equal(p.after, p.before, `${name} is out of date: run node scripts/site/render.mjs`);
+  }
+});
+
+test("an unknown block name fails instead of passing through", () => {
+  assert.throws(() => renderPage("<!-- render:nope -->\n<!-- /render:nope -->", cfg, "x.html"), /unknown block/);
+});
+
+test("Charter is claimed on the web, and never points at the App Store", () => {
+  const off = BLOCKS["charter-claim"].render(withCfg({ IOS_LIVE: false }), { pad: "" });
+  assert.match(off, /claimed on the web at app\.masa\.life while seats remain\.<\/p>/);
+  assert.doesNotMatch(off, /iPhone|inside the app|plan screen/);
+  const on = BLOCKS["charter-claim"].render(withCfg({ IOS_LIVE: true }), { pad: "" });
+  assert.match(on, /It works in the iPhone app too\./);
+  assert.doesNotMatch(page("index.html"), /Charter is claimed inside the app/);
+});
+
+test("the pricing section shows each web price from the config, with no Offer markup", () => {
+  const html = page("index.html");
+  for (const s of ["$12.99", "or $140/yr", "14-day free trial.", "$19.99", "or $215/yr", "Includes Guide.", "+$9.99", "or +$107/yr", "For Core and Pro.", "$299", "First 500 members.", 'href="#charter"']) {
+    assert.ok(html.includes(s), `missing ${s}`);
+  }
+  assert.ok(html.indexOf('id="offerings"') < html.indexOf('id="pricing"'));
+  assert.ok(html.indexOf('id="pricing"') < html.indexOf('id="charter"'));
+  assert.doesNotMatch(html, /"@type":\s*"Offer"/);
+  assert.doesNotMatch(html.slice(html.indexOf('id="pricing"'), html.indexOf("MEMBER VOICES")), /Your data stays/);
+});
+
+test("the pricing note renders only once it is set, and only once the iPhone app is live", () => {
+  const off = BLOCKS.pricing.render(withCfg({ IOS_LIVE: true, pricing: { ...cfg.pricing, note: null } }), { pad: "" });
+  const on = BLOCKS.pricing.render(withCfg({ IOS_LIVE: true, pricing: { ...cfg.pricing, note: "Note <here>" } }), { pad: "" });
+  const early = BLOCKS.pricing.render(withCfg({ IOS_LIVE: false, pricing: { ...cfg.pricing, note: "Note" } }), { pad: "" });
+  assert.ok(!off.includes("Note"));
+  assert.ok(on.includes("Note &lt;here&gt;"));
+  assert.ok(!early.includes("Note"));
+  // Guide and Core cost the same on iPhone (masa-app pricing.md), so the note names only Pro and Life.
+  assert.match(cfg.pricing.note, /^Pro and Life cost more on iPhone/);
+  assert.match(liveFixture().pages["index.html"].after, /Pro and Life cost more on iPhone, where Apple sets the price\./);
+});
+
+test("testimonials: all three show by default, a hidden one is not in the HTML, none hides the section", () => {
+  assert.equal(cfg.testimonials.length, 3);
+  assert.ok(cfg.testimonials.every((t) => t.visible === true));
+  const t = structuredClone(cfg.testimonials);
+  t[0].visible = false;
+  const some = BLOCKS.testimonials.render(withCfg({ testimonials: t }), { pad: "" });
+  assert.ok(!some.includes("virtual companion"));
+  assert.ok(some.includes("verses, emotion check-ins"));
+  const none = BLOCKS.testimonials.render(withCfg({ testimonials: t.map((x) => ({ ...x, visible: false })) }), { pad: "" });
+  assert.equal(none, "");
+  // Anything but true hides it, so a typo fails closed.
+  t[1].visible = "yes";
+  assert.ok(!BLOCKS.testimonials.render(withCfg({ testimonials: t }), { pad: "" }).includes("verses"));
+});
+
+test("support page: Help for members, support@ if they can't sign in, hello@ for everyone else, no crisis block", () => {
+  const html = page("support.html");
+  assert.ok(html.includes('href="https://app.masa.life/help"'));
+  assert.match(html, /Can't sign in\? Email <a href="mailto:support@masa\.life">/);
+  assert.match(html, /Not a member yet\?<\/h2>\s*<p>Questions about Masa: email <a href="mailto:hello@masa\.life">/);
+  assert.doesNotMatch(html, /crisis/i);
+  const full = BLOCKS.support.render(withCfg({ support: { email: "x@masa.life", memberEmail: "m@masa.life", hours: "Mon" } }), { pad: "" });
+  assert.ok(full.includes("support hours, Mon,") && full.includes("mailto:m@masa.life") && full.includes("mailto:x@masa.life"));
+  const bare = BLOCKS.support.render(withCfg({ support: { email: null, memberEmail: null, hours: null } }), { pad: "" });
+  assert.ok(!bare.includes("mailto:"));
+});
+
+test("every page's footer links to /support", () => {
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+    const footer = page(name).split("<footer")[1];
+    assert.ok(footer && footer.includes('href="/support"'), name);
+  }
+  assert.match(readFileSync(join(ROOT, ".assetsignore"), "utf8"), /^!\/support\.html$/m);
+  assert.match(readFileSync(join(ROOT, "sitemap.xml"), "utf8"), /<loc>https:\/\/masa\.life\/support<\/loc>/);
+});
+
+test("before launch the hero says it is coming to iPhone, with no badge and no Google Play", () => {
+  const off = BLOCKS["hero-cta"].render(withCfg({ IOS_LIVE: false }), { pad: "" });
+  assert.match(off, /Coming to iPhone on January 15\./);
+  assert.match(off, /Create your free account/);
+  assert.doesNotMatch(off, /apps\.apple\.com|Google Play|app-store-badge/);
+  assert.match(page("index.html"), /Coming to iPhone on January 15\./);
+  // If the date slips, clearing iosLaunchDate removes the line rather than leaving a past date.
+  assert.doesNotMatch(BLOCKS["hero-cta"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), /Coming to iPhone/);
+});
+
+// Item 9: with the switch off, no page carries anything from Batch 2.
+const IOS_MARKS = [/on iPhone, where Apple|cost more on iPhone|Prices on iPhone/, /apps\.apple\.com/, /apple-itunes-app/, /app-store-badge/, /app-store-qr/, /Get the app/, /Already have the iPhone app/, /data-device/];
+test("IOS_LIVE is false, and no page carries a badge, banner meta, QR or App Store link", () => {
+  assert.equal(cfg.IOS_LIVE, false);
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+    for (const mark of IOS_MARKS) assert.doesNotMatch(page(name), mark, `${name} has ${mark}`);
+  }
+});
+
+// A copy of the site with IOS_LIVE on and stand-in launch files, so the
+// launch-day render can be tested before Jerry has the real values.
+function liveFixture(patch = {}) {
+  const root = mkdtempSync(join(tmpdir(), "masa-live-"));
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+    cpSync(join(ROOT, name), join(root, name));
+  }
+  mkdirSync(join(root, "assets", "press"), { recursive: true });
+  const live = withCfg({ IOS_LIVE: true, ...patch });
+  live.appStore = { ...live.appStore, appId: "1234567890", providerToken: "118000", ...(patch.appStore || {}) };
+  live.press = { ...live.press, screenshots: ["s1.png", "s2.png", "s3.png"].map((file) => ({ file, alt: `Masa on iPhone: ${file}` })), launchNote: "Masa is on iPhone.", ...(patch.press || {}) };
+  writeFileSync(join(root, "assets", "app-store-badge.svg"), "<svg/>");
+  writeFileSync(join(root, "assets", "app-store-qr.svg"), `<svg data-url="${appStoreLink(live, "site_qr")}"/>`);
+  for (const s of live.press.screenshots) writeFileSync(join(root, "assets", "press", s.file), "png");
+  for (const f of ["masa-app-icon-1024.png", "masa-app-icon-512.png"]) writeFileSync(join(root, "assets", "press", f), "png");
+  return { live, root, pages: renderAll(live, root) };
+}
+
+test("every App Store link carries a campaign from the allowed list", () => {
+  const live = liveFixture().live;
+  for (const ct of allowedCampaigns(live)) {
+    assert.equal(appStoreLink(live, ct), `https://apps.apple.com/app/id1234567890?pt=118000&ct=${ct}`);
+  }
+  assert.throws(() => appStoreLink(live, "site_footer"), /not on the allowed list/);
+  assert.throws(() => appStoreLink(live, ""), /not on the allowed list/);
+  assert.throws(() => appStoreLink({ ...live, appStore: { ...live.appStore, appId: "" } }, "site_hero"), /appId/);
+  assert.throws(() => appStoreLink({ ...live, appStore: { ...live.appStore, providerToken: "a&b" } }, "site_hero"), /providerToken/);
+  const { pages } = liveFixture();
+  for (const [name, p] of Object.entries(pages)) {
+    for (const m of p.after.matchAll(/https:\/\/apps\.apple\.com[^"'\s<]*/g)) {
+      const ct = new URL(m[0].replace(/&amp;/g, "&")).searchParams.get("ct");
+      assert.ok(allowedCampaigns(live).includes(ct), `${name}: ${m[0]}`);
+    }
+  }
+});
+
+test("with IOS_LIVE on: Get the app in the nav, and a badge under Charter's web sign-up", () => {
+  const html = liveFixture().pages["index.html"].after;
+  assert.match(html, /class="store-link nav-get-app" href="https:\/\/apps\.apple\.com\/app\/id1234567890\?pt=118000&ct=site_nav"[^>]*>Get the app</);
+  assert.match(html, /ct=site_charter"[^>]*><img src="\/assets\/app-store-badge\.svg" alt="Download Masa on the App Store"/);
+  // Charter is still bought on the web: its purchase CTA never points at the store.
+  assert.match(html, /href="https:\/\/app\.masa\.life\/login\?mode=signup"[^>]*>Create your account</);
+});
+
+test("IOS_LIVE on refuses to render without the app ID, provider token or badge", () => {
+  const root = mkdtempSync(join(tmpdir(), "masa-live-"));
+  cpSync(join(ROOT, "index.html"), join(root, "index.html"));
+  assert.throws(() => renderAll(withCfg({ IOS_LIVE: true }), root), /appId[\s\S]*app-store-badge\.svg is missing/);
+});
+
+const UA = {
+  iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+  ipadOld: "Mozilla/5.0 (iPad; CPU OS 12_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/12.1 Mobile/15E148 Safari/604.1",
+  ipadMac: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15",
+  mac: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+  windows: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+  android: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36",
+  androidTablet: "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+};
+
+test("device rules: iPhone gets the badge, desktop the QR, Android and the rest web sign-up", async () => {
+  const { masaDevice } = await import("./device.mjs");
+  assert.equal(masaDevice(UA.iphone, 5, false), "ios");
+  assert.equal(masaDevice(UA.mac, 0, false), "desktop");
+  assert.equal(masaDevice(UA.windows, 0, false), "desktop");
+  assert.equal(masaDevice(UA.android, 5, false), "other");
+  assert.equal(masaDevice(UA.androidTablet, 5, false), "other");
+  assert.equal(masaDevice("", 0, false), "other");
+  // iPadOS Safari says Macintosh; touch points give it away.
+  assert.equal(masaDevice(UA.ipadMac, 5, false), "desktop");
+  assert.equal(masaDevice(UA.ipadMac, 5, true), "ios");
+  assert.equal(masaDevice(UA.ipadOld, 5, true), "ios");
+  assert.equal(masaDevice(UA.ipadOld, 5, false), "desktop");
+});
+
+test("with IOS_LIVE on, the hero has the badge, web sign-up and QR, and the page script sets the device", () => {
+  const html = liveFixture().pages["index.html"].after;
+  const hero = html.slice(html.indexOf("<!-- render:hero-cta -->"), html.indexOf("<!-- /render:hero-cta -->"));
+  assert.match(hero, /class="hero-badge" href="[^"]*ct=site_hero"[^>]*><img src="\/assets\/app-store-badge\.svg" alt="Download Masa on the App Store"/);
+  assert.match(hero, /class="cta hero-signup"[^>]*>Create your free account</);
+  assert.match(hero, /class="store-qr"[\s\S]*src="\/assets\/app-store-qr\.svg"/);
+  assert.doesNotMatch(hero, /Coming to iPhone/);
+  // No JavaScript: no data-device, so nothing hides the badge or sign-up, and the QR's default is hidden.
+  const css = html.slice(html.indexOf("<!-- render:head-ios -->"), html.indexOf("<!-- /render:head-ios -->"));
+  assert.match(css, /^\s*\.store-qr \{ display: none; \}/m);
+  for (const rule of css.match(/^.*\{[^}]*\}$/gm)) {
+    if (/hero-badge|hero-signup|store-link/.test(rule)) assert.match(rule, /html\[data-device=/, rule);
+  }
+  // Run the page's own script with each user agent.
+  const script = css.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const run = (ua, tp) => {
+    const attrs = {};
+    new Function("navigator", "document", script)({ userAgent: ua, maxTouchPoints: tp }, { documentElement: { setAttribute: (k, v) => (attrs[k] = v) } });
+    return attrs["data-device"];
+  };
+  assert.equal(run(UA.iphone, 5), "ios");
+  assert.equal(run(UA.mac, 0), "desktop");
+  assert.equal(run(UA.ipadMac, 5), cfg.ipadSupported ? "ios" : "desktop");
+  assert.equal(run(UA.android, 5), "other");
+});
+
+test("IOS_LIVE on refuses a QR code that encodes another link", () => {
+  const { root, live } = liveFixture();
+  writeFileSync(join(root, "assets", "app-store-qr.svg"), '<svg data-url="https://apps.apple.com/app/id1?pt=1&amp;ct=site_qr"/>');
+  assert.throws(() => renderAll(live, root), /does not encode/);
+});
+
+test("with IOS_LIVE on, every page has the Smart App Banner meta, and only the homepage has the device script", () => {
+  const { pages } = liveFixture();
+  for (const [name, p] of Object.entries(pages)) {
+    assert.match(p.after, /<meta name="apple-itunes-app" content="app-id=1234567890" \/>/, name);
+    assert.equal(/data-device/.test(p.after), name === "index.html", name);
+  }
+});
+
+test("with IOS_LIVE on, Charter says it carries over to the iPhone app", () => {
+  const html = liveFixture().pages["index.html"].after;
+  const cta = html.indexOf(">Create your account<");
+  const line = html.indexOf("Already have the iPhone app? Your Charter membership applies there the moment you claim it.");
+  assert.ok(cta > 0 && line > cta, "the line sits under the CTA");
+  assert.match(html, /claimed on the web at app\.masa\.life while seats remain\. It works in the iPhone app too\./);
+});
+
+test("with IOS_LIVE on, the press page has the app: link, icons, screenshots and launch note, no founder photo", () => {
+  const html = liveFixture().pages["press.html"].after;
+  const app = html.slice(html.indexOf("<!-- render:press-ios -->"), html.indexOf("<!-- /render:press-ios -->"));
+  assert.match(app, /ct=site_press"/);
+  assert.match(app, /masa-app-icon-1024\.png/);
+  assert.match(app, /masa-app-icon-512\.png/);
+  assert.equal((app.match(/<figure>/g) || []).length, 3);
+  assert.match(app, /Masa is on iPhone\./);
+  assert.doesNotMatch(app, /founder/i);
+});
+
+test("IOS_LIVE on refuses the press page without a launch note or with too few screenshots", () => {
+  const { root, live } = liveFixture();
+  assert.throws(() => renderAll({ ...live, press: { ...live.press, launchNote: null } }, root), /launchNote/);
+  assert.throws(() => renderAll({ ...live, press: { ...live.press, screenshots: live.press.screenshots.slice(0, 2) } }, root), /3 to 5/);
+});
+
+test("the switch removes \"Coming to iPhone\" from every page (item 15)", () => {
+  assert.match(page("index.html"), /Coming to iPhone on/);
+  for (const [name, p] of Object.entries(liveFixture().pages)) assert.doesNotMatch(p.after, /Coming to iPhone/, name);
+});
+
+// Standing rule: no third-party scripts, fonts, images or CDNs.
+test("no page or stylesheet loads anything from another host, before or after launch", () => {
+  // Anything the browser fetches: scripts, stylesheets, icons, preloads, images, frames, CSS urls.
+  const FETCHED = /(<script[^>]+src=|<link[^>]+rel=["']?(?:stylesheet|icon|apple-touch-icon|preload|modulepreload|manifest|prefetch|preconnect|dns-prefetch)[^>]*href=|<img[^>]+src=|<source[^>]+srcset=|<iframe[^>]+src=|url\(|@import\s+)["']?((?:https?:)?\/\/[^"')\s>]*)/gi;
+  const check = (name, raw) => {
+    const text = raw.replace(/<!--[\s\S]*?-->/g, ""); // comments explain history; they fetch nothing
+    for (const m of text.matchAll(FETCHED)) {
+      if (!/^(https:)?\/\/masa\.life\//.test(m[2])) assert.fail(`${name} loads from another host: ${m[0]}`);
+    }
+    assert.doesNotMatch(text, /fonts\.googleapis|fonts\.gstatic|cdnjs|jsdelivr|unpkg|googletagmanager|google-analytics|connect\.facebook|tools\.applemarketingtools/i, name);
+  };
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "_headers"]) check(name, page(name));
+  for (const [name, p] of Object.entries(liveFixture().pages)) check(`${name} (IOS_LIVE)`, p.after);
+});
+
+test("no underlined text links in the blocks this change adds", () => {
+  const { pages } = liveFixture();
+  for (const [name, p] of Object.entries(pages)) {
+    for (const m of p.after.matchAll(/<!-- render:([a-z-]+) -->([\s\S]*?)<!-- \/render:\1 -->/g)) {
+      assert.doesNotMatch(m[2], /text-decoration:\s*underline|class="(file-link|story-link)"/, `${name} ${m[1]}`);
+    }
+  }
+  assert.match(page("support.html"), /a \{ color: #4A4E5A; text-decoration: none;/);
+});

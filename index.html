@@ -434,6 +434,8 @@
         ]
       }
     </script>
+    <!-- render:head-ios -->
+    <!-- /render:head-ios -->
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
@@ -454,7 +456,9 @@
             <a class="nav-link" data-target="charter" href="#charter">Charter</a>
             <a class="nav-link" data-target="story" href="#story">Founder's story</a>
             <a class="nav-link" data-target="contact" href="#contact">Contact</a>
+            <!-- render:nav-cta -->
             <a href="https://app.masa.life" class="cta" style="font-size:14px; font-weight:500; color:#FAF8F5; background:#4A4E5A; padding:10px 20px; border-radius:24px;">Open Masa</a>
+            <!-- /render:nav-cta -->
           </nav>
         </div>
       </header>
@@ -465,10 +469,13 @@
         <div style="flex:1 1 460px;">
           <h1 style="font-family:'Cormorant Garamond',serif; font-weight:500; letter-spacing:-0.02em; font-size:clamp(38px,5vw,60px); line-height:1.08; margin:0 0 20px; color:#2f323b;">Built for her whole story — cycles, fertility, pregnancy, postpartum, and the seasons in between.</h1>
           <p style="font-size:clamp(16px,1.6vw,19px); color:#3A3A3A; max-width:480px; margin:0 0 32px;">One place to track, reflect, and prepare. When your season changes, Masa changes with you, and your history comes along. No ads, no noise, no presumed outcome.</p>
+          <!-- render:hero-cta -->
           <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
             <a href="https://app.masa.life/login?mode=signup" class="cta" style="font-size:15px; font-weight:500; color:#FAF8F5; background:#4A4E5A; padding:14px 28px; border-radius:26px;">Create your free account</a>
             <a href="#offerings" style="font-size:15px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:14px 28px; border-radius:26px;">See what Masa offers</a>
           </div>
+          <p style="font-size:14px; font-weight:500; color:#4A4E5A; margin:18px 0 0;">Coming to iPhone on January 15.</p>
+          <!-- /render:hero-cta -->
           <p style="font-size:13px; color:#64748B; margin-top:18px;">Masa Core is free forever. Charter is $299 once — Life, for life — while 500 seats remain.</p>
         </div>
 
@@ -617,7 +624,7 @@
               </div>
               <div>
                 <div style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:17px; color:#2f323b; margin:0 0 4px;">Medications and supplements</div>
-                <div style="font-size:14px; color:#64748B; line-height:1.5;">A supply tracker with refill and dose reminders.</div>
+                <div style="font-size:14px; color:#64748B; line-height:1.5;">A supply tracker that tells you when you’re running low, with dose reminders.</div>
               </div>
               <div>
                 <div style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:17px; color:#2f323b; margin:0 0 4px;">Through the hard seasons</div>
@@ -645,26 +652,67 @@
         </div>
       </div>
 
+      <!-- PRICING: web prices, from site.config.json. -->
+      <!-- render:pricing -->
+      <div id="pricing" style="max-width:1160px; margin:0 auto; padding:72px 32px 0;">
+        <div style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#4A4E5A; margin-bottom:10px; text-align:center;">Pricing</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(26px,3vw,36px); margin:0 0 36px; letter-spacing:-0.02em; color:#2f323b; text-align:center;">Plans and prices</h2>
+        <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px;">
+        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Core</h3>
+          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">Free</span> <span style="font-size:14px; color:#4A4E5A;">forever</span></p>
+        </li>
+        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Pro</h3>
+          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">$12.99</span> <span style="font-size:14px; color:#4A4E5A;">/mo</span></p>
+          <p style="font-size:14px; color:#3A3A3A; margin:0;">or $140/yr</p>
+          <p style="font-size:14px; color:#4A4E5A; margin:0; line-height:1.5;">14-day free trial.</p>
+        </li>
+        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Life</h3>
+          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">$19.99</span> <span style="font-size:14px; color:#4A4E5A;">/mo</span></p>
+          <p style="font-size:14px; color:#3A3A3A; margin:0;">or $215/yr</p>
+          <p style="font-size:14px; color:#4A4E5A; margin:0; line-height:1.5;">Includes Guide.</p>
+        </li>
+        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Guide add-on</h3>
+          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">+$9.99</span> <span style="font-size:14px; color:#4A4E5A;">/mo</span></p>
+          <p style="font-size:14px; color:#3A3A3A; margin:0;">or +$107/yr</p>
+          <p style="font-size:14px; color:#4A4E5A; margin:0; line-height:1.5;">For Core and Pro.</p>
+        </li>
+        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
+          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Charter</h3>
+          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">$299</span> <span style="font-size:14px; color:#4A4E5A;">once</span></p>
+          <p style="font-size:14px; color:#4A4E5A; margin:0; line-height:1.5;">First 500 members.</p>
+          <a href="#charter" style="align-self:flex-start; margin-top:auto; font-size:14px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:8px 18px; border-radius:20px;">About Charter</a>
+        </li>
+        </ul>
+      </div>
+      <!-- /render:pricing -->
+
       <!-- MEMBER VOICES: quotes members gave Masa, as already posted on
-           Instagram. Plain markup only — no Review markup in the JSON-LD. -->
+           Instagram. Plain markup only — no Review markup in the JSON-LD.
+           Each quote has a visible flag in site.config.json. -->
+      <!-- render:testimonials -->
       <div style="max-width:1160px; margin:0 auto; padding:72px 32px 0;">
         <div style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#64748B; margin-bottom:10px; text-align:center;">From members</div>
         <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(26px,3vw,36px); margin:0 0 36px; letter-spacing:-0.02em; color:#2f323b; text-align:center;">In their words</h2>
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
-            <figure style="margin:0; background:#F3EFEA; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
-              <blockquote style="margin:0; font-family:'Cormorant Garamond',serif; font-size:21px; line-height:1.4; color:#2f323b;">“Masa is like my virtual companion that doesn’t judge me. It helps me reflect on how I felt in certain situations, so I can better understand myself.”</blockquote>
-              <figcaption style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#64748B;">Marie S. · on a resting journey</figcaption>
-            </figure>
-            <figure style="margin:0; background:#F3EFEA; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
-              <blockquote style="margin:0; font-family:'Cormorant Garamond',serif; font-size:21px; line-height:1.4; color:#2f323b;">“I especially love the verses, emotion check-ins, and journal feature.”</blockquote>
-              <figcaption style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#64748B;">Masa member</figcaption>
-            </figure>
-            <figure style="margin:0; background:#F3EFEA; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
-              <blockquote style="margin:0; font-family:'Cormorant Garamond',serif; font-size:21px; line-height:1.4; color:#2f323b;">“Sometimes it’s difficult to talk about what I’m feeling with other people, so being able to write it down privately is really helpful.”</blockquote>
-              <figcaption style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#64748B;">Masa member</figcaption>
-            </figure>
+          <figure style="margin:0; background:#F3EFEA; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+            <blockquote style="margin:0; font-family:'Cormorant Garamond',serif; font-size:21px; line-height:1.4; color:#2f323b;">“Masa is like my virtual companion that doesn’t judge me. It helps me reflect on how I felt in certain situations, so I can better understand myself.”</blockquote>
+            <figcaption style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#64748B;">Marie S. · on a resting journey</figcaption>
+          </figure>
+          <figure style="margin:0; background:#F3EFEA; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+            <blockquote style="margin:0; font-family:'Cormorant Garamond',serif; font-size:21px; line-height:1.4; color:#2f323b;">“I especially love the verses, emotion check-ins, and journal feature.”</blockquote>
+            <figcaption style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#64748B;">Masa member</figcaption>
+          </figure>
+          <figure style="margin:0; background:#F3EFEA; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+            <blockquote style="margin:0; font-family:'Cormorant Garamond',serif; font-size:21px; line-height:1.4; color:#2f323b;">“Sometimes it’s difficult to talk about what I’m feeling with other people, so being able to write it down privately is really helpful.”</blockquote>
+            <figcaption style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#64748B;">Masa member</figcaption>
+          </figure>
         </div>
       </div>
+      <!-- /render:testimonials -->
 
       <!-- CHARTER -->
       <div id="charter" class="section" style="max-width:1160px; margin:0 auto; padding:80px 32px;">
@@ -677,7 +725,9 @@
                             <li style="padding:6px 0; border-top:1px solid rgba(250,248,245,0.15);">A direct line to shape what we build next</li>
               <li style="padding:6px 0; border-top:1px solid rgba(250,248,245,0.15); border-bottom:1px solid rgba(250,248,245,0.15);">Every season, in one place, as they arrive</li>
             </ul>
-            <p style="font-size:13px; color:rgba(250,248,245,0.6); margin:0 0 28px;">Charter is claimed inside the app, on the plan screen, for as long as seats remain.</p>
+            <!-- render:charter-claim -->
+            <p style="font-size:13px; color:rgba(250,248,245,0.6); margin:0 0 28px;">Charter is claimed on the web at app.masa.life while seats remain.</p>
+            <!-- /render:charter-claim -->
 
             <div style="border-top:1px solid rgba(250,248,245,0.15); padding-top:24px;">
               <div style="font-family:'Cormorant Garamond',serif; font-size:19px; color:#FAF8F5; margin-bottom:14px;">What Charter means now</div>
@@ -697,6 +747,8 @@
               removed after Masa opened on 8 October 2026.
             -->
             <a href="https://app.masa.life/login?mode=signup" style="display:block; text-align:center; font-size:15px; font-weight:500; color:#FAF8F5; background:#4A4E5A; padding:13px; border-radius:10px;">Create your account</a>
+            <!-- render:charter-ios -->
+            <!-- /render:charter-ios -->
 
           </div>
         </div>
@@ -807,6 +859,7 @@
             <a href="https://app.masa.life/terms" style="font-size:13px; color:#64748B;">App terms</a>
             <a href="/accessibility" style="font-size:13px; color:#64748B;">Accessibility</a>
             <a href="/press" style="font-size:13px; color:#64748B;">Press</a>
+            <a href="/support" style="font-size:13px; color:#64748B;">Support</a>
             <a href="mailto:hello@masa.life" style="font-size:13px; color:#64748B;">Contact</a>
             <!--
               A hairline, not another policy link. The privacy, terms,
