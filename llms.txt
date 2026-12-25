@@ -25,7 +25,8 @@ authoritative over anything summarised here.
 - [Press](https://masa.life/press): the press kit. Short description, logo
   files, product images, the founder bio, and press@masa.life.
 - [Website Privacy Notice](https://masa.life/privacy): what this website
-  collects, which is nothing typed and no tracking.
+  collects: nothing typed, no third-party analytics, and a daily total of visits
+  from links Masa posts.
 - [Privacy Policy](https://app.masa.life/privacy-policy): the Masa app's policy,
   how member data is handled, including the consumer health data disclosures.
 - [Terms of Service](https://app.masa.life/terms): the terms that govern use of

@@ -173,9 +173,15 @@
     </footer>
     <!--
       Passes the ad's utm_source and utm_campaign, and nothing else, on to
-      sign-up, for the app to count as daily totals. Nothing is stored or sent
-      from here. If either is missing, or with JavaScript off, the link
-      stays plain sign-up. The app decides which names it accepts.
+      sign-up, for the app to count as daily totals. If either is missing, or
+      with JavaScript off, the link stays plain sign-up. The app decides which
+      names it accepts.
+
+      Then tells the app this page was opened, with the same two values and no
+      cookies, once per tab (masa.life/privacy, "Counting visits from our
+      posts"). The tab keeps only a "1". If it cannot keep that, or the request
+      fails, nothing is counted and the page works the same. text/plain, so the
+      browser sends no extra preflight request.
     -->
     <script>
       (function () {
@@ -187,6 +193,18 @@
         var tags = "&utm_source=" + encodeURIComponent(source) + "&utm_campaign=" + encodeURIComponent(campaign);
         var links = document.querySelectorAll("a[data-signup]");
         for (var i = 0; i < links.length; i++) links[i].setAttribute("href", links[i].getAttribute("href") + tags);
+        try {
+          if (sessionStorage.getItem("masa.start_counted")) return;
+          sessionStorage.setItem("masa.start_counted", "1");
+          fetch("https://app.masa.life/api/public/campaign-landing", {
+            method: "POST",
+            mode: "cors",
+            credentials: "omit",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({ source: source, campaign: campaign })
+          }).catch(function () {});
+        } catch (e) {}
       })();
     </script>
   </body>

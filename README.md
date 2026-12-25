@@ -25,8 +25,9 @@ the sitemap. If the host ever changes, they all change together.
   only copy: the app has no page of its own and links here.
 - `privacy.html` — the website privacy notice, served at `masa.life/privacy`. It covers this site
   only; the app's Privacy Policy and Terms live at app.masa.life and are linked as the app's. It
-  says the site has no forms, analytics, trackers or cookies of its own, so adding any of those
-  means changing this page in the same commit.
+  says the site has no forms, third-party analytics, trackers or cookies of its own, and describes
+  the one count /start sends, so adding or changing any of those means changing this page in the
+  same commit.
 - `reading.html` — public articles and tool outlines, served at `masa.life/reading`. The
   homepage does not render this list. `node scripts/check-reading-links.mjs` fails if the
   /reading list or either page's ItemList JSON-LD drift apart. Add a URL only after it
@@ -35,11 +36,11 @@ the sitemap. If the host ever changes, they all change together.
   URL. Members are sent to Help in the app; its two addresses come from `site.config.json`.
 - `start.html` — the page ads, flyers and campaign links open, served at `masa.life/start`. One
   button: web sign-up, or the App Store badge on iPhone once `IOS_LIVE` is on. It is `noindex`, not in the sitemap, and no page links to it; keep it that
-  way. Its script copies `utm_source` and `utm_campaign`, and nothing else, onto the sign-up link; it
-  stores and sends nothing. Counting them is the app's job (masa-app
-  `src/lib/campaignLink.ts`): until that change is live there (the page
-  list, the `/login` path and the database's own list all have to accept `start`), nothing from here
-  is counted. A visit then means reaching sign-up, not opening this page. Name campaigns with lowercase letters, numbers and hyphens
+  way. Its script copies `utm_source` and `utm_campaign`, and nothing else, onto the sign-up link,
+  then posts the same two to the app once per tab (`https://app.masa.life/api/public/campaign-landing`),
+  with no cookies. The tab keeps only a "1" in sessionStorage. The app counts daily totals per link
+  (masa-app `src/lib/campaignLink.ts`): `landing` is this page opened, `start` is sign-up reached.
+  No other page sends anything. Name campaigns with lowercase letters, numbers and hyphens
   only, 32 characters at most, and never a health topic. The source must be `instagram`, `tiktok`,
   `facebook`, `x`, `email` or `other`, so a flyer uses `other`; the app drops anything else. An ad
   link looks like
@@ -101,7 +102,7 @@ the sitemap. If the host ever changes, they all change together.
   the one page that has to look real. Instagram is `@app.masa.life`, because
   `masa.life` and `masalife` were both taken; TikTok, YouTube, Facebook and
   Pinterest are not listed because they were not confirmed live.
-- No analytics. Nothing here measures whether any of the search work below
+- No analytics beyond the one count /start sends (above). Nothing here measures whether any of the search work below
   lands; Search Console is the only feedback loop the page currently has.
 - `index`able (the previous `noindex` has been removed so Apple can verify the site).
 
