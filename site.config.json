@@ -110,9 +110,27 @@
   },
   "trying": {
     "screens": [
-      { "file": "", "caption": "Know where you are in your cycle.", "alt": "", "width": 780, "height": 1693 },
-      { "file": "", "caption": "Your temperatures, charted for you.", "alt": "", "width": 780, "height": 1693 },
-      { "file": "", "caption": "Your words stay yours.", "alt": "", "width": 780, "height": 1693 }
+      {
+        "file": "this-cycle.webp",
+        "caption": "Know where you are in your cycle.",
+        "alt": "Masa’s This cycle screen for a natural cycle on day 15: period and fertile window done, and the wait since December 24 now.",
+        "width": 780,
+        "height": 993
+      },
+      {
+        "file": "temperature-chart.webp",
+        "caption": "Your temperatures, charted for you.",
+        "alt": "Masa’s cycle chart: 14 morning temperatures over the period, the fertile window and the wait, with estimated ovulation marked on December 23, and flow, cervical mucus and ovulation tests below.",
+        "width": 780,
+        "height": 914
+      },
+      {
+        "file": "journal.webp",
+        "caption": "Your words stay yours.",
+        "alt": "Masa’s journal: a line for today, under a note that says the journal is private, Masa staff don’t read it, and it’s never used to train or power AI.",
+        "width": 780,
+        "height": 1111
+      }
     ]
   },
   "support": {
