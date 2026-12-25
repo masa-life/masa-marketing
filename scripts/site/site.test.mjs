@@ -290,7 +290,9 @@ test("/start has the approved copy, is noindex, and nothing on the site links to
   assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["The full record of every cycle.", "Walk into every visit ready.", "Your words stay yours."]);
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "sitemap.xml", "llms.txt"]) {
-    assert.doesNotMatch(page(name), /href="(https:\/\/masa\.life)?\/start"|masa\.life\/start/, name);
+    assert.doesNotMatch(page(name), /href="(https:\/\/masa\.life)?\/start"/, name);
+    // The privacy notice names the page in words, for the count it sends.
+    if (name !== "privacy.html") assert.doesNotMatch(page(name), /masa\.life\/start/, name);
   }
   assert.match(page(".assetsignore"), /^!\/start\.html$/m);
 });
@@ -301,16 +303,81 @@ test("/start's only ways out are sign-up and the three footer links", () => {
   assert.deepEqual(hrefs, [signup, signup, "/privacy", "https://app.masa.life/terms", "/support"]);
 });
 
+const LANDING = "https://app.masa.life/api/public/campaign-landing";
+// Runs start.html's script as a page load. The script sees only what is passed
+// in, so reading anything else (cookies, referrer, navigator) throws or is caught here.
+function runStart(html, search, { tab = {}, storage, send = () => Promise.resolve() } = {}) {
+  const script = html.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/)[1];
+  const links = signupHrefs(html).map((href) => ({ href, getAttribute: () => href, setAttribute(_k, v) { this.href = v; } }));
+  assert.equal(links.length, 2);
+  const sent = [];
+  const sessionStorage = storage ?? { getItem: (k) => tab[k] ?? null, setItem: (k, v) => void (tab[k] = v) };
+  const fetch = (url, init) => (sent.push({ url, init }), send());
+  const none = undefined;
+  new Function("window", "location", "document", "sessionStorage", "fetch", "localStorage", "navigator", "screen", "XMLHttpRequest", "Image", script)(
+    { URLSearchParams }, { search }, { querySelectorAll: () => links }, sessionStorage, fetch, none, none, none, none, none,
+  );
+  assert.equal(links[0].href, links[1].href);
+  return { href: links[0].href, sent, tab };
+}
+
+test("/start tells the app it was opened, once per tab, with the two values and no cookies", () => {
+  const html = page("start.html");
+  const ad = "?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest&fbclid=abc&email=a%40b.c";
+  const first = runStart(html, ad);
+  // Compared whole: one more field, header or option fails.
+  assert.deepEqual(first.sent, [{
+    url: LANDING,
+    init: {
+      method: "POST",
+      mode: "cors",
+      credentials: "omit",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain" },
+      body: '{"source":"instagram","campaign":"reel-retest"}',
+    },
+  }]);
+  assert.deepEqual(first.tab, { "masa.start_counted": "1" });
+  const reload = runStart(html, ad, { tab: first.tab });
+  assert.deepEqual(reload.sent, []);
+  assert.equal(reload.href, first.href);
+  assert.equal(runStart(html, ad).sent.length, 1, "a new tab counts again");
+});
+
+test("/start sends and stores nothing without both parameters", () => {
+  for (const search of ["", "?utm_source=instagram", "?utm_campaign=reel-retest", "?utm_source=&utm_campaign=reel-retest", "?fbclid=abc"]) {
+    const { sent, tab } = runStart(page("start.html"), search);
+    assert.deepEqual([sent, tab], [[], {}], search);
+  }
+});
+
+test("/start's buttons keep their tags when the request or tab storage is blocked", async () => {
+  const html = page("start.html");
+  const ad = "?utm_source=instagram&utm_campaign=reel-retest";
+  const want = "https://app.masa.life/login?mode=signup&utm_source=instagram&utm_campaign=reel-retest";
+  assert.equal(runStart(html, ad, { send: () => Promise.reject(new TypeError("blocked")) }).href, want);
+  assert.equal(runStart(html, ad, { send: () => { throw new TypeError("blocked"); } }).href, want);
+  const deny = () => { throw new Error("denied"); };
+  for (const storage of [{ getItem: deny, setItem: deny }, { getItem: () => null, setItem: deny }]) {
+    const r = runStart(html, ad, { storage });
+    assert.equal(r.href, want);
+    assert.deepEqual(r.sent, [], "no way to keep it to one per tab, so nothing is sent");
+  }
+  await new Promise((done) => setTimeout(done, 0)); // an unhandled rejection fails the run
+});
+
+test("only /start sends anything, and the privacy notice says what", () => {
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+    assert.doesNotMatch(page(name), /campaign-landing|\bfetch\(|sendBeacon|XMLHttpRequest/, name);
+  }
+  const privacy = page("privacy.html");
+  assert.ok(privacy.includes("runs no third-party analytics, advertising, tracking pixels or social-media trackers"));
+  assert.ok(privacy.includes("<h2>Counting visits from our posts</h2>\n      <p>Some links we post ourselves, for example on Instagram, open masa.life/start with a short tag naming the post. When the page opens, it sends that tag to the Masa app once, and we add one to a daily total for that post. We do not save your IP address, your device or anything else about you with the total, and we do not tell the platform where you saw the post. Your browser remembers that the visit was counted only until you close the tab.</p>"));
+});
+
 test("/start passes utm_source and utm_campaign to sign-up, and nothing else", () => {
   const html = page("start.html");
-  const script = html.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/)[1];
-  const run = (search) => {
-    const links = signupHrefs(html).map((href) => ({ href, getAttribute: () => href, setAttribute(_k, v) { this.href = v; } }));
-    assert.equal(links.length, 2);
-    new Function("window", "location", "document", script)({ URLSearchParams }, { search }, { querySelectorAll: () => links });
-    assert.equal(links[0].href, links[1].href);
-    return links[0].href;
-  };
+  const run = (search) => runStart(html, search).href;
   const plain = "https://app.masa.life/login?mode=signup";
   assert.equal(run("?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest&fbclid=abc&email=a%40b.c"), `${plain}&utm_source=instagram&utm_campaign=reel-retest`);
   assert.equal(run(""), plain);
