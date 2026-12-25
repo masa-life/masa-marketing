@@ -283,11 +283,11 @@ test("/start has the approved copy, is noindex, and nothing on the site links to
     "<h1>Your cycle, fertility and pregnancy, in one calm place.</h1>",
     "Track meds, scans, cycles and appointments, from trying to conceive through IVF, pregnancy and postpartum.</p>",
     "Free to start · No ads, ever.",
-    "Tracking your cycle, meds and early pregnancy is free. IUI, IVF, scans, later pregnancy and postpartum need a paid plan.",
+    "Tracking your cycle, meds and early pregnancy is free. IUI, IVF, scans, later pregnancy, postpartum and visit prep need a paid plan.",
     "Built by a woman who’s walked this path.",
     "Every season, yours.",
   ]) assert.ok(html.includes(s), s);
-  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["The full record of every cycle.", "Walk into every visit ready.", "A journal no feature reads."]);
+  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["The full record of every cycle.", "Walk into every visit ready.", "Your words stay yours."]);
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "sitemap.xml", "llms.txt"]) {
     assert.doesNotMatch(page(name), /href="(https:\/\/masa\.life)?\/start"|masa\.life\/start/, name);

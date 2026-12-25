@@ -37,8 +37,9 @@ the sitemap. If the host ever changes, they all change together.
   button: web sign-up, or the App Store badge on iPhone once `IOS_LIVE` is on. It is `noindex`, not in the sitemap, and no page links to it; keep it that
   way. Its script copies `utm_source` and `utm_campaign`, and nothing else, onto the sign-up link; it
   stores and sends nothing. Counting them is the app's job (masa-app
-  `src/lib/campaignLink.ts`): until the app has a `start` page in `CAMPAIGN_PAGES`, visits and
-  sign-ups from here are not counted. Name campaigns with lowercase letters, numbers and hyphens
+  `src/lib/campaignLink.ts`): until that change is live there (the page
+  list, the `/login` path and the database's own list all have to accept `start`), nothing from here
+  is counted. A visit then means reaching sign-up, not opening this page. Name campaigns with lowercase letters, numbers and hyphens
   only, 32 characters at most, and never a health topic. The source must be `instagram`, `tiktok`,
   `facebook`, `x`, `email` or `other`, so a flyer uses `other`; the app drops anything else. An ad
   link looks like
