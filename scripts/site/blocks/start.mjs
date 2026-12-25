@@ -36,7 +36,7 @@ export const startScreens = {
     const figures = ready.map((s) => {
       const src = `assets/start/${s.file}`;
       if (!existsSync(join(root, src))) throw new Error(`${src} is listed in start.screens but is missing`);
-      if (!s.alt || !s.width || !s.height) throw new Error(`${src} needs alt, width and height in start.screens`);
+      if (!s.caption || !s.alt || !s.width || !s.height) throw new Error(`${src} needs caption, alt, width and height in start.screens`);
       return `  <figure>
     <img src="/${src}" alt="${esc(s.alt)}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async" />
     <figcaption>${esc(s.caption)}</figcaption>

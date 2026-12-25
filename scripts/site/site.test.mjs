@@ -346,7 +346,7 @@ test("/start shows a screen only when its image is there, with alt text and a si
   assert.match(render([meds, { ...meds, file: "", caption: "Later" }]), /<img src="\/assets\/start\/meds\.png" alt="Medications" width="780" height="1695"[\s\S]*<figcaption>Every med</);
   assert.doesNotMatch(render([meds, { ...meds, file: "", caption: "Later" }]), /Later/);
   assert.throws(() => render([{ ...meds, file: "gone.png" }]), /is missing/);
-  assert.throws(() => render([{ ...meds, alt: "" }]), /needs alt/);
+  for (const key of ["caption", "alt", "width", "height"]) assert.throws(() => render([{ ...meds, [key]: undefined }]), /needs caption, alt/, key);
 });
 
 test("no underlined text links in the blocks this change adds", () => {
