@@ -10,7 +10,8 @@
       "site_nav",
       "site_charter",
       "site_qr",
-      "site_press"
+      "site_press",
+      "start_page"
     ],
     "offSiteCampaigns": [
       "flyer_clinic",
@@ -81,6 +82,31 @@
       "caption": "Masa member"
     }
   ],
+  "start": {
+    "screens": [
+      {
+        "file": "",
+        "caption": "Every med, every dose, in one place.",
+        "alt": "",
+        "width": 0,
+        "height": 0
+      },
+      {
+        "file": "",
+        "caption": "Every scan, charted.",
+        "alt": "",
+        "width": 0,
+        "height": 0
+      },
+      {
+        "file": "",
+        "caption": "Then pregnancy, week by week.",
+        "alt": "",
+        "width": 0,
+        "height": 0
+      }
+    ]
+  },
   "support": {
     "email": "hello@masa.life",
     "memberEmail": "support@masa.life",

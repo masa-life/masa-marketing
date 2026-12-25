@@ -14,11 +14,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { appStoreLink } from "../appstore.mjs";
 import { esc, indent } from "../html.mjs";
+import { SIGNUP } from "../signup.mjs";
 import { badge } from "./appstore.mjs";
 
 export const QR = "assets/app-store-qr.svg";
-
-const SIGNUP = "https://app.masa.life/login?mode=signup";
 
 function beforeLaunch(cfg) {
   return `<div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">

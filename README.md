@@ -33,6 +33,15 @@ the sitemap. If the host ever changes, they all change together.
   returns 200 with no `noindex`.
 - `support.html` — the support page, served at `masa.life/support`: the App Store Connect Support
   URL. Members are sent to Help in the app; its two addresses come from `site.config.json`.
+- `start.html` — the page ads, flyers and campaign links open, served at `masa.life/start`. One
+  button, to web sign-up. It is `noindex`, not in the sitemap, and no page links to it; keep it that
+  way. Its script copies `utm_source` and `utm_campaign`, and nothing else, onto the sign-up link; it
+  stores and sends nothing. The app counts them (masa-app `src/lib/campaignLink.ts`) and drops a
+  campaign name that has anything but lowercase letters, numbers and hyphens, or that names a health
+  topic. An ad link looks like
+  `https://masa.life/start?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest`. The three
+  app screens go in `assets/start/` and are listed, with alt text and size, in `start.screens`; one
+  with no file is left out.
 - `press.html` — the press kit, served at `masa.life/press`. The short description, logo files,
   product screenshots, founder bio, and `press@masa.life`. Screenshots and the fact file live in
   `assets/press/`. `python3 scripts/make-press-kit.py` rebuilds `assets/press/masa-press-kit.zip`
@@ -136,6 +145,7 @@ Store Connect's campaign report stays readable. The campaigns:
 | `site_charter` | Badge in the Charter section |
 | `site_qr` | The QR code beside desktop sign-up |
 | `site_press` | masa.life/press |
+| `start_page` | Badges on masa.life/start |
 | `flyer_clinic` | Printed clinic flyers |
 | `ig_bio` | The Instagram bio link |
 
@@ -174,7 +184,8 @@ What changes: the hero leads with the badge on iPhone and shows a QR code
 beside web sign-up on desktop (decided in the browser from the user agent,
 nothing stored or sent; with JavaScript off the badge and sign-up both
 show); "Get the app" in the nav; a badge and the "Already have the iPhone
-app?" line under Charter; the Smart App Banner meta on every page; the app
+app?" line under Charter; the Smart App Banner meta on every page
+but /start; on /start, the badge in place of "Start free" on iPhone; the app
 on /press; and "Coming to iPhone" goes. Charter is still bought on the web
 only.
 

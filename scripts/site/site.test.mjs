@@ -82,7 +82,7 @@ test("support page: Help for members, support@ if they can't sign in, hello@ for
 });
 
 test("every page's footer links to /support", () => {
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html"]) {
     const footer = page(name).split("<footer")[1];
     assert.ok(footer && footer.includes('href="/support"'), name);
   }
@@ -107,7 +107,7 @@ test("before launch the hero says it is coming to iPhone, with no badge and no G
 const IOS_MARKS = [/on iPhone, where Apple|cost more on iPhone|Prices on iPhone/, /apps\.apple\.com/, /apple-itunes-app/, /app-store-badge/, /app-store-qr/, /Get the app/, /Already have the iPhone app/, /data-device/];
 test("IOS_LIVE is false, and no page carries a badge, banner meta, QR or App Store link", () => {
   assert.equal(cfg.IOS_LIVE, false);
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html"]) {
     for (const mark of IOS_MARKS) assert.doesNotMatch(page(name), mark, `${name} has ${mark}`);
   }
 });
@@ -116,7 +116,7 @@ test("IOS_LIVE is false, and no page carries a badge, banner meta, QR or App Sto
 // launch-day render can be tested before Jerry has the real values.
 function liveFixture(patch = {}) {
   const root = mkdtempSync(join(tmpdir(), "masa-live-"));
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html"]) {
     cpSync(join(ROOT, name), join(root, name));
   }
   mkdirSync(join(root, "assets", "press"), { recursive: true });
@@ -219,11 +219,12 @@ test("IOS_LIVE on refuses a QR code that encodes another link", () => {
   assert.throws(() => renderAll(live, root), /does not encode/);
 });
 
-test("with IOS_LIVE on, every page has the Smart App Banner meta, and only the homepage has the device script", () => {
+test("with IOS_LIVE on, every page but /start has the Smart App Banner meta, and only the homepage and /start have the device script", () => {
   const { pages } = liveFixture();
   for (const [name, p] of Object.entries(pages)) {
-    assert.match(p.after, /<meta name="apple-itunes-app" content="app-id=1234567890" \/>/, name);
-    assert.equal(/data-device/.test(p.after), name === "index.html", name);
+    // /start leaves the banner off: its installs would not count under start_page.
+    assert.equal(p.after.includes('<meta name="apple-itunes-app" content="app-id=1234567890" />'), name !== "start.html", name);
+    assert.equal(/data-device/.test(p.after), name === "index.html" || name === "start.html", name);
   }
 });
 
@@ -268,8 +269,84 @@ test("no page or stylesheet loads anything from another host, before or after la
     }
     assert.doesNotMatch(text, /fonts\.googleapis|fonts\.gstatic|cdnjs|jsdelivr|unpkg|googletagmanager|google-analytics|connect\.facebook|tools\.applemarketingtools/i, name);
   };
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "_headers"]) check(name, page(name));
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html", "_headers"]) check(name, page(name));
   for (const [name, p] of Object.entries(liveFixture().pages)) check(`${name} (IOS_LIVE)`, p.after);
+});
+
+// masa.life/start, the ad page.
+const signupHrefs = (html) => [...html.matchAll(/<a class="[^"]*" href="([^"]*)" data-signup>/g)].map((m) => m[1]);
+
+test("/start has the approved copy, is noindex, and nothing on the site links to it", () => {
+  const html = page("start.html");
+  for (const s of [
+    "<h1>Your cycle, fertility and pregnancy, in one calm place.</h1>",
+    "Track meds, scans, cycles and appointments, from trying to conceive through IVF, pregnancy and postpartum.</p>",
+    "Free to start · No ads, ever.",
+    "Tracking your cycle, meds and early pregnancy is free. IUI, IVF, scans, later pregnancy and postpartum need a paid plan.",
+    "Built by a woman who’s walked this path.",
+    "Every season, yours.",
+  ]) assert.ok(html.includes(s), s);
+  assert.match(html, /<meta name="robots" content="noindex" \/>/);
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "sitemap.xml", "llms.txt"]) {
+    assert.doesNotMatch(page(name), /href="(https:\/\/masa\.life)?\/start"|masa\.life\/start/, name);
+  }
+  assert.match(page(".assetsignore"), /^!\/start\.html$/m);
+});
+
+test("/start's only ways out are sign-up and the three footer links", () => {
+  const hrefs = [...page("start.html").matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1]);
+  const signup = "https://app.masa.life/login?mode=signup";
+  assert.deepEqual(hrefs, [signup, signup, "/privacy", "https://app.masa.life/terms", "/support"]);
+});
+
+test("/start passes utm_source and utm_campaign to sign-up, and nothing else", () => {
+  const html = page("start.html");
+  const script = html.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/)[1];
+  const run = (search) => {
+    const links = signupHrefs(html).map((href) => ({ href, getAttribute: () => href, setAttribute(_k, v) { this.href = v; } }));
+    assert.equal(links.length, 2);
+    new Function("window", "location", "document", script)({ URLSearchParams }, { search }, { querySelectorAll: () => links });
+    assert.equal(links[0].href, links[1].href);
+    return links[0].href;
+  };
+  const plain = "https://app.masa.life/login?mode=signup";
+  assert.equal(run("?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest&fbclid=abc&email=a%40b.c"), `${plain}&utm_source=instagram&utm_campaign=reel-retest`);
+  assert.equal(run(""), plain);
+  assert.equal(run("?utm_source=instagram"), plain);
+  assert.equal(run("?utm_campaign=reel-retest"), plain);
+  // A crafted value stays one value: it cannot add a parameter or change the host.
+  const odd = new URL(run("?utm_source=x%26email%3Da&utm_campaign=%22%3E%23y"));
+  assert.equal(odd.origin, "https://app.masa.life");
+  assert.deepEqual([...odd.searchParams.keys()], ["mode", "utm_source", "utm_campaign"]);
+  assert.equal(odd.hash, "");
+});
+
+test("with IOS_LIVE on, /start leads with the badge on iPhone and web sign-up everywhere else", () => {
+  const html = liveFixture().pages["start.html"].after;
+  assert.equal(html.match(/class="start-badge" href="[^"]*ct=start_page"[^>]*><img src="\/assets\/app-store-badge\.svg"/g).length, 2);
+  assert.equal(html.match(/>Start free</g).length, 2);
+  assert.equal(html.match(/>Or create your free account on the web</g).length, 2);
+  assert.equal(signupHrefs(html).length, 4, "both web links carry the campaign");
+  // No JavaScript: the badge and "Start free" have no rule that hides them.
+  const css = html.slice(html.indexOf("<!-- render:head-ios -->"), html.indexOf("<!-- /render:head-ios -->"));
+  for (const rule of css.match(/^.*\{[^}]*display: none[^}]*\}$/gm)) {
+    if (/start-badge|start-signup/.test(rule)) assert.match(rule, /html\[data-device=/, rule);
+  }
+  assert.match(css, /html\[data-device="ios"\] \.start-signup \{ display: none; \}/);
+  assert.match(css, /html\[data-device="desktop"\] \.start-badge, html\[data-device="other"\] \.start-badge \{ display: none !important; \}/);
+});
+
+test("/start shows a screen only when its image is there, with alt text and a size", () => {
+  const root = mkdtempSync(join(tmpdir(), "masa-start-"));
+  mkdirSync(join(root, "assets", "start"), { recursive: true });
+  writeFileSync(join(root, "assets", "start", "meds.png"), "png");
+  const render = (screens) => BLOCKS["start-screens"].render(withCfg({ start: { screens } }), { pad: "", root });
+  const meds = { file: "meds.png", caption: "Every med", alt: "Medications", width: 780, height: 1695 };
+  assert.equal(render([{ ...meds, file: "" }]), "");
+  assert.match(render([meds, { ...meds, file: "", caption: "Later" }]), /<img src="\/assets\/start\/meds\.png" alt="Medications" width="780" height="1695"[\s\S]*<figcaption>Every med</);
+  assert.doesNotMatch(render([meds, { ...meds, file: "", caption: "Later" }]), /Later/);
+  assert.throws(() => render([{ ...meds, file: "gone.png" }]), /is missing/);
+  assert.throws(() => render([{ ...meds, alt: "" }]), /needs alt/);
 });
 
 test("no underlined text links in the blocks this change adds", () => {
