@@ -332,13 +332,12 @@ test("both ad pages carry the same shared look, header, footer and script", () =
   }
 });
 
-for (const [name, { key, campaign }] of Object.entries(AD_PAGES)) {
+for (const [name, { key }] of Object.entries(AD_PAGES)) {
   test(`/${key}'s only ways out are sign-up and the three footer links`, () => {
     const hrefs = [...page(name).matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1]);
     const signup = "https://app.masa.life/login?mode=signup";
     assert.deepEqual(hrefs, [signup, signup, "/privacy", "https://app.masa.life/terms", "/support"]);
   });
-
 }
 
 const LANDING = "https://app.masa.life/api/public/campaign-landing";
@@ -359,7 +358,7 @@ function runAdPage(html, search, { tab = {}, storage, send = () => Promise.resol
   return { href: links[0].href, sent, tab };
 }
 
-for (const [name, { key, campaign }] of Object.entries(AD_PAGES)) {
+for (const [name, { key }] of Object.entries(AD_PAGES)) {
   test(`/${key} tells the app it was opened, once per tab, with the two values and no cookies`, () => {
     const html = page(name);
     const ad = "?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest&fbclid=abc&email=a%40b.c";
@@ -404,7 +403,6 @@ for (const [name, { key, campaign }] of Object.entries(AD_PAGES)) {
     }
     await new Promise((done) => setTimeout(done, 0)); // an unhandled rejection fails the run
   });
-
 }
 
 test("only the ad pages send anything, and the privacy notice says what", () => {
@@ -446,7 +444,6 @@ for (const [name, { key, campaign }] of Object.entries(AD_PAGES)) {
     assert.match(css, /html\[data-device="ios"\] \.start-signup \{ display: none; \}/);
     assert.match(css, /html\[data-device="desktop"\] \.start-badge, html\[data-device="other"\] \.start-badge \{ display: none !important; \}/);
   });
-
 }
 
 test("an ad page shows a screen only when its image is there, with alt text and a size", () => {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  One entry per page but /start, the noindex ad page. It exists so Search Console has something to submit and
+  One entry per page but /start and /trying, the noindex ad pages. It exists so Search Console has something to submit and
   a lastmod to read, not because a site this small is hard to crawl.
 
   lastmod is hand-set. Keep it to the date the page's copy actually changed —
