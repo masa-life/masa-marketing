@@ -120,6 +120,7 @@ function liveFixture(patch = {}) {
     cpSync(join(ROOT, name), join(root, name));
   }
   mkdirSync(join(root, "assets", "press"), { recursive: true });
+  cpSync(join(ROOT, "assets", "start"), join(root, "assets", "start"), { recursive: true });
   const live = withCfg({ IOS_LIVE: true, ...patch });
   live.appStore = { ...live.appStore, appId: "1234567890", providerToken: "118000", ...(patch.appStore || {}) };
   live.press = { ...live.press, screenshots: ["s1.png", "s2.png", "s3.png"].map((file) => ({ file, alt: `Masa on iPhone: ${file}` })), launchNote: "Masa is on iPhone.", ...(patch.press || {}) };
@@ -286,6 +287,7 @@ test("/start has the approved copy, is noindex, and nothing on the site links to
     "Built by a woman who’s walked this path.",
     "Every season, yours.",
   ]) assert.ok(html.includes(s), s);
+  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["The full record of every cycle.", "Walk into every visit ready.", "A journal no feature reads."]);
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "sitemap.xml", "llms.txt"]) {
     assert.doesNotMatch(page(name), /href="(https:\/\/masa\.life)?\/start"|masa\.life\/start/, name);

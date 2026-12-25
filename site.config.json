@@ -85,25 +85,25 @@
   "start": {
     "screens": [
       {
-        "file": "",
-        "caption": "Every med, every dose, in one place.",
-        "alt": "",
-        "width": 0,
-        "height": 0
+        "file": "this-cycle.webp",
+        "caption": "The full record of every cycle.",
+        "alt": "Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to the wait, the next monitoring scan, and follicle counts charted for each scan.",
+        "width": 780,
+        "height": 1693
       },
       {
-        "file": "",
-        "caption": "Every scan, charted.",
-        "alt": "",
-        "width": 0,
-        "height": 0
+        "file": "visit-prep.webp",
+        "caption": "Walk into every visit ready.",
+        "alt": "Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it.",
+        "width": 780,
+        "height": 1693
       },
       {
-        "file": "",
-        "caption": "Then pregnancy, week by week.",
-        "alt": "",
-        "width": 0,
-        "height": 0
+        "file": "journal.webp",
+        "caption": "A journal no feature reads.",
+        "alt": "Masa’s journal: dated entries from an IVF cycle, each with a feeling beside the date.",
+        "width": 780,
+        "height": 1693
       }
     ]
   },
