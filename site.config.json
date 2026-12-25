@@ -11,7 +11,8 @@
       "site_charter",
       "site_qr",
       "site_press",
-      "start_page"
+      "start_page",
+      "trying_page"
     ],
     "offSiteCampaigns": [
       "flyer_clinic",
@@ -105,6 +106,13 @@
         "width": 780,
         "height": 1693
       }
+    ]
+  },
+  "trying": {
+    "screens": [
+      { "file": "", "caption": "Know where you are in your cycle.", "alt": "", "width": 780, "height": 1693 },
+      { "file": "", "caption": "Your temperatures, charted for you.", "alt": "", "width": 780, "height": 1693 },
+      { "file": "", "caption": "Your words stay yours.", "alt": "", "width": 780, "height": 1693 }
     ]
   },
   "support": {

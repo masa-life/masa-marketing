@@ -7,11 +7,12 @@
 // it wrapped the sticky header onto a second row, and the hero badge and
 // Smart App Banner are already there.
 //
-// /start has the same device script with its own rules, and no banner: it
-// would push the page's one button down, and its installs would not count
-// under start_page.
+// The ad pages (/start and /trying) have the same device script with their own
+// rules, and no banner: it would push the page's one button down, and its
+// installs would not count under the page's own campaign.
 import { masaDevice } from "../device.mjs";
 import { indent } from "../html.mjs";
+import { AD_PAGES } from "./adPage.mjs";
 
 const CSS = `.store-qr { display: none; }
 html[data-device="desktop"] .store-qr { display: flex; }
@@ -19,7 +20,7 @@ html[data-device="desktop"] .hero-badge, html[data-device="other"] .hero-badge, 
 html[data-device="ios"] .hero-signup { background: transparent !important; color: #4A4E5A !important; border: 1px solid #4A4E5A; }
 @media (max-width: 520px) { .nav-get-app { display: none !important; } }`;
 
-const START_CSS = `.start-web { display: none; }
+const AD_CSS = `.start-web { display: none; }
 html[data-device="ios"] .start-web { display: inline-flex; }
 html[data-device="ios"] .start-signup { display: none; }
 html[data-device="desktop"] .start-badge, html[data-device="other"] .start-badge { display: none !important; }`;
@@ -32,7 +33,7 @@ function deviceHead(cfg, css) {
 export const headIos = {
   render(cfg, { pad, page }) {
     if (!cfg.IOS_LIVE) return "";
-    if (page === "start.html") return indent(deviceHead(cfg, START_CSS), pad);
+    if (AD_PAGES[page]) return indent(deviceHead(cfg, AD_CSS), pad);
     const meta = `<meta name="apple-itunes-app" content="app-id=${cfg.appStore.appId}" />`;
     if (page !== "index.html") return indent(meta, pad);
     return indent(`${meta}\n${deviceHead(cfg, CSS)}`, pad);
