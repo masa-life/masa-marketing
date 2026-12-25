@@ -287,7 +287,7 @@ test("/start has the approved copy, is noindex, and nothing on the site links to
     "Track meds, scans, cycles and appointments, from trying to conceive through IVF, pregnancy and postpartum.</p>",
     "Free to start · No ads, ever.",
     "Tracking your cycle, meds and early pregnancy is free. IUI, IVF, scans, later pregnancy, postpartum and visit prep need a paid plan.",
-    "Built by a woman who’s walked this path.",
+    "Founded by a woman who’s walked this path.",
     "Every season, yours.",
   ]) assert.ok(html.includes(s), s);
   assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["The full record of every cycle.", "Walk into every visit ready.", "Your words stay yours."]);
@@ -306,7 +306,7 @@ test("/trying has the approved copy, is noindex, and leaves out what the brief l
     "<title>Trying to conceive, with Masa</title>",
     "<h1>Trying to conceive? Track it calmly, and privately.</h1>",
     '<p class="sub">Log your period, temperatures and signs, and see your estimated fertile window. Free, with no ads.</p>',
-    '<p class="founder">Built by a woman who’s walked this path.</p>',
+    '<p class="founder">Founded by a woman who’s walked this path.</p>',
     '<p class="plans">When you need more, like IUI, IVF or later pregnancy tools, upgrade anytime.</p>',
     '<meta name="robots" content="noindex" />',
   ]) assert.ok(html.includes(s), s);
