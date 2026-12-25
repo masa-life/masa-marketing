@@ -33,6 +33,19 @@ the sitemap. If the host ever changes, they all change together.
   returns 200 with no `noindex`.
 - `support.html` — the support page, served at `masa.life/support`: the App Store Connect Support
   URL. Members are sent to Help in the app; its two addresses come from `site.config.json`.
+- `start.html` — the page ads, flyers and campaign links open, served at `masa.life/start`. One
+  button: web sign-up, or the App Store badge on iPhone once `IOS_LIVE` is on. It is `noindex`, not in the sitemap, and no page links to it; keep it that
+  way. Its script copies `utm_source` and `utm_campaign`, and nothing else, onto the sign-up link; it
+  stores and sends nothing. Counting them is the app's job (masa-app
+  `src/lib/campaignLink.ts`): until that change is live there (the page
+  list, the `/login` path and the database's own list all have to accept `start`), nothing from here
+  is counted. A visit then means reaching sign-up, not opening this page. Name campaigns with lowercase letters, numbers and hyphens
+  only, 32 characters at most, and never a health topic. The source must be `instagram`, `tiktok`,
+  `facebook`, `x`, `email` or `other`, so a flyer uses `other`; the app drops anything else. An ad
+  link looks like
+  `https://masa.life/start?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest`. The three
+  app screens go in `assets/start/` and are listed, with alt text and size, in `start.screens`; one
+  with no file is left out.
 - `press.html` — the press kit, served at `masa.life/press`. The short description, logo files,
   product screenshots, founder bio, and `press@masa.life`. Screenshots and the fact file live in
   `assets/press/`. `python3 scripts/make-press-kit.py` rebuilds `assets/press/masa-press-kit.zip`
@@ -40,7 +53,7 @@ the sitemap. If the host ever changes, they all change together.
 - `assets/` — logo icon, two fictional Maya Today screenshots (`today-maya-32w.png`, `today-maya-tight.png`), no longer shown on the homepage: the hero's "Your story so far" card and the Today card in What Masa offers are drawn in markup, and the Open Graph share card referenced by `index.html`.
 - `scripts/make-og-image.py` — regenerates `assets/og-image.png`. Run it when the hero copy changes.
 - `robots.txt` — crawl policy; points at the sitemap.
-- `sitemap.xml` — every page, each with a hand-set `lastmod`.
+- `sitemap.xml` — every page but `/start`, each with a hand-set `lastmod`.
 - `llms.txt` — what Masa is, for the models that now answer questions about it.
 - `_headers` — security and cache headers, applied by Workers static assets.
 - `.assetsignore` — what the deploy uploads. `wrangler.jsonc` points it at the whole checkout, so this
@@ -136,6 +149,7 @@ Store Connect's campaign report stays readable. The campaigns:
 | `site_charter` | Badge in the Charter section |
 | `site_qr` | The QR code beside desktop sign-up |
 | `site_press` | masa.life/press |
+| `start_page` | Badges on masa.life/start |
 | `flyer_clinic` | Printed clinic flyers |
 | `ig_bio` | The Instagram bio link |
 
@@ -174,7 +188,8 @@ What changes: the hero leads with the badge on iPhone and shows a QR code
 beside web sign-up on desktop (decided in the browser from the user agent,
 nothing stored or sent; with JavaScript off the badge and sign-up both
 show); "Get the app" in the nav; a badge and the "Already have the iPhone
-app?" line under Charter; the Smart App Banner meta on every page; the app
+app?" line under Charter; the Smart App Banner meta on every page
+but /start; on /start, the badge in place of "Start free" on iPhone; the app
 on /press; and "Coming to iPhone" goes. Charter is still bought on the web
 only.
 

@@ -10,7 +10,8 @@
       "site_nav",
       "site_charter",
       "site_qr",
-      "site_press"
+      "site_press",
+      "start_page"
     ],
     "offSiteCampaigns": [
       "flyer_clinic",
@@ -81,6 +82,31 @@
       "caption": "Masa member"
     }
   ],
+  "start": {
+    "screens": [
+      {
+        "file": "this-cycle.webp",
+        "caption": "The full record of every cycle.",
+        "alt": "Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to the wait, the next monitoring scan, and follicle counts charted for each scan.",
+        "width": 780,
+        "height": 1693
+      },
+      {
+        "file": "visit-prep.webp",
+        "caption": "Walk into every visit ready.",
+        "alt": "Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it.",
+        "width": 780,
+        "height": 1693
+      },
+      {
+        "file": "journal.webp",
+        "caption": "Your words stay yours.",
+        "alt": "Masa’s journal: dated entries from an IVF cycle, each with a feeling beside the date.",
+        "width": 780,
+        "height": 1693
+      }
+    ]
+  },
   "support": {
     "email": "hello@masa.life",
     "memberEmail": "support@masa.life",
