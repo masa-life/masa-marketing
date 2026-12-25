@@ -8,6 +8,7 @@ import { navCta } from "./appstore.mjs";
 import { charterIos } from "./charterIos.mjs";
 import { headIos } from "./headIos.mjs";
 import { pressIos } from "./press.mjs";
+import { adBrand, adFooter, adScript, adStyle } from "./adPage.mjs";
 import { startCta, startScreens } from "./start.mjs";
 
 export const BLOCKS = {
@@ -23,4 +24,8 @@ export const BLOCKS = {
   "press-ios": pressIos,
   "start-cta": startCta,
   "start-screens": startScreens,
+  "ad-style": adStyle,
+  "ad-brand": adBrand,
+  "ad-footer": adFooter,
+  "ad-script": adScript,
 };

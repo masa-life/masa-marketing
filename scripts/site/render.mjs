@@ -21,7 +21,7 @@ import { BLOCKS } from "./blocks/index.mjs";
 import { appStoreLink } from "./appstore.mjs";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const PAGES = ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html"];
+export const PAGES = ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html", "trying.html"];
 
 export function loadConfig(path = join(ROOT, "site.config.json")) {
   return JSON.parse(readFileSync(path, "utf8"));

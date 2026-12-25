@@ -26,7 +26,7 @@ the sitemap. If the host ever changes, they all change together.
 - `privacy.html` — the website privacy notice, served at `masa.life/privacy`. It covers this site
   only; the app's Privacy Policy and Terms live at app.masa.life and are linked as the app's. It
   says the site has no forms, third-party analytics, trackers or cookies of its own, and describes
-  the one count /start sends, so adding or changing any of those means changing this page in the
+  the one count /start and /trying send, so adding or changing any of those means changing this page in the
   same commit.
 - `reading.html` — public articles and tool outlines, served at `masa.life/reading`. The
   homepage does not render this list. `node scripts/check-reading-links.mjs` fails if the
@@ -40,13 +40,20 @@ the sitemap. If the host ever changes, they all change together.
   then posts the same two to the app once per tab (`https://app.masa.life/api/public/campaign-landing`),
   with no cookies. The tab keeps only a "1" in sessionStorage. The app counts daily totals per link
   (masa-app `src/lib/campaignLink.ts`): `landing` is this page opened, `start` is sign-up reached.
-  No other page sends anything. Name campaigns with lowercase letters, numbers and hyphens
+  Only this page and /trying send anything. Name campaigns with lowercase letters, numbers and hyphens
   only, 32 characters at most, and never a health topic. The source must be `instagram`, `tiktok`,
   `facebook`, `x`, `email` or `other`, so a flyer uses `other`; the app drops anything else. An ad
   link looks like
   `https://masa.life/start?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest`. The three
   app screens go in `assets/start/` and are listed, with alt text and size, in `start.screens`; one
   with no file is left out.
+- `trying.html` — the ad page for women trying to conceive, served at `masa.life/trying`. It is /start
+  for one audience: same button, campaign tags, count, `IOS_LIVE` switch and rules (`noindex`, linked
+  from nowhere). Both pages take their styles, header, footer and script from
+  `scripts/site/blocks/adPage.mjs`, and each page's own copy is in its HTML file. Its screens go in
+  `assets/trying/` and are listed in `trying.screens`; no IVF, scan or loss screen belongs there. An ad
+  link looks like
+  `https://masa.life/trying?utm_source=instagram&utm_medium=paid&utm_campaign=trying-1`.
 - `press.html` — the press kit, served at `masa.life/press`. The short description, logo files,
   product screenshots, founder bio, and `press@masa.life`. Screenshots and the fact file live in
   `assets/press/`. `python3 scripts/make-press-kit.py` rebuilds `assets/press/masa-press-kit.zip`
@@ -54,7 +61,7 @@ the sitemap. If the host ever changes, they all change together.
 - `assets/` — logo icon, two fictional Maya Today screenshots (`today-maya-32w.png`, `today-maya-tight.png`), no longer shown on the homepage: the hero's "Your story so far" card and the Today card in What Masa offers are drawn in markup, and the Open Graph share card referenced by `index.html`.
 - `scripts/make-og-image.py` — regenerates `assets/og-image.png`. Run it when the hero copy changes.
 - `robots.txt` — crawl policy; points at the sitemap.
-- `sitemap.xml` — every page but `/start`, each with a hand-set `lastmod`.
+- `sitemap.xml` — every page but `/start` and `/trying`, each with a hand-set `lastmod`.
 - `llms.txt` — what Masa is, for the models that now answer questions about it.
 - `_headers` — security and cache headers, applied by Workers static assets.
 - `.assetsignore` — what the deploy uploads. `wrangler.jsonc` points it at the whole checkout, so this
@@ -102,7 +109,7 @@ the sitemap. If the host ever changes, they all change together.
   the one page that has to look real. Instagram is `@app.masa.life`, because
   `masa.life` and `masalife` were both taken; TikTok, YouTube, Facebook and
   Pinterest are not listed because they were not confirmed live.
-- No analytics beyond the one count /start sends (above). Nothing here measures whether any of the search work below
+- No analytics beyond the one count /start and /trying send (above). Nothing here measures whether any of the search work below
   lands; Search Console is the only feedback loop the page currently has.
 - `index`able (the previous `noindex` has been removed so Apple can verify the site).
 
@@ -151,6 +158,7 @@ Store Connect's campaign report stays readable. The campaigns:
 | `site_qr` | The QR code beside desktop sign-up |
 | `site_press` | masa.life/press |
 | `start_page` | Badges on masa.life/start |
+| `trying_page` | Badges on masa.life/trying |
 | `flyer_clinic` | Printed clinic flyers |
 | `ig_bio` | The Instagram bio link |
 
@@ -190,7 +198,7 @@ beside web sign-up on desktop (decided in the browser from the user agent,
 nothing stored or sent; with JavaScript off the badge and sign-up both
 show); "Get the app" in the nav; a badge and the "Already have the iPhone
 app?" line under Charter; the Smart App Banner meta on every page
-but /start; on /start, the badge in place of "Start free" on iPhone; the app
+but /start and /trying; on those two, the badge in place of "Start free" on iPhone; the app
 on /press; and "Coming to iPhone" goes. Charter is still bought on the web
 only.
 

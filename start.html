@@ -22,6 +22,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#4A4E5A" />
     <link rel="icon" type="image/png" href="/assets/masa-icon-favicon.png" />
+    <!-- render:ad-style -->
     <style>
       @font-face {
         font-family: 'Cormorant Garamond';
@@ -115,11 +116,13 @@
       .footer-links { display: flex; justify-content: center; gap: 12px; }
       .footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 400; }
     </style>
+    <!-- /render:ad-style -->
     <!-- render:head-ios -->
     <!-- /render:head-ios -->
   </head>
   <body>
     <main class="wrap">
+      <!-- render:ad-brand -->
       <div class="brand" role="img" aria-label="Masa">
         <img src="/assets/masa-icon.png" alt="" width="40" height="40" style="object-fit:contain;" />
         <span aria-hidden="true">
@@ -127,6 +130,7 @@
           <span class="tagline">Every Season Yours</span>
         </span>
       </div>
+      <!-- /render:ad-brand -->
       <h1>Your cycle, fertility and pregnancy, in one calm place.</h1>
       <p class="sub">Track meds, scans, cycles and appointments, from trying to conceive through IVF, pregnancy and postpartum.</p>
       <div class="actions">
@@ -154,13 +158,14 @@
       <!-- /render:start-screens -->
       <p class="plans">Tracking your cycle, meds and early pregnancy is free. IUI, IVF, scans, later pregnancy, postpartum and visit prep need a paid plan.</p>
 
-      <p class="founder">Built by a woman who’s walked this path.</p>
+      <p class="founder">Founded by a woman who’s walked this path.</p>
       <div class="actions">
         <!-- render:start-cta -->
         <a class="cta start-signup" href="https://app.masa.life/login?mode=signup" data-signup>Start free</a>
         <!-- /render:start-cta -->
       </div>
     </main>
+    <!-- render:ad-footer -->
     <footer>
       <div class="wrap">
         <p class="season">Every season, yours.</p>
@@ -171,6 +176,8 @@
         </nav>
       </div>
     </footer>
+    <!-- /render:ad-footer -->
+    <!-- render:ad-script -->
     <!--
       Passes the ad's utm_source and utm_campaign, and nothing else, on to
       sign-up, for the app to count as daily totals. If either is missing, or
@@ -207,5 +214,6 @@
         } catch (e) {}
       })();
     </script>
+    <!-- /render:ad-script -->
   </body>
 </html>
