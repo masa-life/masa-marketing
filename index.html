@@ -309,12 +309,13 @@
       .ios-coming strong { font-weight: 600; }
       .ios-coming svg { flex: none; }
 
-      /* Scrolls sideways when the screens don't fit; tabindex lets a keyboard reach it. */
+      /* Scrolls sideways when the screens don't fit; tabindex lets a keyboard reach it.
+         At 232px the fifth screen shows at the edge of a laptop, so it is clear there are more. */
       #screens .block { padding-left: 0; padding-right: 0; }
       #screens h2 { margin-left: 32px; margin-right: 32px; }
       .screen-row { display: flex; gap: 32px; overflow-x: auto; padding: 4px 32px 12px; scroll-snap-type: x proximity; scroll-padding: 0 32px; }
       .screen-row:focus-visible { outline: 2px solid #4A4E5A; outline-offset: -2px; }
-      .screen-row figure { flex: 0 0 250px; margin: 0; scroll-snap-align: start; }
+      .screen-row figure { flex: 0 0 232px; margin: 0; scroll-snap-align: start; }
       /* Each image is a whole phone, 780 x 1693, so the row needs no cropping. */
       .screen-row img { display: block; width: 100%; height: auto; }
       .screen-row figcaption { margin-top: 14px; font-size: 15px; line-height: 1.45; color: #2f323b; }
@@ -641,8 +642,16 @@
               <figcaption>The full record of every cycle.</figcaption>
             </figure>
             <figure>
+              <img src="/assets/home/meds.webp" alt="Masa’s Medications screen during IVF stimulation: Gonal-F and Menopur, each with its dose, the time it is due, doses left, and yesterday’s injection checked off." width="780" height="1693" loading="lazy" decoding="async" />
+              <figcaption>Every med, every dose, in one place.</figcaption>
+            </figure>
+            <figure>
               <img src="/assets/start/visit-prep.webp" alt="Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it." width="780" height="1693" loading="lazy" decoding="async" />
               <figcaption>Walk into every visit ready.</figcaption>
+            </figure>
+            <figure>
+              <img src="/assets/home/resting.webp" alt="Masa’s Today screen while resting: a plain week calendar, a note that says you are not required to be okay for anyone, and a private place to write." width="780" height="1693" loading="lazy" decoding="async" />
+              <figcaption>When you need to rest, Masa goes quiet.</figcaption>
             </figure>
             <figure>
               <img src="/assets/start/journal.webp" alt="Masa’s journal: a search field, then an entry from an IVF cycle with the feeling hopeful beside its date." width="780" height="1693" loading="lazy" decoding="async" />
