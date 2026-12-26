@@ -126,6 +126,13 @@ test("before launch the hero has one Start free button and the iPhone line, with
   assert.equal(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), "");
 });
 
+test("the hero sub-line says what Masa does, and loss stays lower on the page", () => {
+  const index = page("index.html");
+  const sub = index.match(/<p class="hero-sub">([^<]*)<\/p>/)[1];
+  assert.equal(sub, "Track cycles, meds, scans and appointments in one calm place. Your history stays with you through every stage.");
+  assert.ok(index.indexOf("<h3>Quiet after a loss.</h3>") > index.indexOf('id="screens"'));
+});
+
 test("Read the promise goes to the app's privacy policy, not the website's notice", () => {
   assert.match(page("index.html"), /<a class="more" href="https:\/\/app\.masa\.life\/privacy-policy">Read the promise /);
 });
