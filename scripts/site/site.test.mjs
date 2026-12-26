@@ -43,6 +43,22 @@ test("the pricing section shows each web price from the config, with no Offer ma
   assert.doesNotMatch(html.slice(html.indexOf('id="pricing"'), html.indexOf("MEMBER VOICES")), /Your data stays/);
 });
 
+test("on a phone each plan is a row, and nothing is hidden", () => {
+  const html = page("index.html");
+  const css = html.slice(html.indexOf("<style>"), html.indexOf("</style>"));
+  const phone = css.slice(css.lastIndexOf("@media (max-width: 640px)"));
+  assert.match(phone, /\.plan \{ display: grid; grid-template-columns: minmax\(0, 1fr\) auto;/);
+  assert.match(phone, /\.plan \.plan-price \{ grid-column: 2;/);
+  assert.match(phone, /\.plan \.plan-alt \{ grid-column: 2;/);
+  assert.match(phone, /\.plan \.plan-detail \{ grid-column: 1;/);
+  for (const rule of css.match(/[^{}]*\{[^{}]*\}/g)) if (/\.plan|#pricing/.test(rule.split("{")[0])) assert.doesNotMatch(rule, /display: none|visibility: hidden/, rule);
+  // Every value a plan has in the config is in its row.
+  const rows = html.slice(html.indexOf('<ul class="plans">')).split('<li class="plan">').slice(1);
+  cfg.pricing.plans.forEach((p, i) => {
+    for (const k of ["name", "price", "per", "alt", "detail", "linkText"]) if (p[k]) assert.ok(rows[i].includes(`>${p[k]}<`), `${p.id} ${k}`);
+  });
+});
+
 test("the pricing note renders only once it is set, and only once the iPhone app is live", () => {
   const off = BLOCKS.pricing.render(withCfg({ IOS_LIVE: true, pricing: { ...cfg.pricing, note: null } }), { pad: "" });
   const on = BLOCKS.pricing.render(withCfg({ IOS_LIVE: true, pricing: { ...cfg.pricing, note: "Note <here>" } }), { pad: "" });
@@ -110,6 +126,29 @@ test("before launch the hero has one Start free button and the iPhone line, with
   assert.equal(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), "");
 });
 
+// The hero's button again, under "What's free, for good" and in the closing block.
+const between = (html, a, b) => html.slice(html.indexOf(a), html.indexOf(b, html.indexOf(a)));
+test("Start free is under the free list and in the closing block, and follows the launch switch like the hero", () => {
+  const start = /<a href="([^"]*)" class="(cta btn[^"]*)">Start free<\/a>/g;
+  const badge = /<a class="hero-badge" href="([^"]*)"/g;
+  const all = (re, html) => [...html.matchAll(re)].map((m) => m.slice(1).join(" "));
+  const off = page("index.html");
+  const on = liveFixture().pages["index.html"].after;
+  for (const [html, badges] of [[off, 0], [on, 1]]) {
+    const hero = between(html, "<!-- render:hero-cta -->", "<!-- /render:hero-cta -->");
+    for (const [from, to] of [['id="free"', "<!-- OFFERINGS -->"], ['id="start"', "<!-- CONTACT -->"]]) {
+      const part = between(html, from, to);
+      assert.equal(all(start, part).length, 1, from);
+      assert.deepEqual(all(start, part), all(start, hero), from);
+      assert.equal(all(badge, part).length, badges, from);
+      assert.deepEqual(all(badge, part), all(badge, hero), from);
+    }
+    // Directly under the IUI line, with nothing after it.
+    assert.match(between(html, 'id="free"', "<!-- OFFERINGS -->"), /upgrade anytime\.<\/p>\s*<!-- render:start-free -->/);
+    assert.doesNotMatch(between(html, 'id="free"', "<!-- OFFERINGS -->").split("<!-- /render:start-free -->")[1], /<p|<a/);
+  }
+});
+
 // Item 9: with the switch off, no page carries anything from Batch 2.
 const IOS_MARKS = [/on iPhone, where Apple|cost more on iPhone|Prices on iPhone/, /apps\.apple\.com/, /apple-itunes-app/, /app-store-badge/, /app-store-qr/, /Get the app/, /Already have the iPhone app/, /data-device/];
 test("IOS_LIVE is false, and no page carries a badge, banner meta, QR or App Store link", () => {
@@ -130,6 +169,7 @@ function liveFixture(patch = {}) {
   for (const { key } of Object.values(AD_PAGES)) {
     if (existsSync(join(ROOT, "assets", key))) cpSync(join(ROOT, "assets", key), join(root, "assets", key), { recursive: true });
   }
+  for (const { file } of cfg.home.screens.filter((s) => s.file)) cpSync(join(ROOT, "assets", file), join(root, "assets", file));
   const live = withCfg({ IOS_LIVE: true, ...patch });
   live.appStore = { ...live.appStore, appId: "1234567890", providerToken: "118000", ...(patch.appStore || {}) };
   live.press = { ...live.press, screenshots: ["s1.png", "s2.png", "s3.png"].map((file) => ({ file, alt: `Masa on iPhone: ${file}` })), launchNote: "Masa is on iPhone.", ...(patch.press || {}) };

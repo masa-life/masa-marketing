@@ -1,7 +1,8 @@
 // The home page's row of app screens, from home.screens in site.config.json.
 // Same shape as start.screens, but `file` is a path under assets/, because the
 // row reuses the ad pages' images instead of copying them. A screen with no
-// file yet is left out, so the page never shows a broken image.
+// file yet is left out, so the page never shows a broken image. Every image
+// is a whole phone, 780 x 1693, so the row lines up without cropping.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { esc, indent } from "../html.mjs";

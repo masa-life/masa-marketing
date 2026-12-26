@@ -1,4 +1,4 @@
-// The hero's call to action, and the same button in the closing block.
+// The hero's call to action, and the same button further down the page.
 //
 // Before launch (IOS_LIVE false): one "Start free" button, web sign-up, and on
 // wider screens a "See the app" link to the screens below. The iPhone line is
@@ -59,19 +59,20 @@ export const heroCta = {
   },
 };
 
-// The closing block's button: the hero's, without the link and the QR code.
-export const closingCta = {
+// The same button under "What's free, for good" and in the closing block: the
+// hero's, without the "See the app" link and the QR code.
+export const startFree = {
   render(cfg, { pad }) {
     const start = `<a href="${SIGNUP}" class="cta btn${cfg.IOS_LIVE ? " hero-signup" : ""}">Start free</a>`;
     if (!cfg.IOS_LIVE) return indent(start, pad);
-    return indent(`<div class="hero-actions" style="justify-content:center;">\n  ${badge(cfg, "site_hero", "hero-badge", 52)}\n  ${start}\n</div>`, pad);
+    return indent(`<div class="hero-actions">\n  ${badge(cfg, "site_hero", "hero-badge", 52)}\n  ${start}\n</div>`, pad);
   },
 };
 
 // The iPhone line, under the hero's trust line. Writes nothing once IOS_LIVE
 // is on, or if iosLaunchDate is cleared because the date slipped. "Your account
-// comes with you" is confirmed by Bella, 25 Dec 2026: a web account signs in to
-// the iPhone app with nothing to migrate.
+// comes with you": Jerry confirmed that a web account signs in to the iPhone
+// app with nothing to migrate (told to us by Bella, 25 Dec 2026).
 export const iosComing = {
   render(cfg, { pad }) {
     if (cfg.IOS_LIVE || !cfg.iosLaunchDate) return "";
