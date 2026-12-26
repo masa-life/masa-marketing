@@ -130,7 +130,19 @@ test("the hero sub-line says what Masa does, and loss stays lower on the page", 
   const index = page("index.html");
   const sub = index.match(/<p class="hero-sub">([^<]*)<\/p>/)[1];
   assert.equal(sub, "Track cycles, meds, scans and appointments in one calm place. Your history stays with you through every stage.");
-  assert.ok(index.indexOf("<h3>Quiet after a loss.</h3>") > index.indexOf('id="screens"'));
+  assert.ok(index.indexOf("<h3>Calm when a pregnancy ends.</h3>") > index.indexOf('id="screens"'));
+});
+
+// masa-app's voice guide bans the word; the page says "calm". The founder's letter is her own.
+test("the home page never says quiet outside the founder's letter", () => {
+  const index = page("index.html").replace("Masa won't quietly turn into something else", "");
+  assert.doesNotMatch(index, /quiet/i);
+  assert.doesNotMatch(readFileSync(join(ROOT, "site.config.json"), "utf8"), /quiet/i);
+});
+
+test("Why Masa is different scopes what stops after a loss to while she rests", () => {
+  // The app holds upgrade prompts and opens the calm place only while she is resting after a loss.
+  assert.match(page("index.html"), /<h3>Calm when a pregnancy ends\.<\/h3>\s*<p>While you rest, Masa stops the baby updates and the upgrade prompts\. There's a calm place to write, if you want it\.<\/p>/);
 });
 
 test("Read the promise goes to the app's privacy policy, not the website's notice", () => {
