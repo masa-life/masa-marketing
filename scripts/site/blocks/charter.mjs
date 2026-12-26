@@ -7,7 +7,7 @@ export const charterClaim = {
   render(cfg, { pad }) {
     const iphone = cfg.IOS_LIVE ? " It works in the iPhone app too." : "";
     return indent(
-      `<p style="font-size:13px; color:rgba(250,248,245,0.75); margin:0 0 28px;">Charter is claimed on the web at app.masa.life while seats remain.${iphone}</p>`,
+      `<p style="font-size:13px; color:rgba(250,248,245,0.75); margin:0 0 28px;">Charter membership is available on the web at app.masa.life for the first 500 members.${iphone}</p>`,
       pad,
     );
   },

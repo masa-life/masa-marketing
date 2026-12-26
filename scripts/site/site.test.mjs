@@ -23,9 +23,9 @@ test("an unknown block name fails instead of passing through", () => {
   assert.throws(() => renderPage("<!-- render:nope -->\n<!-- /render:nope -->", cfg, "x.html"), /unknown block/);
 });
 
-test("Charter is claimed on the web, and never points at the App Store", () => {
+test("Charter is available on the web, and never points at the App Store", () => {
   const off = BLOCKS["charter-claim"].render(withCfg({ IOS_LIVE: false }), { pad: "" });
-  assert.match(off, /claimed on the web at app\.masa\.life while seats remain\.<\/p>/);
+  assert.match(off, /available on the web at app\.masa\.life for the first 500 members\.<\/p>/);
   assert.doesNotMatch(off, /iPhone|inside the app|plan screen/);
   const on = BLOCKS["charter-claim"].render(withCfg({ IOS_LIVE: true }), { pad: "" });
   assert.match(on, /It works in the iPhone app too\./);
@@ -305,7 +305,7 @@ test("with IOS_LIVE on, Charter says it carries over to the iPhone app", () => {
   const cta = html.indexOf(">Create your account<");
   const line = html.indexOf("Already have the iPhone app? Your Charter membership applies there the moment you claim it.");
   assert.ok(cta > 0 && line > cta, "the line sits under the CTA");
-  assert.match(html, /claimed on the web at app\.masa\.life while seats remain\. It works in the iPhone app too\./);
+  assert.match(html, /available on the web at app\.masa\.life for the first 500 members\. It works in the iPhone app too\./);
 });
 
 test("with IOS_LIVE on, the press page has the app: link, icons, screenshots and launch note, no founder photo", () => {
