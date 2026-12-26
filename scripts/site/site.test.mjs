@@ -406,13 +406,17 @@ test("/start has the approved copy, is noindex, and nothing on the site links to
   const html = page("start.html");
   for (const s of [
     "<h1>Your cycle, fertility and pregnancy, in one calm place.</h1>",
-    "Track meds, scans, cycles and appointments, from trying to conceive through IVF, pregnancy and postpartum.</p>",
+    "Keep your cycles, medications, scans and appointments together, with support through trying to conceive, IVF, pregnancy and postpartum.</p>",
     "Free to start · No ads, ever.",
-    "Tracking your cycle, meds and early pregnancy is free. IUI, IVF, scans, later pregnancy, postpartum and visit prep need a paid plan.",
+    "Cycle tracking, medication tracking and early pregnancy tools are free. IUI, IVF, scans, later pregnancy, postpartum and visit prep need a paid plan.",
     "Founded by a woman who’s walked this path.",
     "Every season, yours.",
   ]) assert.ok(html.includes(s), s);
   assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Your record of each cycle, in one place.", "A place for the questions you want to bring.", "Your words stay yours."]);
+  // The founder line sits under the first button, before the screens, as on /trying.
+  const at = ["<h1>", 'class="sub"', "data-signup", 'class="note"', 'class="founder"', 'class="screens"', 'class="plans"'].map((c) => html.indexOf(c));
+  assert.ok(at.every((n) => n > 0), `missing: ${at}`);
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "sitemap.xml", "llms.txt"]) {
     assert.doesNotMatch(page(name), /href="(https:\/\/masa\.life)?\/(start|trying)"/, name);
@@ -426,10 +430,10 @@ test("/trying has the approved copy, is noindex, and leaves out what the brief l
   const html = page("trying.html");
   for (const s of [
     "<title>Trying to conceive, with Masa</title>",
-    "<h1>Trying to conceive? Track it calmly, and privately.</h1>",
+    "<h1>Trying to conceive? A calm, private place for your cycle.</h1>",
     '<p class="sub">Log your period, temperatures and signs, and see your estimated fertile window. Free, with no ads.</p>',
     '<p class="founder">Founded by a woman who’s walked this path.</p>',
-    '<p class="plans">When you need more, like IUI, IVF or later pregnancy tools, upgrade anytime.</p>',
+    '<p class="plans">IUI, IVF and later pregnancy tools are available with a paid plan, if you need them.</p>',
     '<meta name="robots" content="noindex" />',
   ]) assert.ok(html.includes(s), s);
   const text = html.replace(/<[^>]+>/g, "");
