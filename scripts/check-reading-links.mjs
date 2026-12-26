@@ -2,9 +2,11 @@
 /**
  * The public Learn and tool links are written three times: the /reading list
  * and an ItemList in each of the homepage and /reading JSON-LD. The homepage
- * does not render them. This checks those three copies are the same list,
- * that the homepage is indexable and does not show the lists, and that the
- * sitemap names every page on this host.
+ * renders only a few of them, under "Read before you sign up", with a link to
+ * /reading. This checks those three copies are the same list, that the
+ * homepage's picks are on it under the same names, that the homepage is
+ * indexable and does not show the full lists, and that the sitemap names every
+ * page on this host.
  *
  *   node scripts/check-reading-links.mjs
  *
@@ -61,7 +63,14 @@ const lists = {
 check("homepage does not render the article lists", !/<ul class="public-links"/.test(index));
 check("homepage does not render the articles heading", !/id="articles-heading"/.test(index));
 check("homepage does not render the tools heading", !/id="tools-heading"/.test(index));
-check("homepage does not link to /reading", !/href="\/reading"/.test(index));
+
+// The homepage's picks: a few links from the /reading list, by the same names.
+const anchors = (html) => [...html.matchAll(/<a href="(https:\/\/app\.masa\.life\/[^"]+)">([^<]+)<\/a>/g)].map((m) => `${m[2]} ${m[1]}`);
+const picksBlock = /<ul class="read-picks"[^>]*>[\s\S]*?<\/ul>/.exec(index);
+const picks = picksBlock ? anchors(picksBlock[0]) : [];
+check("homepage shows three or four picks", picks.length === 3 || picks.length === 4, `found ${picks.length}`);
+for (const pick of picks) check(`homepage pick is on /reading: ${pick}`, anchors(reading).includes(pick));
+check("homepage links to /reading", /href="\/reading"/.test(index));
 
 const [firstName, first] = Object.entries(lists)[0];
 for (const [name, urls] of Object.entries(lists)) {

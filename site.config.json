@@ -72,17 +72,70 @@
     },
     {
       "id": "verses-checkins-journal",
-      "visible": true,
+      "visible": false,
       "quote": "I especially love the verses, emotion check-ins, and journal feature.",
       "caption": "Masa member"
     },
     {
       "id": "write-it-down",
-      "visible": true,
+      "visible": false,
       "quote": "Sometimes it’s difficult to talk about what I’m feeling with other people, so being able to write it down privately is really helpful.",
       "caption": "Masa member"
     }
   ],
+  "home": {
+    "screens": [
+      {
+        "file": "trying/this-cycle.webp",
+        "caption": "Know where you are in your cycle.",
+        "alt": "Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23.",
+        "width": 780,
+        "height": 1130
+      },
+      {
+        "file": "start/this-cycle.webp",
+        "caption": "The full record of every cycle.",
+        "alt": "Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to retrieval, transfer and the wait, and the next monitoring scan.",
+        "width": 780,
+        "height": 1693
+      },
+      {
+        "file": "",
+        "caption": "Every med, every dose, in one place.",
+        "alt": "",
+        "width": 780,
+        "height": 1693
+      },
+      {
+        "file": "start/visit-prep.webp",
+        "caption": "Walk into every visit ready.",
+        "alt": "Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it.",
+        "width": 780,
+        "height": 1693
+      },
+      {
+        "file": "",
+        "caption": "",
+        "alt": "",
+        "width": 780,
+        "height": 1693
+      },
+      {
+        "file": "",
+        "caption": "",
+        "alt": "",
+        "width": 780,
+        "height": 1693
+      },
+      {
+        "file": "start/journal.webp",
+        "caption": "Your words stay yours.",
+        "alt": "Masa’s journal: a search field, then an entry from an IVF cycle with the feeling hopeful beside its date.",
+        "width": 780,
+        "height": 1693
+      }
+    ]
+  },
   "start": {
     "screens": [
       {

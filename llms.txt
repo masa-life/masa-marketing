@@ -1,9 +1,10 @@
 # Masa
 
-> Masa is a calm, private app for a woman's whole reproductive story — cycles,
-> fertility, pregnancy, postpartum, and the seasons in between. It is built by
-> Masa Life, Inc. in Los Angeles, California. No ads, no data sale, and no
-> presumed outcome: it does not assume she is trying to conceive.
+> Masa is one place for trying, IVF, pregnancy and after, and it stays with her
+> when plans change. It tracks cycles, meds, scans and appointments. Cycle
+> tracking is free. No ads, no data sale, and no presumed outcome: it does not
+> assume she is trying to conceive. It is built by Masa Life, Inc. in Los
+> Angeles, California.
 
 Masa meets a member wherever she is. Some arrive mid-IVF, some because they
 have just started paying attention to their own body, some are not trying for
@@ -20,8 +21,9 @@ authoritative over anything summarised here.
 
 ## Pages
 
-- [masa.life](https://masa.life): this page — what Masa is, what it offers, the
-  Charter, the founder's story, and how to reach the company.
+- [masa.life](https://masa.life): this page — what Masa is, app screens, what is
+  free, what it offers, the founder's story, pricing, the Charter, and how to
+  reach the company.
 - [Press](https://masa.life/press): the press kit. Short description, logo
   files, product images, the founder bio, and press@masa.life.
 - [Website Privacy Notice](https://masa.life/privacy): what this website

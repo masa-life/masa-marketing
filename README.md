@@ -20,7 +20,9 @@ the sitemap. If the host ever changes, they all change together.
 
 ## Files
 
-- `index.html` — company landing page (inline CSS and a small vanilla-JS nav highlighter).
+- `index.html` — company landing page (inline CSS and a small vanilla-JS nav highlighter). The app screens
+  are listed in `home.screens`; each `file` is a path under `assets/`, so the ad pages' images are reused
+  rather than copied, and one with an empty `file` is left out.
 - `accessibility.html` — the accessibility statement, served at `masa.life/accessibility`. This is the
   only copy: the app has no page of its own and links here.
 - `privacy.html` — the website privacy notice, served at `masa.life/privacy`. It covers this site
@@ -29,8 +31,9 @@ the sitemap. If the host ever changes, they all change together.
   the one count /start and /trying send, so adding or changing any of those means changing this page in the
   same commit.
 - `reading.html` — public articles and tool outlines, served at `masa.life/reading`. The
-  homepage does not render this list. `node scripts/check-reading-links.mjs` fails if the
-  /reading list or either page's ItemList JSON-LD drift apart. Add a URL only after it
+  homepage shows four of them, under "Read before you sign up", and links here for the rest.
+  `node scripts/check-reading-links.mjs` fails if the /reading list or either page's ItemList
+  JSON-LD drift apart, or if a homepage pick is not on the list. Add a URL only after it
   returns 200 with no `noindex`.
 - `support.html` — the support page, served at `masa.life/support`: the App Store Connect Support
   URL. Members are sent to Help in the app; its two addresses come from `site.config.json`.
@@ -58,7 +61,7 @@ the sitemap. If the host ever changes, they all change together.
   product screenshots, founder bio, and `press@masa.life`. Screenshots and the fact file live in
   `assets/press/`. `python3 scripts/make-press-kit.py` rebuilds `assets/press/masa-press-kit.zip`
   from those files and the logo icons. The logo PNGs are copied in unchanged.
-- `assets/` — logo icon, two fictional Maya Today screenshots (`today-maya-32w.png`, `today-maya-tight.png`), no longer shown on the homepage: the hero's "Your story so far" card and the Today card in What Masa offers are drawn in markup, and the Open Graph share card referenced by `index.html`.
+- `assets/` — logo icon, two fictional Maya Today screenshots (`today-maya-32w.png`, `today-maya-tight.png`), no longer shown on the homepage (the hero's "Your story so far" card is drawn in markup), the app screens in `start/` and `trying/`, which the homepage shows too, `home/` for screens only the homepage uses (none yet), and the Open Graph share card referenced by `index.html`.
 - `scripts/make-og-image.py` — regenerates `assets/og-image.png`. Run it when the hero copy changes.
 - `robots.txt` — crawl policy; points at the sitemap.
 - `sitemap.xml` — every page but `/start` and `/trying`, each with a hand-set `lastmod`.
@@ -75,9 +78,11 @@ the sitemap. If the host ever changes, they all change together.
 ## What's on the page
 
 - Company name: **Masa Life, Inc.**
-- Nav, hero, about, offerings, Charter, founder's story, and contact sections.
-- No forms. "Create your account" links to `app.masa.life/login?mode=signup` and
-  "Open Masa" to `app.masa.life`. The Charter waitlist form and the launch-phase
+- Nav, hero, app screens, why Masa is different, what's free, what we offer, reading picks, about,
+  founder's story (the full letter opens in place), pricing, Charter, testimonials, a closing button,
+  and contact.
+- No forms. "Start free" and Charter's "Create your account" link to `app.masa.life/login?mode=signup`
+  and "Sign in" to `app.masa.life`. The Charter waitlist form and the launch-phase
   copy were removed on 3 Nov 2026; see **Launch phases (retired)** below.
 - Contact email: `hello@masa.life`. Press is `press@masa.life`, on `/press` only.
 - Footer links: Website privacy (this site's notice), App privacy policy and App terms (the app's,
@@ -138,7 +143,7 @@ Connect). `support.hours` is null by choice, and /support has no crisis block
 either changes, change `pricing.plans` here in the same week.
 
 **If the launch date slips,** change `iosLaunchDate`, or set it to `""` to
-take the "Coming to iPhone" line off the page, and re-render.
+take the "On iPhone" line off the page, and re-render.
 
 ### App Store links
 
@@ -199,7 +204,7 @@ nothing stored or sent; with JavaScript off the badge and sign-up both
 show); "Get the app" in the nav; a badge and the "Already have the iPhone
 app?" line under Charter; the Smart App Banner meta on every page
 but /start and /trying; on those two, the badge in place of "Start free" on iPhone; the app
-on /press; and "Coming to iPhone" goes. Charter is still bought on the web
+on /press; and the "On iPhone" line goes. Charter is still bought on the web
 only.
 
 ## Search and sharing
@@ -225,7 +230,7 @@ only.
 - **Public links.** `/reading` links to every Learn article and tool outline
   that was public on 2026-10-19, including the hospital bag list and the birth
   plan. The same URLs are in the ItemList JSON-LD on the homepage and on
-  `/reading`. They are not rendered on the homepage. The Learn index itself
+  `/reading`. The homepage renders four of them. The Learn index itself
   hides article URLs inside collapsed buttons, so these anchors are how a
   crawler arriving at masa.life reaches them. `/login` is not in the list.
 - **Images** are palette-quantised PNGs, not truecolour. The page is flat brand
