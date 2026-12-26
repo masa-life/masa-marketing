@@ -34,8 +34,8 @@ INK = (47, 50, 59)  # #2f323b headings
 BODY = (58, 58, 58)  # #3A3A3A body
 MUTED = (100, 116, 139)  # #64748B secondary
 
-HEAD_LINES = ["Built for her whole story —", "every season."]
-SUB = "Cycles, fertility, pregnancy, postpartum, and the seasons in between."
+HEAD_LINES = ["One place for trying, IVF,", "pregnancy and after."]
+SUB = "It stays with you when plans change."
 
 FACES = [
     "cormorant-garamond-500-latin",

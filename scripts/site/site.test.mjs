@@ -37,7 +37,7 @@ test("the pricing section shows each web price from the config, with no Offer ma
   for (const s of ["$12.99", "or $140/yr", "14-day free trial.", "$19.99", "or $215/yr", "Includes Guide.", "+$9.99", "or +$107/yr", "For Core and Pro.", "$299", "First 500 members.", 'href="#charter"']) {
     assert.ok(html.includes(s), `missing ${s}`);
   }
-  assert.ok(html.indexOf('id="offerings"') < html.indexOf('id="pricing"'));
+  for (const [a, b] of [["free", "pricing"], ["offerings", "pricing"], ["story", "pricing"]]) assert.ok(html.indexOf(`id="${a}"`) < html.indexOf(`id="${b}"`), `${a} comes before ${b}`);
   assert.ok(html.indexOf('id="pricing"') < html.indexOf('id="charter"'));
   assert.doesNotMatch(html, /"@type":\s*"Offer"/);
   assert.doesNotMatch(html.slice(html.indexOf('id="pricing"'), html.indexOf("MEMBER VOICES")), /Your data stays/);
@@ -55,10 +55,15 @@ test("the pricing note renders only once it is set, and only once the iPhone app
   assert.match(liveFixture().pages["index.html"].after, /Pro and Life cost more on iPhone, where Apple sets the price\./);
 });
 
-test("testimonials: all three show by default, a hidden one is not in the HTML, none hides the section", () => {
+test("testimonials: only a quote with a name shows, a hidden one is not in the HTML, none hides the section", () => {
   assert.equal(cfg.testimonials.length, 3);
-  assert.ok(cfg.testimonials.every((t) => t.visible === true));
-  const t = structuredClone(cfg.testimonials);
+  // masa-app docs/specs/testimonials.md: first name and last initial, no anonymous option.
+  for (const q of cfg.testimonials.filter((x) => x.visible)) assert.match(q.caption, /^[A-Z][a-z]+ [A-Z]\./, q.id);
+  assert.doesNotMatch(page("index.html"), /Masa member</);
+  // One quote is a single centered card; more than one is a grid.
+  assert.match(BLOCKS.testimonials.render(cfg, { pad: "" }), /max-width:640px; margin:0 auto;/);
+  const t = structuredClone(cfg.testimonials).map((x) => ({ ...x, visible: true }));
+  assert.match(BLOCKS.testimonials.render(withCfg({ testimonials: t }), { pad: "" }), /display:grid/);
   t[0].visible = false;
   const some = BLOCKS.testimonials.render(withCfg({ testimonials: t }), { pad: "" });
   assert.ok(!some.includes("virtual companion"));
@@ -91,15 +96,16 @@ test("every page's footer links to /support", () => {
   assert.match(readFileSync(join(ROOT, "sitemap.xml"), "utf8"), /<loc>https:\/\/masa\.life\/support<\/loc>/);
 });
 
-test("before launch the hero says it is coming to iPhone, with no badge and no Google Play", () => {
+test("before launch the hero has one Start free button and the iPhone line, with no badge and no Google Play", () => {
   const off = BLOCKS["hero-cta"].render(withCfg({ IOS_LIVE: false }), { pad: "" });
-  assert.match(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false }), { pad: "" }), /Coming to iPhone <span[^>]*>on January 15\.<\/span>/);
-  assert.match(off, /Create your free account/);
+  assert.match(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false }), { pad: "" }), /<strong>On iPhone January 15\.<\/strong> Start on the web today, and your account comes with you\./);
+  assert.match(off, /href="https:\/\/app\.masa\.life\/login\?mode=signup" class="cta btn">Start free</);
+  assert.equal((off.match(/class="cta/g) || []).length, 1);
   assert.doesNotMatch(off, /apps\.apple\.com|Google Play|app-store-badge/);
-  // It sits above the headline, so a phone shows it before anything else.
+  // Headline, button, trust line, then the iPhone line.
   const index = page("index.html");
-  const line = index.indexOf("Coming to iPhone");
-  assert.ok(line !== -1 && line < index.indexOf("<h1"), "the line is there, before the headline");
+  const order = ["<h1", ">Start free</a>\n            <a class=\"more hero-see", "Your data is never sold</span></p>", "On iPhone January 15."].map((s) => index.indexOf(s));
+  assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), `hero order ${order}`);
   // If the date slips, clearing iosLaunchDate removes the line rather than leaving a past date.
   assert.equal(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), "");
 });
@@ -195,9 +201,9 @@ test("with IOS_LIVE on, the hero has the badge, web sign-up and QR, and the page
   const html = liveFixture().pages["index.html"].after;
   const hero = html.slice(html.indexOf("<!-- render:hero-cta -->"), html.indexOf("<!-- /render:hero-cta -->"));
   assert.match(hero, /class="hero-badge" href="[^"]*ct=site_hero"[^>]*><img src="\/assets\/app-store-badge\.svg" alt="Download Masa on the App Store"/);
-  assert.match(hero, /class="cta hero-signup"[^>]*>Create your free account</);
+  assert.match(hero, /class="cta btn hero-signup"[^>]*>Start free</);
   assert.match(hero, /class="store-qr"[\s\S]*src="\/assets\/app-store-qr\.svg"/);
-  assert.doesNotMatch(hero, /Coming to iPhone/);
+  assert.doesNotMatch(html, /On iPhone January/);
   // No JavaScript: no data-device, so nothing hides the badge or sign-up, and the QR's default is hidden.
   const css = html.slice(html.indexOf("<!-- render:head-ios -->"), html.indexOf("<!-- /render:head-ios -->"));
   assert.match(css, /^\s*\.store-qr \{ display: none; \}/m);
@@ -257,9 +263,9 @@ test("IOS_LIVE on refuses the press page without a launch note or with too few s
   assert.throws(() => renderAll({ ...live, press: { ...live.press, screenshots: live.press.screenshots.slice(0, 2) } }, root), /3 to 5/);
 });
 
-test("the switch removes \"Coming to iPhone\" from every page (item 15)", () => {
-  assert.match(page("index.html"), /Coming to iPhone <span[^>]*>on January 15\./);
-  for (const [name, p] of Object.entries(liveFixture().pages)) assert.doesNotMatch(p.after, /Coming to iPhone/, name);
+test("the switch removes the \"On iPhone\" line from every page (item 15)", () => {
+  assert.match(page("index.html"), /On iPhone January 15\./);
+  for (const [name, p] of Object.entries(liveFixture().pages)) assert.doesNotMatch(p.after, /On iPhone January|Start on the web today/, name);
 });
 
 // Standing rule: no third-party scripts, fonts, images or CDNs.
@@ -275,6 +281,50 @@ test("no page or stylesheet loads anything from another host, before or after la
   };
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html", "trying.html", "_headers"]) check(name, page(name));
   for (const [name, p] of Object.entries(liveFixture().pages)) check(`${name} (IOS_LIVE)`, p.after);
+});
+
+// The home page (brief of 25 Dec 2026).
+test("the nav is three links, Sign in and one Start free button", () => {
+  const html = page("index.html");
+  const nav = html.slice(html.indexOf("<nav class=\"nav-links"), html.indexOf("</nav>"));
+  assert.deepEqual([...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)</g)].map((m) => `${m[2]} ${m[1]}`), [
+    "What we offer #offerings", "Pricing #pricing", "Founder's story #story",
+    "Sign in https://app.masa.life", "Start free https://app.masa.life/login?mode=signup",
+  ]);
+});
+
+test("every link to a section of the home page has its section", () => {
+  for (const html of [page("index.html"), liveFixture().pages["index.html"].after]) {
+    for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${m[1]}"`), `#${m[1]}`);
+  }
+});
+
+test("the screens row reuses files by path, leaves out one with no file, and can be reached by keyboard", () => {
+  const html = BLOCKS["home-screens"].render(cfg, { pad: "", root: ROOT });
+  const ready = cfg.home.screens.filter((s) => s.file);
+  assert.equal((html.match(/<figure>/g) || []).length, ready.length);
+  for (const s of ready) assert.ok(html.includes(`src="/assets/${s.file}"`), s.file);
+  assert.doesNotMatch(html, /src="\/assets\/"|alt=""/);
+  assert.match(html, /class="screen-row" role="region" aria-label="App screens" tabindex="0"/);
+  const render = (s) => BLOCKS["home-screens"].render(withCfg({ home: { screens: [s] } }), { pad: "", root: ROOT });
+  assert.equal(render({ ...ready[0], file: "" }), "");
+  assert.throws(() => render({ ...ready[0], file: "home/nope.webp" }), /missing/);
+  assert.throws(() => render({ ...ready[0], alt: "" }), /needs caption, alt/);
+});
+
+test("the home page makes no claim the app doesn't keep", () => {
+  const html = page("index.html");
+  // Each was checked against masa-app on 25 Dec 2026 and is not true as written:
+  // paid parts go read-only on Core, some visit reminders continue after a loss,
+  // and the first IUI cycle is a 30-day trial.
+  assert.doesNotMatch(html, /nothing is lost or locked|visits you no longer need/i);
+  const free = html.slice(html.indexOf('<div class="free">'), html.indexOf("<!-- OFFERINGS"));
+  assert.doesNotMatch(free.match(/<ul>[\s\S]*?<\/ul>/)[0], /IUI/);
+  assert.match(free, /first IUI cycle is free for 30 days/);
+});
+
+test("the full letter opens in place without JavaScript", () => {
+  assert.match(page("index.html"), /<details class="letter">\s*<summary><span>Read the full letter<\/span><\/summary>[\s\S]*I built Masa at 4 AM[\s\S]*Every season, yours\.<\/p>\s*<\/div>\s*<\/details>/);
 });
 
 // The ad pages: masa.life/start and masa.life/trying.

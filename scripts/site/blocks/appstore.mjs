@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { appStoreLink } from "../appstore.mjs";
 import { indent } from "../html.mjs";
+import { SIGNUP } from "../signup.mjs";
 
 export const BADGE = "assets/app-store-badge.svg";
 export const BADGE_ALT = "Download Masa on the App Store";
@@ -17,10 +18,11 @@ export function badge(cfg, ct, cls, height = 48) {
 
 export const navCta = {
   render(cfg, { pad }) {
-    const open = `<a href="https://app.masa.life" class="cta" style="font-size:14px; font-weight:500; color:#FAF8F5; background:#4A4E5A; padding:10px 20px; border-radius:24px;">Open Masa</a>`;
-    if (!cfg.IOS_LIVE) return indent(open, pad);
-    const get = `<a class="store-link nav-get-app" href="${appStoreLink(cfg, "site_nav")}" style="font-size:14px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:9px 19px; border-radius:24px;">Get the app</a>`;
-    return indent(`${get}\n${open}`, pad);
+    const web = `<a class="nav-signin" href="https://app.masa.life">Sign in</a>
+<a class="cta nav-start" href="${SIGNUP}" style="font-size:14px; font-weight:500; color:#FAF8F5; background:#4A4E5A; display:inline-flex; align-items:center; min-height:44px; padding:0 22px; border-radius:24px;">Start free</a>`;
+    if (!cfg.IOS_LIVE) return indent(web, pad);
+    const get = `<a class="store-link nav-get-app" href="${appStoreLink(cfg, "site_nav")}" style="font-size:14px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; display:inline-flex; align-items:center; min-height:44px; padding:0 19px; border-radius:24px;">Get the app</a>`;
+    return indent(`${get}\n${web}`, pad);
   },
   launchProblems(cfg, root) {
     const out = [];

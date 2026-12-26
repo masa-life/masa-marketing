@@ -6,7 +6,7 @@ import { esc, indent } from "../html.mjs";
 const card = (p) => {
   const alt = p.alt ? `\n    <p style="font-size:14px; color:#3A3A3A; margin:0;">${esc(p.alt)}</p>` : "";
   const link = p.href
-    ? `\n    <a href="${esc(p.href)}" style="align-self:flex-start; margin-top:auto; font-size:14px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:8px 18px; border-radius:20px;">${esc(p.linkText)}</a>`
+    ? `\n    <a href="${esc(p.href)}" style="align-self:flex-start; margin-top:auto; font-size:14px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:10px 18px; border-radius:22px; min-height:44px; box-sizing:border-box; display:inline-flex; align-items:center;">${esc(p.linkText)}</a>`
     : "";
   return `  <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
     <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">${esc(p.name)}</h3>
