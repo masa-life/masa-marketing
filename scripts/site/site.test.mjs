@@ -176,7 +176,7 @@ test("Start free is under the free list and in the closing block, and follows th
       assert.deepEqual(all(badge, part), all(badge, hero), from);
     }
     // Directly under the IUI line, with nothing after it.
-    assert.match(between(html, 'id="free"', "<!-- OFFERINGS -->"), /upgrade anytime\.<\/p>\s*<!-- render:start-free -->/);
+    assert.match(between(html, 'id="free"', "<!-- OFFERINGS -->"), /IVF and later pregnancy tools are available with a paid plan, if you need them\.<\/p>\s*<!-- render:start-free -->/);
     assert.doesNotMatch(between(html, 'id="free"', "<!-- OFFERINGS -->").split("<!-- /render:start-free -->")[1], /<p|<a/);
   }
 });
