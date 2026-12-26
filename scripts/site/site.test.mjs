@@ -126,6 +126,16 @@ test("before launch the hero has one Start free button and the iPhone line, with
   assert.equal(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), "");
 });
 
+test("the share image's headline and alt text match the hero headline", () => {
+  const h1 = page("index.html").match(/<h1>([^<]*)<\/h1>/)[1];
+  const og = readFileSync(join(ROOT, "scripts/make-og-image.py"), "utf8");
+  const lines = JSON.parse(og.match(/^HEAD_LINES = (\[.*\])$/m)[1]).join(" ");
+  assert.equal(`${lines} ${og.match(/^SUB = "(.*)"$/m)[1]}`, h1);
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html", "trying.html"]) {
+    assert.ok(page(name).includes(`og:image:alt" content="Masa — ${h1[0].toLowerCase()}${h1.slice(1)}"`), name);
+  }
+});
+
 test("the hero sub-line says what Masa does, and loss stays lower on the page", () => {
   const index = page("index.html");
   const sub = index.match(/<p class="hero-sub">([^<]*)<\/p>/)[1];

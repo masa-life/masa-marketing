@@ -34,7 +34,7 @@ INK = (47, 50, 59)  # #2f323b headings
 BODY = (58, 58, 58)  # #3A3A3A body
 MUTED = (100, 116, 139)  # #64748B secondary
 
-HEAD_LINES = ["One place for trying, IVF,", "pregnancy and after."]
+HEAD_LINES = ["One place for your cycles, fertility care,", "pregnancy and the seasons after."]
 SUB = "It stays with you when plans change."
 
 FACES = [
