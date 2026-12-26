@@ -1,10 +1,10 @@
 # Masa
 
-> Masa is one place for trying, IVF, pregnancy and after, and it stays with her
-> when plans change. It tracks cycles, meds, scans and appointments. Cycle
-> tracking is free. No ads, no data sale, and no presumed outcome: it does not
-> assume she is trying to conceive. It is built by Masa Life, Inc. in Los
-> Angeles, California.
+> Masa is one place for her cycles, fertility care, pregnancy and the seasons
+> after, and it stays with her when plans change. It tracks cycles, meds, scans
+> and appointments. Cycle tracking is free. No ads, no data sale, and no
+> presumed outcome: it does not assume she is trying to conceive. It is built
+> by Masa Life, Inc. in Los Angeles, California.
 
 Masa meets a member wherever she is. Some arrive mid-IVF, some because they
 have just started paying attention to their own body, some are not trying for
