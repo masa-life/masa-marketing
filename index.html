@@ -315,8 +315,8 @@
       .screen-row { display: flex; gap: 32px; overflow-x: auto; padding: 4px 32px 12px; scroll-snap-type: x proximity; scroll-padding: 0 32px; }
       .screen-row:focus-visible { outline: 2px solid #4A4E5A; outline-offset: -2px; }
       .screen-row figure { flex: 0 0 250px; margin: 0; scroll-snap-align: start; }
-      /* The images are cut to different heights; the row shows the top of each at one height. */
-      .screen-row img { display: block; width: 100%; height: auto; aspect-ratio: 780 / 1130; object-fit: cover; object-position: top; }
+      /* Each image is a whole phone, 780 x 1693, so the row needs no cropping. */
+      .screen-row img { display: block; width: 100%; height: auto; }
       .screen-row figcaption { margin-top: 14px; font-size: 15px; line-height: 1.45; color: #2f323b; }
 
       .why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; }
@@ -326,6 +326,9 @@
       .free li { position: relative; padding: 0 0 10px 30px; font-size: 17px; color: #2f323b; }
       .free li::before { content: ""; position: absolute; left: 4px; top: 6px; width: 7px; height: 12px; border: solid #4A4E5A; border-width: 0 2px 2px 0; transform: rotate(45deg); }
       .free p { font-size: 15px; }
+      .free .btn { margin-top: 20px; }
+      .free .hero-actions { margin-top: 20px; }
+      .free .hero-actions .btn { margin-top: 0; }
       .offers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
       .offers li { background: #F3EFEA; border-radius: 16px; padding: 22px 24px; }
       .offers h3 { font-size: 22px; }
@@ -344,8 +347,20 @@
       .letter-body { max-width: 680px; margin: 40px auto 0; text-align: left; }
       .letter-body p { font-size: 17px; }
       .closing { text-align: center; }
+      .closing .hero-actions { justify-content: center; }
       .closing h2 { font-size: clamp(34px, 4vw, 46px); margin-bottom: 24px; }
       .closing .trust { margin-top: 16px; font-size: 14px; }
+
+      .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+      .plan { margin: 0; background: #FAF8F5; border: 1px solid #D9D2C7; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+      .plan h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 24px; margin: 0; color: #2f323b; }
+      .plan p { margin: 0; font-size: 14px; color: #4A4E5A; }
+      .plan .plan-price { font-size: inherit; color: #2f323b; }
+      .plan-price span { font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1.1; }
+      .plan-price .plan-per { font-family: inherit; font-size: 14px; line-height: inherit; color: #4A4E5A; }
+      .plan .plan-alt { color: #3A3A3A; }
+      .plan .plan-detail { line-height: 1.5; }
+      .plan-link { align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 10px 18px; border: 1px solid #4A4E5A; border-radius: 22px; font-size: 14px; font-weight: 500; color: #4A4E5A; }
 
       .nav-signin { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; }
 
@@ -358,7 +373,7 @@
         h1 { margin-bottom: 16px; }
         .hero-sub { margin-bottom: 20px; }
         .hero-copy { flex-basis: 100%; }
-        .hero-actions .btn, .closing .btn { width: 100%; }
+        .hero-actions .btn, .closing .btn, .free .btn { width: 100%; }
         .hero .trust { margin-top: 12px; text-align: center; }
         .hero-see { display: none !important; }
         .ios-coming { margin-top: 16px; padding: 9px 12px; gap: 8px; font-size: 13.5px; }
@@ -375,6 +390,17 @@
         .offers h3 { font-size: 20px; }
         .offers p { font-size: 14px; }
         .read-picks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        /* Each plan as a row: name and detail on the left, prices on the right. */
+        #pricing { padding-top: 48px !important; }
+        #pricing h2 { margin-bottom: 20px !important; }
+        .plans { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline; padding: 14px 18px; border-radius: 16px; }
+        .plan h3 { grid-column: 1; grid-row: 1; font-size: 22px; }
+        .plan .plan-price { grid-column: 2; grid-row: 1; text-align: right; }
+        .plan-price span { font-size: 26px; }
+        .plan .plan-detail { grid-column: 1; grid-row: 2; }
+        .plan .plan-alt { grid-column: 2; grid-row: 2; text-align: right; }
+        .plan-link { grid-column: 2; grid-row: 2 / span 2; margin-top: 4px; }
         .nav-start { display: none !important; }
       }
 
@@ -607,7 +633,7 @@
           <h2>See it before you sign up</h2>
           <div class="screen-row" role="region" aria-label="App screens" tabindex="0">
             <figure>
-              <img src="/assets/trying/this-cycle.webp" alt="Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23." width="780" height="1130" loading="lazy" decoding="async" />
+              <img src="/assets/home/this-cycle.webp" alt="Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23." width="780" height="1693" loading="lazy" decoding="async" />
               <figcaption>Know where you are in your cycle.</figcaption>
             </figure>
             <figure>
@@ -658,6 +684,9 @@
               <li>Pregnancy through the first trimester</li>
             </ul>
             <p>Your first IUI cycle is free for 30 days. When you need more, like IVF or later pregnancy, upgrade anytime.</p>
+            <!-- render:start-free -->
+            <a href="https://app.masa.life/login?mode=signup" class="cta btn">Start free</a>
+            <!-- /render:start-free -->
           </div>
         </div>
       </div>
@@ -716,7 +745,7 @@
             <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(26px,3vw,36px); margin:0; letter-spacing:-0.02em; color:#2f323b;">Software that listens first</h2>
           </div>
           <div style="flex:2 1 420px; max-width:640px;">
-            <p style="font-size:17px; margin:0;">Masa is a steady, private space for her body's story, whatever season it's in. Some women come mid-IVF. Some come because they've just started paying attention to their own body for the first time. Some aren't trying for anything at all, and may never be. Masa meets her wherever she is, without nudging her toward a goal she didn't choose.</p>
+            <p style="font-size:17px; margin:0;">Masa is a steady, private space for your body's story, whatever season it's in. Some women come mid-IVF. Some come because they've just started paying attention to their own body for the first time. Some aren't trying for anything at all, and may never be. Masa meets you wherever you are, without nudging you toward a goal you didn't choose.</p>
           </div>
         </div>
       </div>
@@ -726,7 +755,7 @@
       <div id="story" class="band">
         <div class="block story">
           <h2>Founder’s story</h2>
-          <p class="story-lead">I built Masa after my own years of fertility treatment and IVF. Every app I tried assumed how my story would end. Masa doesn’t. It never sells your data, and it never shows you an ad.</p>
+          <p class="story-lead">I built Masa at 4 AM, which is when most of it was needed. One night, two days after a transfer, I opened my app and nothing there said anything about my experience. Masa is the app I wished I had that night. Your data stays yours, and there are no ads.</p>
           <p class="story-by">Bella S., Founder &amp; CEO, Masa</p>
           <details class="letter">
             <summary><span>Read the full letter</span></summary>
@@ -787,34 +816,34 @@
       <div id="pricing" style="max-width:1160px; margin:0 auto; padding:72px 32px 0;">
         <div style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:#4A4E5A; margin-bottom:10px; text-align:center;">Pricing</div>
         <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(26px,3vw,36px); margin:0 0 36px; letter-spacing:-0.02em; color:#2f323b; text-align:center;">Plans and prices</h2>
-        <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px;">
-        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
-          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Core</h3>
-          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">Free</span> <span style="font-size:14px; color:#4A4E5A;">forever</span></p>
+        <ul class="plans">
+        <li class="plan">
+          <h3>Core</h3>
+          <p class="plan-price"><span>Free</span> <span class="plan-per">forever</span></p>
         </li>
-        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
-          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Pro</h3>
-          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">$12.99</span> <span style="font-size:14px; color:#4A4E5A;">/mo</span></p>
-          <p style="font-size:14px; color:#3A3A3A; margin:0;">or $140/yr</p>
-          <p style="font-size:14px; color:#4A4E5A; margin:0; line-height:1.5;">14-day free trial.</p>
+        <li class="plan">
+          <h3>Pro</h3>
+          <p class="plan-price"><span>$12.99</span> <span class="plan-per">/mo</span></p>
+          <p class="plan-alt">or $140/yr</p>
+          <p class="plan-detail">14-day free trial.</p>
         </li>
-        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
-          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Life</h3>
-          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">$19.99</span> <span style="font-size:14px; color:#4A4E5A;">/mo</span></p>
-          <p style="font-size:14px; color:#3A3A3A; margin:0;">or $215/yr</p>
-          <p style="font-size:14px; color:#4A4E5A; margin:0; line-height:1.5;">Includes Guide.</p>
+        <li class="plan">
+          <h3>Life</h3>
+          <p class="plan-price"><span>$19.99</span> <span class="plan-per">/mo</span></p>
+          <p class="plan-alt">or $215/yr</p>
+          <p class="plan-detail">Includes Guide.</p>
         </li>
-        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
-          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Guide add-on</h3>
-          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">+$9.99</span> <span style="font-size:14px; color:#4A4E5A;">/mo</span></p>
-          <p style="font-size:14px; color:#3A3A3A; margin:0;">or +$107/yr</p>
-          <p style="font-size:14px; color:#4A4E5A; margin:0; line-height:1.5;">For Core and Pro.</p>
+        <li class="plan">
+          <h3>Guide add-on</h3>
+          <p class="plan-price"><span>+$9.99</span> <span class="plan-per">/mo</span></p>
+          <p class="plan-alt">or +$107/yr</p>
+          <p class="plan-detail">For Core and Pro.</p>
         </li>
-        <li style="margin:0; background:#FAF8F5; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:8px;">
-          <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; margin:0; color:#2f323b;">Charter</h3>
-          <p style="margin:0; color:#2f323b;"><span style="font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1;">$299</span> <span style="font-size:14px; color:#4A4E5A;">once</span></p>
-          <p style="font-size:14px; color:#4A4E5A; margin:0; line-height:1.5;">First 500 members.</p>
-          <a href="#charter" style="align-self:flex-start; margin-top:auto; font-size:14px; font-weight:500; color:#4A4E5A; border:1px solid #4A4E5A; padding:10px 18px; border-radius:22px; min-height:44px; box-sizing:border-box; display:inline-flex; align-items:center;">About Charter</a>
+        <li class="plan">
+          <h3>Charter</h3>
+          <p class="plan-price"><span>$299</span> <span class="plan-per">once</span></p>
+          <p class="plan-detail">First 500 members.</p>
+          <a class="plan-link" href="#charter">About Charter</a>
         </li>
         </ul>
       </div>
@@ -870,7 +899,7 @@
         <div style="max-width:640px; margin:0 auto;">
           <figure style="margin:0; background:#F3EFEA; border:1px solid #D9D2C7; border-radius:18px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
             <blockquote style="margin:0; font-family:'Cormorant Garamond',serif; font-size:21px; line-height:1.4; color:#2f323b;">“Masa is like my virtual companion that doesn’t judge me. It helps me reflect on how I felt in certain situations, so I can better understand myself.”</blockquote>
-            <figcaption style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#4A4E5A;">Marie S. · on a resting journey</figcaption>
+            <figcaption style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#4A4E5A;">Marie S. · Resting</figcaption>
           </figure>
         </div>
       </div>
@@ -880,9 +909,9 @@
       <div id="start" class="band">
         <div class="block closing">
           <h2>Start where you are.</h2>
-          <!-- render:closing-cta -->
+          <!-- render:start-free -->
           <a href="https://app.masa.life/login?mode=signup" class="cta btn">Start free</a>
-          <!-- /render:closing-cta -->
+          <!-- /render:start-free -->
           <p class="trust">Free for cycle tracking · No ads, ever</p>
         </div>
       </div>

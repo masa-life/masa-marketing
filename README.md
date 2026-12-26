@@ -21,8 +21,8 @@ the sitemap. If the host ever changes, they all change together.
 ## Files
 
 - `index.html` — company landing page (inline CSS and a small vanilla-JS nav highlighter). The app screens
-  are listed in `home.screens`; each `file` is a path under `assets/`, so the ad pages' images are reused
-  rather than copied, and one with an empty `file` is left out.
+  are listed in `home.screens`; each `file` is a path under `assets/`, so an ad page's image can be reused
+  rather than copied, and one with an empty `file` is left out. Each image is a whole phone, 780 x 1693.
 - `accessibility.html` — the accessibility statement, served at `masa.life/accessibility`. This is the
   only copy: the app has no page of its own and links here.
 - `privacy.html` — the website privacy notice, served at `masa.life/privacy`. It covers this site
@@ -78,7 +78,8 @@ the sitemap. If the host ever changes, they all change together.
 ## What's on the page
 
 - Company name: **Masa Life, Inc.**
-- Nav, hero, app screens, why Masa is different, what's free, what we offer, reading picks, about,
+- Nav, hero, app screens, why Masa is different, what's free (with a second "Start free"), what we
+  offer, reading picks, about,
   founder's story (the full letter opens in place), pricing, Charter, testimonials, a closing button,
   and contact.
 - No forms. "Start free" and Charter's "Create your account" link to `app.masa.life/login?mode=signup`

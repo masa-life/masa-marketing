@@ -3,7 +3,7 @@ import { charterClaim } from "./charter.mjs";
 import { pricing } from "./pricing.mjs";
 import { testimonials } from "./testimonials.mjs";
 import { support } from "./support.mjs";
-import { closingCta, heroCta, iosComing } from "./hero.mjs";
+import { startFree, heroCta, iosComing } from "./hero.mjs";
 import { homeScreens } from "./home.mjs";
 import { navCta } from "./appstore.mjs";
 import { charterIos } from "./charterIos.mjs";
@@ -19,7 +19,7 @@ export const BLOCKS = {
   support,
   "hero-cta": heroCta,
   "ios-coming": iosComing,
-  "closing-cta": closingCta,
+  "start-free": startFree,
   "home-screens": homeScreens,
   "nav-cta": navCta,
   "charter-ios": charterIos,

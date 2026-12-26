@@ -68,7 +68,7 @@
       "id": "marie-resting",
       "visible": true,
       "quote": "Masa is like my virtual companion that doesn’t judge me. It helps me reflect on how I felt in certain situations, so I can better understand myself.",
-      "caption": "Marie S. · on a resting journey"
+      "caption": "Marie S. · Resting"
     },
     {
       "id": "verses-checkins-journal",
@@ -86,11 +86,11 @@
   "home": {
     "screens": [
       {
-        "file": "trying/this-cycle.webp",
+        "file": "home/this-cycle.webp",
         "caption": "Know where you are in your cycle.",
         "alt": "Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23.",
         "width": 780,
-        "height": 1130
+        "height": 1693
       },
       {
         "file": "start/this-cycle.webp",
