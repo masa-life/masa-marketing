@@ -127,7 +127,7 @@ test("before launch the hero has one Start free button and the iPhone line, with
 });
 
 test("the share image's headline and alt text match the hero headline", () => {
-  const h1 = page("index.html").match(/<h1>([^<]*)<\/h1>/)[1];
+  const h1 = page("index.html").match(/<h1>([^<]*)<\/h1>/)[1].replace("&nbsp;", " ");
   const og = readFileSync(join(ROOT, "scripts/make-og-image.py"), "utf8");
   const lines = JSON.parse(og.match(/^HEAD_LINES = (\[.*\])$/m)[1]).join(" ");
   assert.equal(`${lines} ${og.match(/^SUB = "(.*)"$/m)[1]}`, h1);
