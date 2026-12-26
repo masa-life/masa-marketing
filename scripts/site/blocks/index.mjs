@@ -10,7 +10,7 @@ import { charterIos } from "./charterIos.mjs";
 import { headIos } from "./headIos.mjs";
 import { pressIos } from "./press.mjs";
 import { adBrand, adFooter, adScript, adStyle } from "./adPage.mjs";
-import { startCta, startScreens } from "./start.mjs";
+import { startCta, startQuote, startScreens } from "./start.mjs";
 
 export const BLOCKS = {
   "charter-claim": charterClaim,
@@ -26,6 +26,7 @@ export const BLOCKS = {
   "head-ios": headIos,
   "press-ios": pressIos,
   "start-cta": startCta,
+  "start-quote": startQuote,
   "start-screens": startScreens,
   "ad-style": adStyle,
   "ad-brand": adBrand,

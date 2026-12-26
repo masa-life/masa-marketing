@@ -405,16 +405,25 @@ const signupHrefs = (html) => [...html.matchAll(/<a class="[^"]*" href="([^"]*)"
 test("/start has the approved copy, is noindex, and nothing on the site links to it", () => {
   const html = page("start.html");
   for (const s of [
-    "<h1>Your cycle, fertility and pregnancy, in one calm place.</h1>",
-    "Keep your cycles, medications, scans and appointments together, with support through trying to conceive, IVF, pregnancy and postpartum.</p>",
-    "Free to start · No ads, ever.",
-    "Cycle tracking, medication tracking and early pregnancy tools are free. IUI, IVF, scans, later pregnancy, postpartum and visit prep need a paid plan.",
+    "<h1>Track it all. Make sense of what’s happening. Write how you feel.</h1>",
+    '<p class="sub">One private place for your cycle, fertility care and pregnancy. See your cycles side by side, and keep every result, visit and note together.</p>',
+    "What’s free, for good",
+    "<li>Cycle tracking: period, temperature and signs</li>",
+    "<li>Your full history, with no time limit</li>",
+    "<li>Pregnancy through the first trimester</li>",
+    "Your first IUI cycle is free for 30 days. IVF and later pregnancy tools are available with a paid plan, if you need them.</p>",
     "Founded by a woman who’s walked this path.",
     "Every season, yours.",
   ]) assert.ok(html.includes(s), s);
-  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Your record of each cycle, in one place.", "A place for the questions you want to bring.", "Your words stay yours."]);
-  // The founder line sits under the first button, before the screens, as on /trying.
-  const at = ["<h1>", 'class="sub"', "data-signup", 'class="note"', 'class="founder"', 'class="screens"', 'class="plans"'].map((c) => html.indexOf(c));
+  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Marie S. · Resting", "Your cycle logs and estimates, together.", "Your record of each cycle, in one place.", "Every med, every dose, in one place.", "Your words stay yours."]);
+  assert.deepEqual([...html.matchAll(/<img src="\/assets\/([^"]*\.webp)"/g)].map((m) => m[1]), ["home/this-cycle.webp", "start/this-cycle.webp", "home/meds.webp", "start/journal.webp"]);
+  const text = html.replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>/g, "");
+  assert.ok(text.includes("Free for cycle tracking · No ads, ever · Your data is never sold"));
+  assert.ok(text.includes("Temperature charts · Ovulation tests · Medication doses · Scan and lab logs · Cycle comparison"));
+  // Bella, 26 Dec 2026: words this page does not use, and nothing that is not on prod.
+  assert.doesNotMatch(html.replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ""), /gentle|\bsmart\b|friend|confidant|no judgment|no scores|plain-language|quiet|ask masa|\bvoice\b|intelligence/i);
+  // The founder line sits under the first button, then the quote and what it tracks, before the screens.
+  const at = ["<h1>", 'class="sub"', "data-signup", 'class="note"', 'class="founder"', 'class="quote"', 'class="tracks"', 'class="screens"', 'class="plans"'].map((c) => html.indexOf(c));
   assert.ok(at.every((n) => n > 0), `missing: ${at}`);
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
@@ -447,6 +456,20 @@ test("/trying has the approved copy, is noindex, and leaves out what the brief l
   for (const m of html.matchAll(/<figure>[\s\S]*?<\/figure>/g)) assert.doesNotMatch(m[0], /\b(ivf|iui|scan|follicle|embryo|transfer|loss|miscarriage|pregnan)/i);
   assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /charter|\$\d|\/learn|testimonial|AI-first|waitlist/i);
   assert.match(page(".assetsignore"), /^!\/trying\.html$/m);
+});
+
+test("/start quotes the home page's own testimonial entry, launch switch on or off, and hiding it hides it", () => {
+  const quote = "<blockquote>“Masa is like my virtual companion that doesn’t judge me.”</blockquote>";
+  assert.ok(page("start.html").includes(quote));
+  assert.ok(liveFixture().pages["start.html"].after.includes(quote));
+  const render = (over, id = "marie-resting") =>
+    BLOCKS["start-quote"].render(withCfg({ start: { ...cfg.start, quote: id }, testimonials: cfg.testimonials.map((t) => (t.id === "marie-resting" ? { ...t, ...over } : t)) }), { pad: "", page: "start.html" });
+  assert.equal(render({ visible: false }), "");
+  assert.equal(render({}, ""), "");
+  assert.throws(() => render({}, "nobody"), /not in testimonials/);
+  // Shortened, never reworded.
+  assert.throws(() => render({ short: "Masa never judges me." }), /word for word/);
+  assert.throws(() => render({ short: undefined }), /word for word/);
 });
 
 test("both ad pages carry the same shared look, header, footer and script", () => {
@@ -582,6 +605,8 @@ test("an ad page shows a screen only when its image is there, with alt text and 
   assert.match(render([meds, { ...meds, file: "", caption: "Later" }]), /<img src="\/assets\/start\/meds\.png" alt="Medications" width="780" height="1695"[\s\S]*<figcaption>Every med</);
   assert.doesNotMatch(render([meds, { ...meds, file: "", caption: "Later" }]), /Later/);
   assert.throws(() => render([{ ...meds, file: "gone.png" }]), /is missing/);
+  assert.match(render([{ ...meds, file: "start/meds.png" }]), /src="\/assets\/start\/meds\.png"/);
+  assert.throws(() => render([{ ...meds, file: "home/meds.png" }]), /assets\/home\/meds\.png .*is missing/);
   for (const key of ["caption", "alt", "width", "height"]) assert.throws(() => render([{ ...meds, [key]: undefined }]), /needs caption, alt/, key);
 });
 
