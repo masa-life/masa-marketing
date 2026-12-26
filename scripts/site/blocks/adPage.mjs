@@ -96,7 +96,7 @@ const STYLE = `<style>
   .screens { display: grid; gap: 48px; margin-top: 64px; }
   figure { margin: 0; }
   figure img { display: block; width: 260px; max-width: 100%; height: auto; margin: 0 auto; }
-  figcaption { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; line-height: 1.25; color: #2f323b; margin-top: 18px; }
+  figcaption { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; line-height: 1.25; color: #2f323b; margin-top: 18px; text-wrap: balance; }
   .plans { font-size: 15px; margin: 48px 0 0; text-wrap: pretty; }
   .founder { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 28px; line-height: 1.25; color: #2f323b; margin: 56px 0 28px; text-wrap: balance; }
 

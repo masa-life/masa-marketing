@@ -133,16 +133,15 @@ test("the hero sub-line says what Masa does, and loss stays lower on the page", 
   assert.ok(index.indexOf("<h3>Calm when a pregnancy ends.</h3>") > index.indexOf('id="screens"'));
 });
 
-// masa-app's voice guide bans the word; the page says "calm". The founder's letter is her own.
-test("the home page never says quiet outside the founder's letter", () => {
-  const index = page("index.html").replace("Masa won't quietly turn into something else", "");
-  assert.doesNotMatch(index, /quiet/i);
+// masa-app's voice guide bans the word; the page says "calm".
+test("the home page never says quiet", () => {
+  assert.doesNotMatch(page("index.html"), /quiet/i);
   assert.doesNotMatch(readFileSync(join(ROOT, "site.config.json"), "utf8"), /quiet/i);
 });
 
-test("Why Masa is different scopes what stops after a loss to while she rests", () => {
-  // The app holds upgrade prompts and opens the calm place only while she is resting after a loss.
-  assert.match(page("index.html"), /<h3>Calm when a pregnancy ends\.<\/h3>\s*<p>While you rest, Masa stops the baby updates and the upgrade prompts\. There's a calm place to write, if you want it\.<\/p>/);
+test("Why Masa is different says upgrade prompts are held back after a pregnancy ends, not stopped for good", () => {
+  // The app holds upgrade prompts while she is resting after a loss, or for 30 days from it, whichever is longer.
+  assert.match(page("index.html"), /<h3>Calm when a pregnancy ends\.<\/h3>\s*<p>After a pregnancy ends, Masa stops the baby updates and holds back the upgrade prompts\. There's a calm place to write, if you want it\.<\/p>/);
 });
 
 test("Read the promise goes to the app's privacy policy, not the website's notice", () => {
@@ -403,7 +402,7 @@ test("/start has the approved copy, is noindex, and nothing on the site links to
     "Founded by a woman who’s walked this path.",
     "Every season, yours.",
   ]) assert.ok(html.includes(s), s);
-  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["The full record of every cycle.", "Walk into every visit ready.", "Your words stay yours."]);
+  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Your record of each cycle, in one place.", "A place for the questions you want to bring.", "Your words stay yours."]);
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "sitemap.xml", "llms.txt"]) {
     assert.doesNotMatch(page(name), /href="(https:\/\/masa\.life)?\/(start|trying)"/, name);
@@ -429,7 +428,7 @@ test("/trying has the approved copy, is noindex, and leaves out what the brief l
   const at = ["<h1>", 'class="sub"', "data-signup", 'class="note"', 'class="founder"', 'class="screens"', 'class="plans"'].map((s) => html.indexOf(s));
   assert.ok(at.every((i) => i > 0), `missing: ${at}`);
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
-  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Know where you are in your cycle.", "Your temperatures, charted for you.", "Your words stay yours."]);
+  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Your cycle logs and estimates, together.", "Your temperatures, charted for you.", "Your words stay yours."]);
   // No IVF, scan or loss screen: the alt text says what each one shows.
   for (const m of html.matchAll(/<figure>[\s\S]*?<\/figure>/g)) assert.doesNotMatch(m[0], /\b(ivf|iui|scan|follicle|embryo|transfer|loss|miscarriage|pregnan)/i);
   assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ""), /charter|\$\d|\/learn|testimonial|AI-first|waitlist/i);

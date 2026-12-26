@@ -87,14 +87,14 @@
     "screens": [
       {
         "file": "home/this-cycle.webp",
-        "caption": "Know where you are in your cycle.",
+        "caption": "Your cycle logs and estimates, together.",
         "alt": "Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23.",
         "width": 780,
         "height": 1693
       },
       {
         "file": "start/this-cycle.webp",
-        "caption": "The full record of every cycle.",
+        "caption": "Your record of each cycle, in one place.",
         "alt": "Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to retrieval, transfer and the wait, and the next monitoring scan.",
         "width": 780,
         "height": 1693
@@ -108,7 +108,7 @@
       },
       {
         "file": "start/visit-prep.webp",
-        "caption": "Walk into every visit ready.",
+        "caption": "A place for the questions you want to bring.",
         "alt": "Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it.",
         "width": 780,
         "height": 1693
@@ -140,14 +140,14 @@
     "screens": [
       {
         "file": "this-cycle.webp",
-        "caption": "The full record of every cycle.",
+        "caption": "Your record of each cycle, in one place.",
         "alt": "Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to the wait, the next monitoring scan, and follicle counts charted for each scan.",
         "width": 780,
         "height": 1693
       },
       {
         "file": "visit-prep.webp",
-        "caption": "Walk into every visit ready.",
+        "caption": "A place for the questions you want to bring.",
         "alt": "Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it.",
         "width": 780,
         "height": 1693
@@ -165,7 +165,7 @@
     "screens": [
       {
         "file": "this-cycle.webp",
-        "caption": "Know where you are in your cycle.",
+        "caption": "Your cycle logs and estimates, together.",
         "alt": "Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23.",
         "width": 780,
         "height": 1130
