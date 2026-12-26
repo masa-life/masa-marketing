@@ -126,6 +126,10 @@ test("before launch the hero has one Start free button and the iPhone line, with
   assert.equal(BLOCKS["ios-coming"].render(withCfg({ IOS_LIVE: false, iosLaunchDate: "" }), { pad: "" }), "");
 });
 
+test("Read the promise goes to the app's privacy policy, not the website's notice", () => {
+  assert.match(page("index.html"), /<a class="more" href="https:\/\/app\.masa\.life\/privacy-policy">Read the promise /);
+});
+
 // The hero's button again, under "What's free, for good" and in the closing block.
 const between = (html, a, b) => html.slice(html.indexOf(a), html.indexOf(b, html.indexOf(a)));
 test("Start free is under the free list and in the closing block, and follows the launch switch like the hero", () => {
