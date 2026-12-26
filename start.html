@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Start free with Masa</title>
-    <meta name="description" content="Keep your cycles, medications, scans and appointments together, with support through trying to conceive, IVF, pregnancy and postpartum." />
+    <meta name="description" content="One private place for your cycle, fertility care and pregnancy. See your cycles side by side, and keep every result, visit and note together." />
     <!--
       The page ads, flyers and campaign links open. noindex so it does not
       compete with the homepage in search; it is not in the sitemap, and no
@@ -13,7 +13,7 @@
     -->
     <meta name="robots" content="noindex" />
     <meta property="og:title" content="Start free with Masa" />
-    <meta property="og:description" content="Keep your cycles, medications, scans and appointments together, with support through trying to conceive, IVF, pregnancy and postpartum." />
+    <meta property="og:description" content="One private place for your cycle, fertility care and pregnancy. See your cycles side by side, and keep every result, visit and note together." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://masa.life/start" />
     <meta property="og:site_name" content="Masa" />
@@ -117,6 +117,22 @@
       .footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 400; }
     </style>
     <!-- /render:ad-style -->
+    <style>
+      /* Only what differs from /trying. The headline is a little smaller than
+         the shared size, so its three sentences take three lines on a phone. */
+      h1 { font-size: clamp(30px, 9.7vw, 52px); }
+      .promise { white-space: nowrap; }
+      .quote { margin-top: 24px; }
+      .quote blockquote { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 24px; line-height: 1.3; color: #2f323b; text-wrap: balance; }
+      .quote figcaption { font-family: inherit; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4E5A; margin-top: 8px; }
+      .tracks { font-size: 15px; margin: 28px 0 0; }
+      .free { margin: 64px 0 28px; }
+      .free h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; line-height: 1.2; color: #2f323b; margin: 0 0 16px; }
+      .free ul { list-style: none; margin: 0; padding: 0; }
+      .free li { padding: 10px 0; border-top: 1px solid #D9D2C7; text-wrap: balance; }
+      .free li:last-child { border-bottom: 1px solid #D9D2C7; }
+      .free .plans { margin: 16px 0 0; }
+    </style>
     <!-- render:head-ios -->
     <!-- /render:head-ios -->
   </head>
@@ -131,25 +147,36 @@
         </span>
       </div>
       <!-- /render:ad-brand -->
-      <h1>Your cycle, fertility and pregnancy, in one calm place.</h1>
-      <p class="sub">Keep your cycles, medications, scans and appointments together, with support through trying to conceive, IVF, pregnancy and postpartum.</p>
+      <h1>Track it all. Make sense of what’s happening. Write how you feel.</h1>
+      <p class="sub">One private place for your cycle, fertility care and pregnancy. See your cycles side by side, and keep every result, visit and note together.</p>
       <div class="actions">
         <!-- render:start-cta -->
         <a class="cta start-signup" href="https://app.masa.life/login?mode=signup" data-signup>Start free</a>
         <!-- /render:start-cta -->
       </div>
-      <p class="note">Free to start · No ads, ever.</p>
+      <p class="note"><span class="promise">Free for cycle tracking</span> · <span class="promise">No ads, ever</span> · <span class="promise">Your data is never sold</span></p>
       <p class="founder">Founded by a woman who’s walked this path.</p>
+      <!-- render:start-quote -->
+      <figure class="quote">
+        <blockquote>“Masa is like my virtual companion that doesn’t judge me.”</blockquote>
+        <figcaption>Marie S. · Resting</figcaption>
+      </figure>
+      <!-- /render:start-quote -->
+      <p class="tracks"><span class="promise">Temperature charts</span> · <span class="promise">Ovulation tests</span> · <span class="promise">Medication doses</span> · <span class="promise">Scan and lab logs</span> · <span class="promise">Cycle comparison</span></p>
 
       <!-- render:start-screens -->
       <div class="screens">
+        <figure>
+          <img src="/assets/home/this-cycle.webp" alt="Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23." width="780" height="1693" loading="lazy" decoding="async" />
+          <figcaption>Your cycle logs and estimates, together.</figcaption>
+        </figure>
         <figure>
           <img src="/assets/start/this-cycle.webp" alt="Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to the wait, the next monitoring scan, and follicle counts charted for each scan." width="780" height="1693" loading="lazy" decoding="async" />
           <figcaption>Your record of each cycle, in one place.</figcaption>
         </figure>
         <figure>
-          <img src="/assets/start/visit-prep.webp" alt="Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it." width="780" height="1693" loading="lazy" decoding="async" />
-          <figcaption>A place for the questions you want to bring.</figcaption>
+          <img src="/assets/home/meds.webp" alt="Masa’s Medications screen during IVF stimulation: Gonal-F and Menopur, each with its dose, the time it is due, doses left, and yesterday’s injection checked off." width="780" height="1693" loading="lazy" decoding="async" />
+          <figcaption>Every med, every dose, in one place.</figcaption>
         </figure>
         <figure>
           <img src="/assets/start/journal.webp" alt="Masa’s journal: dated entries from an IVF cycle, each with a feeling beside the date." width="780" height="1693" loading="lazy" decoding="async" />
@@ -157,7 +184,15 @@
         </figure>
       </div>
       <!-- /render:start-screens -->
-      <p class="plans">Cycle tracking, medication tracking and early pregnancy tools are free. IUI, IVF, scans, later pregnancy, postpartum and visit prep need a paid plan.</p>
+      <div class="free">
+        <h2>What’s free, for good</h2>
+        <ul>
+          <li>Cycle tracking: period, temperature and signs</li>
+          <li>Your full history, with no time limit</li>
+          <li>Pregnancy through the first trimester</li>
+        </ul>
+        <p class="plans">Your first IUI cycle is free for 30 days. IVF and later pregnancy tools are available with a paid plan, if you need them.</p>
+      </div>
       <div class="actions">
         <!-- render:start-cta -->
         <a class="cta start-signup" href="https://app.masa.life/login?mode=signup" data-signup>Start free</a>

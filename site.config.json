@@ -68,6 +68,7 @@
       "id": "marie-resting",
       "visible": true,
       "quote": "Masa is like my virtual companion that doesn’t judge me. It helps me reflect on how I felt in certain situations, so I can better understand myself.",
+      "short": "Masa is like my virtual companion that doesn’t judge me.",
       "caption": "Marie S. · Resting"
     },
     {
@@ -137,7 +138,15 @@
     ]
   },
   "start": {
+    "quote": "marie-resting",
     "screens": [
+      {
+        "file": "home/this-cycle.webp",
+        "caption": "Your cycle logs and estimates, together.",
+        "alt": "Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23.",
+        "width": 780,
+        "height": 1693
+      },
       {
         "file": "this-cycle.webp",
         "caption": "Your record of each cycle, in one place.",
@@ -146,9 +155,9 @@
         "height": 1693
       },
       {
-        "file": "visit-prep.webp",
-        "caption": "A place for the questions you want to bring.",
-        "alt": "Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it.",
+        "file": "home/meds.webp",
+        "caption": "Every med, every dose, in one place.",
+        "alt": "Masa’s Medications screen during IVF stimulation: Gonal-F and Menopur, each with its dose, the time it is due, doses left, and yesterday’s injection checked off.",
         "width": 780,
         "height": 1693
       },

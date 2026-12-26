@@ -47,9 +47,11 @@ the sitemap. If the host ever changes, they all change together.
   only, 32 characters at most, and never a health topic. The source must be `instagram`, `tiktok`,
   `facebook`, `x`, `email` or `other`, so a flyer uses `other`; the app drops anything else. An ad
   link looks like
-  `https://masa.life/start?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest`. The three
-  app screens go in `assets/start/` and are listed, with alt text and size, in `start.screens`; one
-  with no file is left out.
+  `https://masa.life/start?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest`. Its app
+  screens are listed, with alt text and size, in `start.screens`: a plain file name is in
+  `assets/start/`, one with a folder (`home/meds.webp`) reuses another page's image, and one with no
+  file is left out. The member quote is the opening (`short`) of the `testimonials` entry named in
+  `start.quote`; hiding that entry takes it off this page and the homepage.
 - `trying.html` — the ad page for women trying to conceive, served at `masa.life/trying`. It is /start
   for one audience: same button, campaign tags, count, `IOS_LIVE` switch and rules (`noindex`, linked
   from nowhere). Both pages take their styles, header, footer and script from

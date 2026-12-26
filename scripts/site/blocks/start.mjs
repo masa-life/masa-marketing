@@ -29,15 +29,40 @@ ${startFree}
   },
 };
 
+// One member's words, from the same testimonials entry the home page reads:
+// `quote` in the page's section names the entry, and `short` is the opening of
+// its full quote (we may shorten a story, never reword it). Hide the entry and
+// it leaves both pages.
+export const startQuote = {
+  render(cfg, { pad, page }) {
+    const { key } = AD_PAGES[page];
+    const id = cfg[key].quote;
+    if (!id) return "";
+    const t = cfg.testimonials.find((x) => x.id === id);
+    if (!t) throw new Error(`${key}.quote names "${id}", which is not in testimonials`);
+    if (t.visible !== true) return "";
+    if (!t.short || !t.quote.startsWith(t.short)) throw new Error(`${id} needs a "short" that opens its full quote, word for word`);
+    return indent(
+      `<figure class="quote">
+  <blockquote>“${esc(t.short)}”</blockquote>
+  <figcaption>${esc(t.caption)}</figcaption>
+</figure>`,
+      pad,
+    );
+  },
+};
+
 // The app screens, from the page's own section of site.config.json. One with no file yet
 // is left out, so the page never shows a broken image or a caption on its own.
+// A plain file name is in the page's own folder; one with a folder, such as
+// "home/meds.webp", is under assets/, to reuse another page's image by path.
 export const startScreens = {
   render(cfg, { pad, page, root }) {
     const { key } = AD_PAGES[page];
     const ready = cfg[key].screens.filter((s) => s.file);
     if (!ready.length) return "";
     const figures = ready.map((s) => {
-      const src = `assets/${key}/${s.file}`;
+      const src = s.file.includes("/") ? `assets/${s.file}` : `assets/${key}/${s.file}`;
       if (!existsSync(join(root, src))) throw new Error(`${src} is listed in ${key}.screens but is missing`);
       if (!s.caption || !s.alt || !s.width || !s.height) throw new Error(`${src} needs caption, alt, width and height in ${key}.screens`);
       return `  <figure>
