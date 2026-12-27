@@ -23,6 +23,7 @@ the sitemap. If the host ever changes, they all change together.
 - `index.html` — company landing page (inline CSS and a small vanilla-JS nav highlighter). The app screens
   are listed in `home.screens`; each `file` is a path under `assets/`, so an ad page's image can be reused
   rather than copied, and one with an empty `file` is left out. Each image is a whole phone, 780 x 1693.
+  `stage` is the life stage shown above the caption; leave it out for no label.
 - `accessibility.html` — the accessibility statement, served at `masa.life/accessibility`. This is the
   only copy: the app has no page of its own and links here.
 - `privacy.html` — the website privacy notice, served at `masa.life/privacy`. It covers this site

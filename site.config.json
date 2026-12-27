@@ -73,6 +73,7 @@
     "screens": [
       {
         "file": "home/this-cycle.webp",
+        "stage": "Cycle",
         "caption": "Your cycle logs and estimates, together.",
         "alt": "Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23.",
         "width": 780,
@@ -80,6 +81,7 @@
       },
       {
         "file": "start/this-cycle.webp",
+        "stage": "IVF",
         "caption": "Your record of each cycle, in one place.",
         "alt": "Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to retrieval, transfer and the wait, and the next monitoring scan.",
         "width": 780,
@@ -87,6 +89,7 @@
       },
       {
         "file": "home/meds.webp",
+        "stage": "IVF",
         "caption": "Every med, every dose, in one place.",
         "alt": "Masa’s Medications screen during IVF stimulation: Gonal-F and Menopur, each with its dose, the time it is due, doses left, and yesterday’s injection checked off.",
         "width": 780,
@@ -94,6 +97,7 @@
       },
       {
         "file": "start/visit-prep.webp",
+        "stage": "Pregnancy",
         "caption": "A place for the questions you want to bring.",
         "alt": "Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it.",
         "width": 780,
@@ -101,6 +105,7 @@
       },
       {
         "file": "home/resting.webp",
+        "stage": "Resting",
         "caption": "A calm place when a pregnancy ends.",
         "alt": "Masa’s Today screen while resting: a plain week calendar, a note that says you are not required to be okay for anyone, and a private place to write.",
         "width": 780,
@@ -115,6 +120,7 @@
       },
       {
         "file": "start/journal.webp",
+        "stage": "Every season",
         "caption": "Your words stay yours.",
         "alt": "Masa’s journal: a search field, then an entry from an IVF cycle with the feeling hopeful beside its date.",
         "width": 780,

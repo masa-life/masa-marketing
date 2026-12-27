@@ -325,6 +325,23 @@ test("the screens row reuses files by path, leaves out one with no file, and can
   assert.throws(() => render({ ...ready[0], alt: "" }), /needs caption, alt/);
 });
 
+test("each home screen has its stage above the caption, one with no stage has no label, and the ad pages have none", () => {
+  const ready = cfg.home.screens.filter((s) => s.file);
+  assert.deepEqual(ready.map((s) => [s.file, s.stage]), [
+    ["home/this-cycle.webp", "Cycle"], ["start/this-cycle.webp", "IVF"], ["home/meds.webp", "IVF"],
+    ["start/visit-prep.webp", "Pregnancy"], ["home/resting.webp", "Resting"], ["start/journal.webp", "Every season"],
+  ]);
+  const html = page("index.html");
+  for (const s of ready) assert.ok(html.includes(`<figcaption><span class="screen-stage">${s.stage}</span>${s.caption}</figcaption>`), s.file);
+  const { stage, ...plain } = ready[0];
+  for (const s of [plain, { ...plain, stage: "" }]) {
+    const out = BLOCKS["home-screens"].render(withCfg({ home: { screens: [s] } }), { pad: "", root: ROOT });
+    assert.ok(out.includes(`<figcaption>${plain.caption}</figcaption>`));
+    assert.doesNotMatch(out, /screen-stage/);
+  }
+  for (const name of Object.keys(AD_PAGES)) assert.doesNotMatch(page(name), /screen-stage/, name);
+});
+
 test("the home page makes no claim the app doesn't keep", () => {
   const html = page("index.html");
   // Each was checked against masa-app on 25 Dec 2026 and is not true as written:
