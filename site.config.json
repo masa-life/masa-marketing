@@ -8,7 +8,6 @@
     "siteCampaigns": [
       "site_hero",
       "site_nav",
-      "site_charter",
       "site_qr",
       "site_press",
       "start_page",
@@ -19,50 +18,36 @@
       "ig_bio"
     ]
   },
-  "pricing": {
-    "note": "Pro and Life cost more on iPhone, where Apple sets the price. The web price is the best price.",
-    "plans": [
-      {
-        "id": "core",
-        "name": "Core",
-        "price": "Free",
-        "per": "forever"
-      },
-      {
-        "id": "pro",
-        "name": "Pro",
-        "price": "$12.99",
-        "per": "/mo",
-        "alt": "or $140/yr",
-        "detail": "14-day free trial."
-      },
-      {
-        "id": "life",
-        "name": "Life",
-        "price": "$19.99",
-        "per": "/mo",
-        "alt": "or $215/yr",
-        "detail": "Includes Guide."
-      },
-      {
-        "id": "guide",
-        "name": "Guide add-on",
-        "price": "+$9.99",
-        "per": "/mo",
-        "alt": "or +$107/yr",
-        "detail": "For Core and Pro."
-      },
-      {
-        "id": "charter",
-        "name": "Charter",
-        "price": "$299",
-        "per": "once",
-        "detail": "First 500 members.",
-        "href": "#charter",
-        "linkText": "About Charter"
+  "faq": [
+    {
+      "q": "Is Masa free?",
+      "a": "Yes. Cycle tracking, your journal, your full history and pregnancy through the first trimester are free, with no end date. Your first IUI cycle is free for 30 days; IVF and later pregnancy tools need a paid plan."
+    },
+    {
+      "q": "What do paid plans add?",
+      "a": "Pro adds in-depth IUI, IVF and pregnancy tracking in one plan. Life adds the full postpartum recovery space and Masa Guide to that, so your chapters sit together, like several apps in one. You can see plans and prices in the app.",
+      "link": {
+        "text": "plans and prices",
+        "href": "https://app.masa.life/pricing"
       }
-    ]
-  },
+    },
+    {
+      "q": "What happens to my data?",
+      "a": "Your data is never sold, and there are no ads in any plan. Masa staff do not read your journal entries, and your data is not used to train any model. You can download your data or delete your account yourself in the app, free, on every plan."
+    },
+    {
+      "q": "Are the fertile window and ovulation dates exact?",
+      "a": "No, they are estimates. Masa works them out from the periods, temperatures, ovulation tests and signs you log, and they can be wrong. Masa is not birth control, and a clinician should confirm any date you need to rely on."
+    },
+    {
+      "q": "Can I cancel?",
+      "a": "Yes, at any time in the app, from More, then Membership. The 14-day Pro trial needs a card and becomes a paid plan when it ends, so cancel before then and you are not charged. A paid plan stays open to the end of the time you’ve paid for, and there are no refunds except where the law requires one."
+    },
+    {
+      "q": "What is Masa not?",
+      "a": "Masa is not medical advice. It does not diagnose, treat, or predict how a cycle or a pregnancy will turn out. Bring medical questions and decisions to your own clinician."
+    }
+  ],
   "testimonials": [
     {
       "id": "marie-resting",

@@ -23,54 +23,6 @@ test("an unknown block name fails instead of passing through", () => {
   assert.throws(() => renderPage("<!-- render:nope -->\n<!-- /render:nope -->", cfg, "x.html"), /unknown block/);
 });
 
-test("Charter is available on the web, and never points at the App Store", () => {
-  const off = BLOCKS["charter-claim"].render(withCfg({ IOS_LIVE: false }), { pad: "" });
-  assert.match(off, /available on the web at app\.masa\.life for the first 500 members\.<\/p>/);
-  assert.doesNotMatch(off, /iPhone|inside the app|plan screen/);
-  const on = BLOCKS["charter-claim"].render(withCfg({ IOS_LIVE: true }), { pad: "" });
-  assert.match(on, /It works in the iPhone app too\./);
-  assert.doesNotMatch(page("index.html"), /Charter is claimed inside the app/);
-});
-
-test("the pricing section shows each web price from the config, with no Offer markup", () => {
-  const html = page("index.html");
-  for (const s of ["$12.99", "or $140/yr", "14-day free trial.", "$19.99", "or $215/yr", "Includes Guide.", "+$9.99", "or +$107/yr", "For Core and Pro.", "$299", "First 500 members.", 'href="#charter"']) {
-    assert.ok(html.includes(s), `missing ${s}`);
-  }
-  for (const [a, b] of [["free", "pricing"], ["offerings", "pricing"], ["story", "pricing"]]) assert.ok(html.indexOf(`id="${a}"`) < html.indexOf(`id="${b}"`), `${a} comes before ${b}`);
-  assert.ok(html.indexOf('id="pricing"') < html.indexOf('id="charter"'));
-  assert.doesNotMatch(html, /"@type":\s*"Offer"/);
-  assert.doesNotMatch(html.slice(html.indexOf('id="pricing"'), html.indexOf("MEMBER VOICES")), /Your data stays/);
-});
-
-test("on a phone each plan is a row, and nothing is hidden", () => {
-  const html = page("index.html");
-  const css = html.slice(html.indexOf("<style>"), html.indexOf("</style>"));
-  const phone = css.slice(css.lastIndexOf("@media (max-width: 640px)"));
-  assert.match(phone, /\.plan \{ display: grid; grid-template-columns: minmax\(0, 1fr\) auto;/);
-  assert.match(phone, /\.plan \.plan-price \{ grid-column: 2;/);
-  assert.match(phone, /\.plan \.plan-alt \{ grid-column: 2;/);
-  assert.match(phone, /\.plan \.plan-detail \{ grid-column: 1;/);
-  for (const rule of css.match(/[^{}]*\{[^{}]*\}/g)) if (/\.plan|#pricing/.test(rule.split("{")[0])) assert.doesNotMatch(rule, /display: none|visibility: hidden/, rule);
-  // Every value a plan has in the config is in its row.
-  const rows = html.slice(html.indexOf('<ul class="plans">')).split('<li class="plan">').slice(1);
-  cfg.pricing.plans.forEach((p, i) => {
-    for (const k of ["name", "price", "per", "alt", "detail", "linkText"]) if (p[k]) assert.ok(rows[i].includes(`>${p[k]}<`), `${p.id} ${k}`);
-  });
-});
-
-test("the pricing note renders only once it is set, and only once the iPhone app is live", () => {
-  const off = BLOCKS.pricing.render(withCfg({ IOS_LIVE: true, pricing: { ...cfg.pricing, note: null } }), { pad: "" });
-  const on = BLOCKS.pricing.render(withCfg({ IOS_LIVE: true, pricing: { ...cfg.pricing, note: "Note <here>" } }), { pad: "" });
-  const early = BLOCKS.pricing.render(withCfg({ IOS_LIVE: false, pricing: { ...cfg.pricing, note: "Note" } }), { pad: "" });
-  assert.ok(!off.includes("Note"));
-  assert.ok(on.includes("Note &lt;here&gt;"));
-  assert.ok(!early.includes("Note"));
-  // Guide and Core cost the same on iPhone (masa-app pricing.md), so the note names only Pro and Life.
-  assert.match(cfg.pricing.note, /^Pro and Life cost more on iPhone/);
-  assert.match(liveFixture().pages["index.html"].after, /Pro and Life cost more on iPhone, where Apple sets the price\./);
-});
-
 test("testimonials: only a quote with a name shows, a hidden one is not in the HTML, none hides the section", () => {
   assert.equal(cfg.testimonials.length, 3);
   // masa-app docs/specs/testimonials.md: first name and last initial, no anonymous option.
@@ -175,8 +127,8 @@ test("Start free is under the free list and in the closing block, and follows th
       assert.equal(all(badge, part).length, badges, from);
       assert.deepEqual(all(badge, part), all(badge, hero), from);
     }
-    // Directly under the IUI line, with nothing after it.
-    assert.match(between(html, 'id="free"', "<!-- OFFERINGS -->"), /IVF and later pregnancy tools are available with a paid plan, if you need them\.<\/p>\s*<!-- render:start-free -->/);
+    // Directly under the plans line, which follows the IUI line, with nothing after it.
+    assert.match(between(html, 'id="free"', "<!-- OFFERINGS -->"), /IVF and later pregnancy tools are available with a paid plan, if you need them\.<\/p>\s*<p class="free-plans">Paid plans are optional\.[^\n]*<\/p>\s*<!-- render:start-free -->/);
     assert.doesNotMatch(between(html, 'id="free"', "<!-- OFFERINGS -->").split("<!-- /render:start-free -->")[1], /<p|<a/);
   }
 });
@@ -230,12 +182,9 @@ test("every App Store link carries a campaign from the allowed list", () => {
   }
 });
 
-test("with IOS_LIVE on: Get the app in the nav, and a badge under Charter's web sign-up", () => {
+test("with IOS_LIVE on: Get the app in the nav", () => {
   const html = liveFixture().pages["index.html"].after;
   assert.match(html, /class="store-link nav-get-app" href="https:\/\/apps\.apple\.com\/app\/id1234567890\?pt=118000&ct=site_nav"[^>]*>Get the app</);
-  assert.match(html, /ct=site_charter"[^>]*><img src="\/assets\/app-store-badge\.svg" alt="Download Masa on the App Store"/);
-  // Charter is still bought on the web: its purchase CTA never points at the store.
-  assert.match(html, /href="https:\/\/app\.masa\.life\/login\?mode=signup"[^>]*>Create your account</);
 });
 
 test("IOS_LIVE on refuses to render without the app ID, provider token or badge", () => {
@@ -310,14 +259,6 @@ test("with IOS_LIVE on, every page but the ad pages has the Smart App Banner met
   }
 });
 
-test("with IOS_LIVE on, Charter says it carries over to the iPhone app", () => {
-  const html = liveFixture().pages["index.html"].after;
-  const cta = html.indexOf(">Create your account<");
-  const line = html.indexOf("Already have the iPhone app? Your Charter membership applies there the moment you claim it.");
-  assert.ok(cta > 0 && line > cta, "the line sits under the CTA");
-  assert.match(html, /available on the web at app\.masa\.life for the first 500 members\. It works in the iPhone app too\./);
-});
-
 test("with IOS_LIVE on, the press page has the app: link, icons, screenshots and launch note, no founder photo", () => {
   const html = liveFixture().pages["press.html"].after;
   const app = html.slice(html.indexOf("<!-- render:press-ios -->"), html.indexOf("<!-- /render:press-ios -->"));
@@ -356,11 +297,11 @@ test("no page or stylesheet loads anything from another host, before or after la
 });
 
 // The home page (brief of 25 Dec 2026).
-test("the nav is three links, Sign in and one Start free button", () => {
+test("the nav is two links, Sign in and one Start free button", () => {
   const html = page("index.html");
   const nav = html.slice(html.indexOf("<nav class=\"nav-links"), html.indexOf("</nav>"));
   assert.deepEqual([...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)</g)].map((m) => `${m[2]} ${m[1]}`), [
-    "What we offer #offerings", "Pricing #pricing", "Founder's story #story",
+    "What we offer #offerings", "Founder's story #story",
     "Sign in https://app.masa.life", "Start free https://app.masa.life/login?mode=signup",
   ]);
 });
@@ -618,4 +559,73 @@ test("no underlined text links in the blocks this change adds", () => {
     }
   }
   assert.match(page("support.html"), /a \{ color: #4A4E5A; text-decoration: none;/);
+});
+
+const unesc = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+const faqIn = (html) => {
+  const at = html.indexOf('<div id="faq"');
+  const part = html.slice(at, html.indexOf("<!-- /render:faq -->", at));
+  return {
+    visible: [...part.matchAll(/<details>\s*<summary>([^<]*)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)].map((m) => [unesc(m[1]), unesc(m[2].replace(/<[^>]*>/g, ""))]),
+    data: JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(part)[1]),
+  };
+};
+
+test("the questions and their structured data say the same thing, word for word, before and after launch", () => {
+  const before = page("index.html");
+  for (const html of [before, liveFixture().pages["index.html"].after]) {
+    const { visible, data } = faqIn(html);
+    assert.equal(visible.length, 6);
+    assert.equal(data["@type"], "FAQPage");
+    assert.deepEqual(data.mainEntity.map((x) => [x.name, x.acceptedAnswer.text]), visible);
+    for (const x of data.mainEntity) assert.deepEqual([x["@type"], x.acceptedAnswer["@type"]], ["Question", "Answer"]);
+  }
+  assert.ok(before.indexOf('id="story"') < before.indexOf('id="faq"') && before.indexOf('id="faq"') < before.indexOf('id="voices"'));
+});
+
+test("an answer cannot close the structured data's script element", () => {
+  const out = BLOCKS.faq.render(withCfg({ faq: [{ q: "Q", a: "</script><b>" }] }), { pad: "" });
+  assert.equal(out.match(/<\/script>/g).length, 1);
+  assert.ok(!out.includes("<b>"));
+});
+
+test("an answer's link wraps words already in the answer, or the render fails", () => {
+  assert.match(page("index.html"), /You can see <a href="https:\/\/app\.masa\.life\/pricing">plans and prices<\/a> in the app\.<\/p>/);
+  const bad = withCfg({ faq: [{ q: "Q", a: "No such words.", link: { text: "plans", href: "https://app.masa.life/pricing" } }] });
+  assert.throws(() => BLOCKS.faq.render(bad, { pad: "" }), /not in the answer once/);
+});
+
+test("prices and Charter are not on the site, before or after launch: no amount, no copy, no link to the old sections", () => {
+  const files = Object.entries(liveFixture().pages).flatMap(([name, p]) => [[name, page(name)], [`${name} (live)`, p.after]]);
+  for (const f of ["llms.txt", "sitemap.xml", "site.config.json"]) files.push([f, page(f)]);
+  assert.ok(files.length > 16);
+  for (const [name, text] of files) {
+    assert.doesNotMatch(text, /[$€£]\s?\d|\bUSD\b|\d\s?(\/|per )(mo|yr|month|year)\b/i, name);
+    assert.doesNotMatch(text, /#pricing|#charter|id="(pricing|charter)"/, name);
+    assert.doesNotMatch(text.replace(/<!--[\s\S]*?-->/g, ""), /charter/i, name);
+    assert.doesNotMatch(text, /"@type":\s*"Offer"/, name);
+  }
+});
+
+test("plans and prices are one tap away in the app: under the free list and in the footer", () => {
+  const html = page("index.html");
+  assert.match(html, /Paid plans are optional\. See <a href="https:\/\/app\.masa\.life\/pricing">plans and prices<\/a> in the app\.<\/p>\s*<!-- render:start-free -->/);
+  assert.match(html.slice(html.indexOf("<footer")), /<a href="https:\/\/app\.masa\.life\/pricing"[^>]*>Plans and prices<\/a>/);
+});
+
+test("the visit steps in Private notes say they come with Guide, and link to their public pages", () => {
+  const card = /<h3>Private notes<\/h3>[\s\S]*?<\/li>/.exec(page("index.html"))[0];
+  assert.match(card, /With Masa Guide/);
+  assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ["visit-questions", "visit-summary", "after-the-visit"].map((t) => `https://app.masa.life/tools/${t}`));
+});
+
+test("each page's title is the same in the tab, share cards and structured data, and short enough to show whole", () => {
+  for (const [name, title] of [["index.html", "Masa: cycle, fertility and pregnancy tracker"], ["reading.html", "Fertility and pregnancy articles and tools | Masa"]]) {
+    const html = page(name);
+    assert.ok(title.length <= 55);
+    assert.ok(html.includes(`<title>${title}</title>`), name);
+    assert.ok(html.includes(`property="og:title" content="${title}"`), name);
+    assert.ok(html.includes(`name="twitter:title" content="${title}"`), name);
+    assert.ok(html.includes(`"name": "${title}"`), name);
+  }
 });

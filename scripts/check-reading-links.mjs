@@ -104,7 +104,7 @@ for (const url of first) {
 check("homepage has one h1", (index.match(/<h1\b/g) ?? []).length === 1);
 check(
   "homepage title is a Masa brand title",
-  /<title>Masa — [^<]+<\/title>/.test(index),
+  /<title>Masa: [^<]+<\/title>/.test(index),
 );
 check("homepage has a meta description", /<meta\s+name="description"\s+content="[^"]+"/.test(index));
 check('homepage canonical is https://masa.life/', /<link rel="canonical" href="https:\/\/masa\.life\/"/.test(index));
