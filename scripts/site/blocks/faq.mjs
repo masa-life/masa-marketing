@@ -2,20 +2,12 @@
 // data come from the same list, so they cannot say different things.
 import { esc, indent } from "../html.mjs";
 
-// An answer that changes at launch has a `live` version, used once IOS_LIVE is on.
-export function questions(cfg) {
-  return cfg.faq.map((x) => ({
-    q: x.q,
-    a: (cfg.IOS_LIVE && x.live ? x.live : x.a).replaceAll("{iosLaunchDate}", cfg.iosLaunchDate),
-  }));
-}
-
 export function faqData(cfg) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": "https://masa.life/#faq",
-    mainEntity: questions(cfg).map(({ q, a }) => ({
+    mainEntity: cfg.faq.map(({ q, a }) => ({
       "@type": "Question",
       name: q,
       acceptedAnswer: { "@type": "Answer", text: a },
@@ -23,18 +15,27 @@ export function faqData(cfg) {
   };
 }
 
+// An answer can carry one link: `link.text` is words already in the answer, so
+// the visible text stays the same as the structured data's.
+function answer({ q, a, link }) {
+  if (!link) return esc(a);
+  const parts = a.split(link.text);
+  if (parts.length !== 2) throw new Error(`faq "${q}": "${link.text}" is not in the answer once`);
+  return `${esc(parts[0])}<a href="${esc(link.href)}">${esc(link.text)}</a>${esc(parts[1])}`;
+}
+
 export const faq = {
   render(cfg, { pad }) {
-    const items = questions(cfg)
-      .map(({ q, a }) => `    <details>
-      <summary>${esc(q)}</summary>
-      <p>${esc(a)}</p>
+    const items = cfg.faq
+      .map((x) => `    <details>
+      <summary>${esc(x.q)}</summary>
+      <p>${answer(x)}</p>
     </details>`)
       .join("\n");
     // "<" is escaped so no answer can close the script element.
     const json = JSON.stringify(faqData(cfg), null, 2).replaceAll("<", "\\u003c");
     return indent(
-      `<div id="faq" class="block" style="padding-top:0;">
+      `<div id="faq" class="block">
   <h2>Questions</h2>
   <div class="faq">
 ${items}

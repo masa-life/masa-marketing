@@ -82,10 +82,10 @@ the sitemap. If the host ever changes, they all change together.
 - Company name: **Masa Life, Inc.**
 - Nav, hero, app screens, why Masa is different, what's free (with a second "Start free"), what we
   offer, reading picks, about,
-  founder's story (the full letter opens in place), pricing (with "Compare plans", closed by
-  default), Charter, questions, testimonials, a closing button,
+  founder's story (the full letter opens in place), questions, testimonials, a closing button,
   and contact.
-- No forms. "Start free" and Charter's "Create your account" link to `app.masa.life/login?mode=signup`
+- No forms. No prices and no Charter: plans and prices are in the app, at `app.masa.life/pricing`
+  (Bella, 26 Dec 2026). "Start free" links to `app.masa.life/login?mode=signup`
   and "Sign in" to `app.masa.life`. The Charter waitlist form and the launch-phase
   copy were removed on 3 Nov 2026; see **Launch phases (retired)** below.
 - Contact email: `hello@masa.life`. Press is `press@masa.life`, on `/press` only.
@@ -124,8 +124,8 @@ the sitemap. If the host ever changes, they all change together.
 
 ## Site config, render script and the iPhone launch
 
-`site.config.json` holds what changes without a redesign: prices, the
-testimonial flags, the support details, and the iPhone launch switch.
+`site.config.json` holds what changes without a redesign: the
+questions, the testimonial flags, the support details, and the iPhone launch switch.
 `node scripts/site/render.mjs` writes the parts of each page that sit
 between `<!-- render:NAME -->` and `<!-- /render:NAME -->` from it (the
 blocks are in `scripts/site/blocks/`). Edit the config or the block, never
@@ -142,9 +142,10 @@ filled: `appStore.appId` and `appStore.providerToken` (Jerry, from App Store
 Connect). `support.hours` is null by choice, and /support has no crisis block
 (Bella, 15 Dec 2026).
 
-**Copies kept by hand.** The prices and Pro's "14-day free trial" copy masa-app
-`docs/specs/pricing.md`, and the trial length is really set in Paddle. When
-either changes, change `pricing.plans` here in the same week.
+**Copies kept by hand.** The `faq` answers copy masa-app: the free list, what
+Pro and Life add, the 14-day trial and how cancelling works, from
+`docs/specs/pricing.md` and the Terms. The trial length is really set in
+Paddle. When one changes, change the answer here in the same week.
 
 **If the launch date slips,** change `iosLaunchDate`, or set it to `""` to
 take the "On iPhone" line off the page, and re-render.
@@ -163,7 +164,6 @@ Store Connect's campaign report stays readable. The campaigns:
 |---|---|
 | `site_hero` | Hero badge (masa.life) |
 | `site_nav` | "Get the app" in the nav |
-| `site_charter` | Badge in the Charter section |
 | `site_qr` | The QR code beside desktop sign-up |
 | `site_press` | masa.life/press |
 | `start_page` | Badges on masa.life/start |
@@ -205,11 +205,9 @@ date, because App Review can slip. Deploy authority: Bella or Jerry.
 What changes: the hero leads with the badge on iPhone and shows a QR code
 beside web sign-up on desktop (decided in the browser from the user agent,
 nothing stored or sent; with JavaScript off the badge and sign-up both
-show); "Get the app" in the nav; a badge and the "Already have the iPhone
-app?" line under Charter; the Smart App Banner meta on every page
+show); "Get the app" in the nav; the Smart App Banner meta on every page
 but /start and /trying; on those two, the badge in place of "Start free" on iPhone; the app
-on /press; and the "On iPhone" line goes. Charter is still bought on the web
-only.
+on /press; and the "On iPhone" line goes.
 
 ## Search and sharing
 
@@ -223,10 +221,9 @@ only.
   script, a `FAQPage`: `scripts/site/blocks/faq.mjs` writes it and the visible
   answers from the same `faq` list in `site.config.json`. `SoftwareApplication` rather than
   `MobileApplication`: Masa is the web app at app.masa.life, and there is no
-  verified store listing to cite. Deliberately no `Event` or `Offer` — not for
-  the Charter, and not a price of 0 for Core. The launch copy is
-  already hand-synced across three repos, and a stale number in structured
-  data is the version a search engine quotes.
+  verified store listing to cite. Deliberately no `Event` or `Offer`, not even a
+  price of 0: prices are in the app only, and a number in structured data is
+  the version a search engine quotes.
 - **`sitemap.xml`.** This host only. `lastmod` is hand-set. Move it when the
   copy changes, not on every deploy; a `lastmod` that always says "today" is
   one Google stops reading. App URLs are not copied in here: a sitemap is
