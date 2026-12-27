@@ -50,7 +50,8 @@
         "price": "+$9.99",
         "per": "/mo",
         "alt": "or +$107/yr",
-        "detail": "For Core and Pro."
+        "detail": "For Core and Pro.",
+        "about": "The full Learn library, questions to bring to your visits, a summary for your doctor and a recap after."
       },
       {
         "id": "charter",
@@ -61,8 +62,54 @@
         "href": "#charter",
         "linkText": "About Charter"
       }
-    ]
+    ],
+    "terms": "The 14-day Pro trial needs a card, and becomes Pro at {proMonthly} a month unless you cancel before it ends. You can cancel any plan at any time: it stays open to the end of the time you’ve paid for, then you move to Core, and everything you logged stays, with the paid parts read-only.",
+    "compare": {
+      "columns": ["core", "pro", "life", "guide"],
+      "rows": [
+        { "label": "Cycle tracking: period, temperature, signs and ovulation tests", "core": true, "pro": true, "life": true, "guide": false },
+        { "label": "Your full history, with no time limit", "core": true, "pro": true, "life": true, "guide": false },
+        { "label": "Journal, feelings check-ins, and medication and supplement logging", "core": true, "pro": true, "life": true, "guide": false },
+        { "label": "Past cycles side by side", "core": "Natural cycles", "pro": "Natural, IUI and IVF", "life": "Natural, IUI and IVF", "guide": false },
+        { "label": "IUI cycles", "core": "First one, for 30 days", "pro": true, "life": true, "guide": false },
+        { "label": "IVF cycles", "core": false, "pro": true, "life": true, "guide": false },
+        { "label": "Pregnancy", "core": "First trimester", "pro": "Through delivery", "life": "Through delivery", "guide": false },
+        { "label": "Birth plan and delivery record", "core": false, "pro": true, "life": true, "guide": false },
+        { "label": "Photos in your journal", "core": false, "pro": true, "life": true, "guide": false },
+        { "label": "The full postpartum recovery space", "core": false, "pro": false, "life": true, "guide": false },
+        { "label": "Learn library", "core": "A starter set", "pro": "All but postpartum", "life": "All of it", "guide": "All of it" },
+        { "label": "Visit questions, a summary for your doctor, and a recap after", "core": false, "pro": false, "life": true, "guide": true }
+      ],
+      "note": "Guide adds to Core or Pro, and you keep everything in the plan you have. Life already includes it."
+    }
   },
+  "faq": [
+    {
+      "q": "Is Masa free?",
+      "a": "Yes, Masa Core is free, with no end date. It covers cycle tracking, your journal, your full history and pregnancy through the first trimester. Your first IUI cycle is free for 30 days; IVF and later pregnancy tools need a paid plan."
+    },
+    {
+      "q": "What happens to my data?",
+      "a": "Your data is never sold, and there are no ads in any plan. Masa staff do not read your journal entries, and your data is not used to train any model. You can download your data or delete your account yourself in the app, free, on every plan."
+    },
+    {
+      "q": "Are the fertile window and ovulation dates exact?",
+      "a": "No, they are estimates. Masa works them out from the periods, temperatures, ovulation tests and signs you log, and they can be wrong. Masa is not birth control, and a clinician should confirm any date you need to rely on."
+    },
+    {
+      "q": "Can I cancel, and will I be charged?",
+      "a": "You can cancel at any time in the app, from More, then Membership. Cancel the 14-day Pro trial before it ends and you are not charged. Paid plans renew until you cancel, then stay open to the end of the time you’ve paid for; there are no refunds except where the law requires one."
+    },
+    {
+      "q": "What is Masa not?",
+      "a": "Masa is not medical advice. It does not diagnose, treat, or predict how a cycle or a pregnancy will turn out. Bring medical questions and decisions to your own clinician."
+    },
+    {
+      "q": "Do I need the iPhone app?",
+      "a": "No, Masa works now in your web browser at app.masa.life. The iPhone app arrives {iosLaunchDate}, and the same account works in both.",
+      "live": "No, Masa works in your web browser at app.masa.life and in the iPhone app. The same account works in both."
+    }
+  ],
   "testimonials": [
     {
       "id": "marie-resting",

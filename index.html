@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Masa — cycle, fertility and pregnancy tracking that keeps your whole story</title>
+    <title>Masa: cycle, fertility and pregnancy tracker</title>
     <meta
       name="description"
       content="Track cycles, meds, scans and appointments in one place, through trying, IVF, pregnancy and after. Your history stays with you. Free to start, no ads."
@@ -16,7 +16,7 @@
       host and stays there.
     -->
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Masa — cycle, fertility and pregnancy tracking that keeps your whole story" />
+    <meta property="og:title" content="Masa: cycle, fertility and pregnancy tracker" />
     <meta property="og:description" content="Track cycles, meds, scans and appointments in one place, through trying, IVF, pregnancy and after. Your history stays with you. Free to start, no ads." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://masa.life/" />
@@ -41,7 +41,7 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="Masa — one place for your cycles, fertility care, pregnancy and the seasons after. It stays with you when plans change." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Masa — cycle, fertility and pregnancy tracking that keeps your whole story" />
+    <meta name="twitter:title" content="Masa: cycle, fertility and pregnancy tracker" />
     <meta name="twitter:description" content="Track cycles, meds, scans and appointments in one place, through trying, IVF, pregnancy and after. Your history stays with you. Free to start, no ads." />
     <meta name="twitter:image" content="https://masa.life/assets/og-image.png" />
     <meta name="twitter:image:alt" content="Masa — one place for your cycles, fertility care, pregnancy and the seasons after. It stays with you when plans change." />
@@ -361,6 +361,30 @@
       .plan-price .plan-per { font-family: inherit; font-size: 14px; line-height: inherit; color: #4A4E5A; }
       .plan .plan-alt { color: #3A3A3A; }
       .plan .plan-detail { line-height: 1.5; }
+      .plan-save { white-space: nowrap; }
+      .plan .plan-about { line-height: 1.5; color: #3A3A3A; }
+      .plan-terms { max-width: 720px; margin: 24px auto 16px; font-size: 15px; text-align: center; }
+      .compare-scroll { position: relative; margin-top: 20px; overflow-x: auto; background: #FAF8F5; border: 1px solid #D9D2C7; border-radius: 18px; }
+      .compare-scroll:focus-visible { outline: 2px solid #4A4E5A; outline-offset: 2px; }
+      .compare table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+      .compare th, .compare td { padding: 12px 14px; text-align: left; vertical-align: top; border-top: 1px solid #D9D2C7; }
+      .compare thead th, .compare thead td { border-top: 0; }
+      .compare thead th { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 20px; line-height: 1.2; color: #2f323b; }
+      .compare thead th span { display: block; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: #4A4E5A; margin-top: 2px; }
+      .compare tbody th { width: 30%; font-weight: 500; color: #2f323b; }
+      .compare tr > :first-child { position: sticky; left: 0; background: #FAF8F5; }
+      .compare-note { margin: 12px 0 0; font-size: 14px; color: #4A4E5A; text-align: center; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      #faq h2 { text-align: center; }
+      .faq { max-width: 820px; margin: 0 auto; border-bottom: 1px solid #D9D2C7; }
+      .faq details { border-top: 1px solid #D9D2C7; }
+      .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 0; list-style: none; cursor: pointer; font-size: 17px; font-weight: 500; color: #2f323b; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid #4A4E5A; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+      .faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+      .faq summary:focus-visible { outline: 2px solid #4A4E5A; outline-offset: 2px; }
+      .faq p { padding: 0 32px 20px 0; max-width: 680px; }
+      .offers p a { font-weight: 600; }
       .plan-link { align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 10px 18px; border: 1px solid #4A4E5A; border-radius: 22px; font-size: 14px; font-weight: 500; color: #4A4E5A; }
 
       .nav-signin { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; }
@@ -401,6 +425,11 @@
         .plan-price span { font-size: 26px; }
         .plan .plan-detail { grid-column: 1; grid-row: 2; }
         .plan .plan-alt { grid-column: 2; grid-row: 2; text-align: right; }
+        .plan-save { display: block; }
+        .footer-links { flex-wrap: wrap; gap: 0 20px !important; }
+        .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+        .plan .plan-about { grid-column: 1 / -1; margin-top: 4px; }
+        .compare tbody th { width: 150px; min-width: 150px; }
         .plan-link { grid-column: 2; grid-row: 2 / span 2; margin-top: 4px; }
         .nav-start { display: none !important; }
       }
@@ -479,7 +508,7 @@
             "@type": "WebPage",
             "@id": "https://masa.life/#webpage",
             "url": "https://masa.life/",
-            "name": "Masa — cycle, fertility and pregnancy tracking that keeps your whole story",
+            "name": "Masa: cycle, fertility and pregnancy tracker",
             "isPartOf": { "@id": "https://masa.life/#website" },
             "about": { "@id": "https://masa.life/#organization" },
             "primaryImageOfPage": {
@@ -723,7 +752,7 @@
             </li>
             <li>
               <h3>Private notes</h3>
-              <p>A place for daily reflection, and questions to bring to your care team.</p>
+              <p>A place for daily reflection. With Masa Guide, <a href="https://app.masa.life/tools/visit-questions">questions to bring</a> to a visit, <a href="https://app.masa.life/tools/visit-summary">a summary</a> for your doctor and <a href="https://app.masa.life/tools/after-the-visit">a recap after</a>.</p>
             </li>
             <li>
               <h3>Sharing</h3>
@@ -833,20 +862,21 @@
         <li class="plan">
           <h3>Pro</h3>
           <p class="plan-price"><span>$12.99</span> <span class="plan-per">/mo</span></p>
-          <p class="plan-alt">or $140/yr</p>
+          <p class="plan-alt">or $140/yr <span class="plan-save">(saves $15.88)</span></p>
           <p class="plan-detail">14-day free trial.</p>
         </li>
         <li class="plan">
           <h3>Life</h3>
           <p class="plan-price"><span>$19.99</span> <span class="plan-per">/mo</span></p>
-          <p class="plan-alt">or $215/yr</p>
+          <p class="plan-alt">or $215/yr <span class="plan-save">(saves $24.88)</span></p>
           <p class="plan-detail">Includes Guide.</p>
         </li>
         <li class="plan">
           <h3>Guide add-on</h3>
           <p class="plan-price"><span>+$9.99</span> <span class="plan-per">/mo</span></p>
-          <p class="plan-alt">or +$107/yr</p>
+          <p class="plan-alt">or +$107/yr <span class="plan-save">(saves $12.88)</span></p>
           <p class="plan-detail">For Core and Pro.</p>
+          <p class="plan-about">The full Learn library, questions to bring to your visits, a summary for your doctor and a recap after.</p>
         </li>
         <li class="plan">
           <h3>Charter</h3>
@@ -855,6 +885,32 @@
           <a class="plan-link" href="#charter">About Charter</a>
         </li>
         </ul>
+        <p class="plan-terms">The 14-day Pro trial needs a card, and becomes Pro at $12.99 a month unless you cancel before it ends. You can cancel any plan at any time: it stays open to the end of the time you’ve paid for, then you move to Core, and everything you logged stays, with the paid parts read-only.</p>
+        <details class="letter compare">
+          <summary><span>Compare plans</span></summary>
+          <div class="compare-scroll" role="region" aria-label="Compare plans" tabindex="0">
+            <table>
+              <thead>
+              <tr><td></td><th scope="col">Core<span>Free</span></th><th scope="col">Pro<span>$12.99/mo</span></th><th scope="col">Life<span>$19.99/mo</span></th><th scope="col">Guide add-on<span>+$9.99/mo</span></th></tr>
+              </thead>
+              <tbody>
+              <tr><th scope="row">Cycle tracking: period, temperature, signs and ovulation tests</th><td>Yes</td><td>Yes</td><td>Yes</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">Your full history, with no time limit</th><td>Yes</td><td>Yes</td><td>Yes</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">Journal, feelings check-ins, and medication and supplement logging</th><td>Yes</td><td>Yes</td><td>Yes</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">Past cycles side by side</th><td>Natural cycles</td><td>Natural, IUI and IVF</td><td>Natural, IUI and IVF</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">IUI cycles</th><td>First one, for 30 days</td><td>Yes</td><td>Yes</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">IVF cycles</th><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td>Yes</td><td>Yes</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">Pregnancy</th><td>First trimester</td><td>Through delivery</td><td>Through delivery</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">Birth plan and delivery record</th><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td>Yes</td><td>Yes</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">Photos in your journal</th><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td>Yes</td><td>Yes</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">The full postpartum recovery space</th><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td>Yes</td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td></tr>
+              <tr><th scope="row">Learn library</th><td>A starter set</td><td>All but postpartum</td><td>All of it</td><td>All of it</td></tr>
+              <tr><th scope="row">Visit questions, a summary for your doctor, and a recap after</th><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td><span aria-hidden="true">–</span><span class="sr-only">Not included</span></td><td>Yes</td><td>Yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="compare-note">Guide adds to Core or Pro, and you keep everything in the plan you have. Life already includes it.</p>
+        </details>
       </div>
       <!-- /render:pricing -->
 
@@ -896,6 +952,96 @@
           </div>
         </div>
       </div>
+
+      <!-- QUESTIONS: visible answers and FAQPage data, both from site.config.json. -->
+      <!-- render:faq -->
+      <div id="faq" class="block" style="padding-top:0;">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is Masa free?</summary>
+            <p>Yes, Masa Core is free, with no end date. It covers cycle tracking, your journal, your full history and pregnancy through the first trimester. Your first IUI cycle is free for 30 days; IVF and later pregnancy tools need a paid plan.</p>
+          </details>
+          <details>
+            <summary>What happens to my data?</summary>
+            <p>Your data is never sold, and there are no ads in any plan. Masa staff do not read your journal entries, and your data is not used to train any model. You can download your data or delete your account yourself in the app, free, on every plan.</p>
+          </details>
+          <details>
+            <summary>Are the fertile window and ovulation dates exact?</summary>
+            <p>No, they are estimates. Masa works them out from the periods, temperatures, ovulation tests and signs you log, and they can be wrong. Masa is not birth control, and a clinician should confirm any date you need to rely on.</p>
+          </details>
+          <details>
+            <summary>Can I cancel, and will I be charged?</summary>
+            <p>You can cancel at any time in the app, from More, then Membership. Cancel the 14-day Pro trial before it ends and you are not charged. Paid plans renew until you cancel, then stay open to the end of the time you’ve paid for; there are no refunds except where the law requires one.</p>
+          </details>
+          <details>
+            <summary>What is Masa not?</summary>
+            <p>Masa is not medical advice. It does not diagnose, treat, or predict how a cycle or a pregnancy will turn out. Bring medical questions and decisions to your own clinician.</p>
+          </details>
+          <details>
+            <summary>Do I need the iPhone app?</summary>
+            <p>No, Masa works now in your web browser at app.masa.life. The iPhone app arrives January 15, and the same account works in both.</p>
+          </details>
+        </div>
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": "https://masa.life/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Masa free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, Masa Core is free, with no end date. It covers cycle tracking, your journal, your full history and pregnancy through the first trimester. Your first IUI cycle is free for 30 days; IVF and later pregnancy tools need a paid plan."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to my data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your data is never sold, and there are no ads in any plan. Masa staff do not read your journal entries, and your data is not used to train any model. You can download your data or delete your account yourself in the app, free, on every plan."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the fertile window and ovulation dates exact?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No, they are estimates. Masa works them out from the periods, temperatures, ovulation tests and signs you log, and they can be wrong. Masa is not birth control, and a clinician should confirm any date you need to rely on."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I cancel, and will I be charged?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can cancel at any time in the app, from More, then Membership. Cancel the 14-day Pro trial before it ends and you are not charged. Paid plans renew until you cancel, then stay open to the end of the time you’ve paid for; there are no refunds except where the law requires one."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is Masa not?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Masa is not medical advice. It does not diagnose, treat, or predict how a cycle or a pregnancy will turn out. Bring medical questions and decisions to your own clinician."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need the iPhone app?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No, Masa works now in your web browser at app.masa.life. The iPhone app arrives January 15, and the same account works in both."
+                }
+              }
+            ]
+          }
+        </script>
+      </div>
+      <!-- /render:faq -->
 
       <!-- MEMBER VOICES: quotes members gave Masa, as already posted on
            Instagram. Plain markup only — no Review markup in the JSON-LD.
@@ -996,7 +1142,7 @@
 
     <script>
       (function () {
-        var sectionIds = ['top', 'screens', 'why', 'free', 'offerings', 'read', 'about', 'story', 'pricing', 'charter', 'voices', 'start', 'contact'];
+        var sectionIds = ['top', 'screens', 'why', 'free', 'offerings', 'read', 'about', 'story', 'pricing', 'charter', 'faq', 'voices', 'start', 'contact'];
         var navLinks = {};
         sectionIds.forEach(function (id) {
           var link = document.querySelector('.nav-link[data-target="' + id + '"]');

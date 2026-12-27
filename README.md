@@ -82,7 +82,8 @@ the sitemap. If the host ever changes, they all change together.
 - Company name: **Masa Life, Inc.**
 - Nav, hero, app screens, why Masa is different, what's free (with a second "Start free"), what we
   offer, reading picks, about,
-  founder's story (the full letter opens in place), pricing, Charter, testimonials, a closing button,
+  founder's story (the full letter opens in place), pricing (with "Compare plans", closed by
+  default), Charter, questions, testimonials, a closing button,
   and contact.
 - No forms. "Start free" and Charter's "Create your account" link to `app.masa.life/login?mode=signup`
   and "Sign in" to `app.masa.life`. The Charter waitlist form and the launch-phase
@@ -218,7 +219,9 @@ only.
   the script** — otherwise the preview quotes a line the page no longer has.
 - **Structured data.** A single JSON-LD `@graph` in the head: `Organization`,
   `WebSite`, `WebPage`, `SoftwareApplication`, and an `ItemList` of the public
-  Learn articles and tool outlines. `SoftwareApplication` rather than
+  Learn articles and tool outlines. The home page's questions add a second
+  script, a `FAQPage`: `scripts/site/blocks/faq.mjs` writes it and the visible
+  answers from the same `faq` list in `site.config.json`. `SoftwareApplication` rather than
   `MobileApplication`: Masa is the web app at app.masa.life, and there is no
   verified store listing to cite. Deliberately no `Event` or `Offer` — not for
   the Charter, and not a price of 0 for Core. The launch copy is

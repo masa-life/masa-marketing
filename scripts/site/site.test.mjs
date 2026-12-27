@@ -8,6 +8,7 @@ import { appStoreLink, allowedCampaigns } from "./appstore.mjs";
 import { ROOT, loadConfig, renderAll, renderPage } from "./render.mjs";
 import { BLOCKS } from "./blocks/index.mjs";
 import { AD_PAGES } from "./blocks/adPage.mjs";
+import { yearlySaving } from "./blocks/pricing.mjs";
 
 const cfg = loadConfig();
 const page = (name) => readFileSync(join(ROOT, name), "utf8");
@@ -55,7 +56,8 @@ test("on a phone each plan is a row, and nothing is hidden", () => {
   // Every value a plan has in the config is in its row.
   const rows = html.slice(html.indexOf('<ul class="plans">')).split('<li class="plan">').slice(1);
   cfg.pricing.plans.forEach((p, i) => {
-    for (const k of ["name", "price", "per", "alt", "detail", "linkText"]) if (p[k]) assert.ok(rows[i].includes(`>${p[k]}<`), `${p.id} ${k}`);
+    for (const k of ["name", "price", "per", "detail", "about", "linkText"]) if (p[k]) assert.ok(rows[i].includes(`>${p[k]}<`), `${p.id} ${k}`);
+    if (p.alt) assert.ok(rows[i].includes(`>${p.alt} <`), `${p.id} alt`);
   });
 });
 
@@ -618,4 +620,84 @@ test("no underlined text links in the blocks this change adds", () => {
     }
   }
   assert.match(page("support.html"), /a \{ color: #4A4E5A; text-decoration: none;/);
+});
+
+const unesc = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+const faqIn = (html) => {
+  const at = html.indexOf('<div id="faq"');
+  const part = html.slice(at, html.indexOf("<!-- /render:faq -->", at));
+  return {
+    visible: [...part.matchAll(/<details>\s*<summary>([^<]*)<\/summary>\s*<p>([^<]*)<\/p>\s*<\/details>/g)].map((m) => [unesc(m[1]), unesc(m[2])]),
+    data: JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(part)[1]),
+  };
+};
+
+test("the questions and their structured data say the same thing, word for word, before and after launch", () => {
+  const before = page("index.html");
+  for (const html of [before, liveFixture().pages["index.html"].after]) {
+    const { visible, data } = faqIn(html);
+    assert.equal(visible.length, 6);
+    assert.equal(data["@type"], "FAQPage");
+    assert.deepEqual(data.mainEntity.map((x) => [x.name, x.acceptedAnswer.text]), visible);
+    for (const x of data.mainEntity) assert.deepEqual([x["@type"], x.acceptedAnswer["@type"]], ["Question", "Answer"]);
+    assert.doesNotMatch(JSON.stringify(visible), /[{}]/);
+  }
+  assert.ok(before.indexOf('id="charter"') < before.indexOf('id="faq"') && before.indexOf('id="faq"') < before.indexOf('id="voices"'));
+  assert.match(faqIn(before).visible[5][1], new RegExp(`arrives ${cfg.iosLaunchDate}`));
+  assert.doesNotMatch(faqIn(liveFixture().pages["index.html"].after).visible[5][1], /arrives/);
+});
+
+test("an answer cannot close the structured data's script element", () => {
+  const out = BLOCKS.faq.render(withCfg({ faq: [{ q: "Q", a: "</script><b>" }] }), { pad: "" });
+  assert.equal(out.match(/<\/script>/g).length, 1);
+  assert.ok(!out.includes("<b>"));
+});
+
+test("the yearly saving is worked out from the two prices in the row", () => {
+  const plan = (id) => cfg.pricing.plans.find((p) => p.id === id);
+  assert.deepEqual(["pro", "life", "guide"].map((id) => yearlySaving(plan(id))), ["$15.88", "$24.88", "$12.88"]);
+  assert.equal(yearlySaving({ id: "x", price: "$10", alt: "or $100/yr" }), "$20.00");
+  assert.throws(() => yearlySaving({ id: "x", price: "$10", alt: "or $120/yr" }), /costs no less/);
+  assert.throws(() => yearlySaving({ id: "x", price: "Free", alt: "or $1/yr" }), /no price/);
+  assert.doesNotMatch(readFileSync(join(ROOT, "site.config.json"), "utf8"), /15\.88|24\.88|12\.88|saves/);
+  // The terms name Pro's price and trial, so they follow the same row.
+  const c = structuredClone(cfg);
+  c.pricing.plans.find((p) => p.id === "pro").price = "$13.99";
+  assert.match(BLOCKS.pricing.render(c, { pad: "" }), /becomes Pro at \$13\.99 a month[\s\S]*Pro<span>\$13\.99\/mo/);
+  assert.match(plan("pro").detail, /^14-day/);
+  assert.match(cfg.pricing.terms, /14-day Pro trial/);
+});
+
+test("Compare plans is closed by default, comes from the config, and leaves Charter to its own panel", () => {
+  const html = page("index.html");
+  const table = /<details class="letter compare">[\s\S]*?<\/details>/.exec(html)[0];
+  const { columns, rows } = cfg.pricing.compare;
+  assert.deepEqual(columns, ["core", "pro", "life", "guide"]);
+  assert.equal(table.match(/<th scope="row">/g).length, rows.length);
+  assert.equal(table.match(/<th scope="col">/g).length, columns.length);
+  assert.equal(table.match(/<td>/g).length, rows.length * columns.length + 1);
+  assert.doesNotMatch(table, /Charter|Baby|Ask Masa|Perimenopause|Circle/);
+  assert.match(table, /class="compare-scroll" role="region" aria-label="Compare plans" tabindex="0"/);
+  // The hidden "Not included" text is positioned, so without this the page scrolls sideways on a phone.
+  assert.match(html, /\.compare-scroll \{ position: relative;[^}]*overflow-x: auto;/);
+  const bad = structuredClone(cfg);
+  delete bad.pricing.compare.rows[0].life;
+  assert.throws(() => BLOCKS.pricing.render(bad, { pad: "" }), /nothing for life/);
+});
+
+test("the visit steps in Private notes say they come with Guide, and link to their public pages", () => {
+  const card = /<h3>Private notes<\/h3>[\s\S]*?<\/li>/.exec(page("index.html"))[0];
+  assert.match(card, /With Masa Guide/);
+  assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ["visit-questions", "visit-summary", "after-the-visit"].map((t) => `https://app.masa.life/tools/${t}`));
+});
+
+test("each page's title is the same in the tab, share cards and structured data, and short enough to show whole", () => {
+  for (const [name, title] of [["index.html", "Masa: cycle, fertility and pregnancy tracker"], ["reading.html", "Fertility and pregnancy articles and tools | Masa"]]) {
+    const html = page(name);
+    assert.ok(title.length <= 55);
+    assert.ok(html.includes(`<title>${title}</title>`), name);
+    assert.ok(html.includes(`property="og:title" content="${title}"`), name);
+    assert.ok(html.includes(`name="twitter:title" content="${title}"`), name);
+    assert.ok(html.includes(`"name": "${title}"`), name);
+  }
 });
