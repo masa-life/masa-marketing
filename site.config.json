@@ -33,19 +33,19 @@
     },
     {
       "q": "What happens to my data?",
-      "a": "Your data is never sold, and there are no ads in any plan. Masa staff do not read your journal entries, and your data is not used to train any model. You can download your data or delete your account yourself in the app, free, on every plan."
+      "a": "Your data stays yours. It is never sold or used to train AI models, and there are no ads on any plan. Masa staff do not read your journal entries. You can download your data or delete your account in the app, free, on every plan."
     },
     {
-      "q": "Are the fertile window and ovulation dates exact?",
-      "a": "No, they are estimates. Masa works them out from the periods, temperatures, ovulation tests and signs you log, and they can be wrong. Masa is not birth control, and a clinician should confirm any date you need to rely on."
+      "q": "How does Masa estimate my fertile window and ovulation?",
+      "a": "Masa uses the periods, temperatures, ovulation tests and body signs you log to help you understand your cycle’s timing. The dates are estimates rather than confirmation of ovulation, and they aren’t meant to be used as birth control."
     },
     {
       "q": "Can I cancel?",
-      "a": "Yes, at any time in the app, from More, then Membership. The 14-day Pro trial needs a card and becomes a paid plan when it ends, so cancel before then and you are not charged. A paid plan stays open to the end of the time you’ve paid for, and there are no refunds except where the law requires one."
+      "a": "Yes. In the app, go to More → Membership to cancel at any time. The 14-day Pro trial requires a card and automatically becomes a paid subscription unless you cancel before it ends. If you cancel a paid subscription, your access continues until the end of your paid period. Payments are non-refundable except where the law requires otherwise."
     },
     {
-      "q": "What is Masa not?",
-      "a": "Masa is not medical advice. It does not diagnose, treat, or predict how a cycle or a pregnancy will turn out. Bring medical questions and decisions to your own clinician."
+      "q": "Does Masa replace medical care?",
+      "a": "No. Masa helps you keep your records together and understand what you’ve logged. It does not provide medical advice, diagnose or treat conditions, or predict the outcome of a cycle or pregnancy. Medical decisions belong with you and your clinician; Masa helps you bring your records and questions into those conversations."
     }
   ],
   "testimonials": [

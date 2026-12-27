@@ -22,8 +22,8 @@ summarised here.
 - [masa.life](https://masa.life): this page — what Masa is, app screens, what is
   free, what it offers, the founder's story, questions and answers, and how to
   reach the company. The questions: Is Masa free? What do paid plans add? What
-  happens to my data? Are the fertile window and ovulation dates exact? Can I
-  cancel? What is Masa not?
+  happens to my data? How does Masa estimate my fertile
+  window and ovulation? Can I cancel? Does Masa replace medical care?
 - [Press](https://masa.life/press): the press kit. Short description, logo
   files, product images, the founder bio, and press@masa.life.
 - [Website Privacy Notice](https://masa.life/privacy): what this website
