@@ -305,6 +305,7 @@
       /* Each image is a whole phone, 780 x 1693, so the row needs no cropping. */
       .screen-row img { display: block; width: 100%; height: auto; }
       .screen-row figcaption { margin-top: 14px; font-size: 15px; line-height: 1.45; color: #2f323b; }
+      .screen-stage { display: block; margin-bottom: 3px; font-size: 12px; line-height: 18px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: #4A4E5A; }
 
       .why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; }
       .free { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 56px; background: #EDE8E0; border-radius: 24px; padding: 40px 48px; }
@@ -612,27 +613,27 @@
           <div class="screen-row" role="region" aria-label="App screens" tabindex="0">
             <figure>
               <img src="/assets/home/this-cycle.webp" alt="Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23." width="780" height="1693" loading="lazy" decoding="async" />
-              <figcaption>Your cycle logs and estimates, together.</figcaption>
+              <figcaption><span class="screen-stage">Cycle</span>Your cycle logs and estimates, together.</figcaption>
             </figure>
             <figure>
               <img src="/assets/start/this-cycle.webp" alt="Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to retrieval, transfer and the wait, and the next monitoring scan." width="780" height="1693" loading="lazy" decoding="async" />
-              <figcaption>Your record of each cycle, in one place.</figcaption>
+              <figcaption><span class="screen-stage">IVF</span>Your record of each cycle, in one place.</figcaption>
             </figure>
             <figure>
               <img src="/assets/home/meds.webp" alt="Masa’s Medications screen during IVF stimulation: Gonal-F and Menopur, each with its dose, the time it is due, doses left, and yesterday’s injection checked off." width="780" height="1693" loading="lazy" decoding="async" />
-              <figcaption>Every med, every dose, in one place.</figcaption>
+              <figcaption><span class="screen-stage">IVF</span>Every med, every dose, in one place.</figcaption>
             </figure>
             <figure>
               <img src="/assets/start/visit-prep.webp" alt="Masa’s Visit prep screen at 32 weeks pregnant: the next OB visit, and a list of questions to bring to it." width="780" height="1693" loading="lazy" decoding="async" />
-              <figcaption>A place for the questions you want to bring.</figcaption>
+              <figcaption><span class="screen-stage">Pregnancy</span>A place for the questions you want to bring.</figcaption>
             </figure>
             <figure>
               <img src="/assets/home/resting.webp" alt="Masa’s Today screen while resting: a plain week calendar, a note that says you are not required to be okay for anyone, and a private place to write." width="780" height="1693" loading="lazy" decoding="async" />
-              <figcaption>A calm place when a pregnancy ends.</figcaption>
+              <figcaption><span class="screen-stage">Resting</span>A calm place when a pregnancy ends.</figcaption>
             </figure>
             <figure>
               <img src="/assets/start/journal.webp" alt="Masa’s journal: a search field, then an entry from an IVF cycle with the feeling hopeful beside its date." width="780" height="1693" loading="lazy" decoding="async" />
-              <figcaption>Your words stay yours.</figcaption>
+              <figcaption><span class="screen-stage">Every season</span>Your words stay yours.</figcaption>
             </figure>
           </div>
         </div>

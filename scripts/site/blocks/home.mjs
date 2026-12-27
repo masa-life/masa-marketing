@@ -2,7 +2,8 @@
 // Same shape as start.screens, but `file` is a path under assets/, because the
 // row reuses the ad pages' images instead of copying them. A screen with no
 // file yet is left out, so the page never shows a broken image. Every image
-// is a whole phone, 780 x 1693, so the row lines up without cropping.
+// is a whole phone, 780 x 1693, so the row lines up without cropping. `stage`
+// is optional: the life stage, as a small label above the caption.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { esc, indent } from "../html.mjs";
@@ -15,9 +16,10 @@ export const homeScreens = {
       const src = `assets/${s.file}`;
       if (!existsSync(join(root, src))) throw new Error(`${src} is listed in home.screens but is missing`);
       if (!s.caption || !s.alt || !s.width || !s.height) throw new Error(`${src} needs caption, alt, width and height in home.screens`);
+      const stage = s.stage ? `<span class="screen-stage">${esc(s.stage)}</span>` : "";
       return `      <figure>
         <img src="/${src}" alt="${esc(s.alt)}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async" />
-        <figcaption>${esc(s.caption)}</figcaption>
+        <figcaption>${stage}${esc(s.caption)}</figcaption>
       </figure>`;
     });
     return indent(
