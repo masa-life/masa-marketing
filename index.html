@@ -298,7 +298,8 @@
       /* Scrolls sideways when the screens don't fit; tabindex lets a keyboard reach it.
          At 232px the fifth screen shows at the edge of a laptop, so it is clear there are more. */
       #screens .block { padding-left: 0; padding-right: 0; }
-      #screens h2 { margin-left: 32px; margin-right: 32px; }
+      #screens h2 { margin: 0 32px 10px; }
+      #screens .screens-sub { margin: 0 32px 28px; color: #2f323b; }
       .screen-row { display: flex; gap: 32px; overflow-x: auto; padding: 4px 32px 12px; scroll-snap-type: x proximity; scroll-padding: 0 32px; }
       .screen-row:focus-visible { outline: 2px solid #4A4E5A; outline-offset: -2px; }
       .screen-row figure { flex: 0 0 232px; margin: 0; scroll-snap-align: start; }
@@ -369,7 +370,8 @@
         .ios-coming { margin-top: 16px; padding: 9px 12px; gap: 8px; font-size: 13.5px; }
         .block { padding: 44px 20px; }
         .block h2 { margin-bottom: 20px; }
-        #screens h2 { margin-left: 20px; margin-right: 20px; }
+        #screens h2 { margin: 0 20px 8px; }
+        #screens .screens-sub { margin: 0 20px 20px; }
         .screen-row { gap: 16px; padding-left: 20px; padding-right: 20px; scroll-padding: 0 20px; }
         .screen-row figure { flex-basis: 216px; }
         .free { grid-template-columns: minmax(0, 1fr); padding: 28px 24px; }
@@ -610,6 +612,7 @@
       <div id="screens" class="band">
         <div class="block">
           <h2>See it before you sign up</h2>
+          <p class="screens-sub">The same account, from your first cycle to whatever comes next.</p>
           <div class="screen-row" role="region" aria-label="App screens" tabindex="0">
             <figure>
               <img src="/assets/home/this-cycle.webp" alt="Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23." width="780" height="1693" loading="lazy" decoding="async" />
