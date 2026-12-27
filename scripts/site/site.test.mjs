@@ -325,6 +325,12 @@ test("the screens row reuses files by path, leaves out one with no file, and can
   assert.throws(() => render({ ...ready[0], alt: "" }), /needs caption, alt/);
 });
 
+test("the screens row opens with one line on the same account, and tells the story in order", () => {
+  const html = page("index.html");
+  assert.ok(html.includes('<h2>See it before you sign up</h2>\n          <p class="screens-sub">The same account, from your first cycle to whatever comes next.</p>\n          <div class="screen-row"'));
+  assert.deepEqual([...html.matchAll(/class="screen-stage">([^<]*)</g)].map((m) => m[1]), ["Cycle", "IVF", "IVF", "Pregnancy", "Resting", "Every season"]);
+});
+
 test("each home screen has its stage above the caption, one with no stage has no label, and the ad pages have none", () => {
   const ready = cfg.home.screens.filter((s) => s.file);
   assert.deepEqual(ready.map((s) => [s.file, s.stage]), [

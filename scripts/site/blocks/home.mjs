@@ -26,6 +26,7 @@ export const homeScreens = {
       `<div id="screens" class="band">
   <div class="block">
     <h2>See it before you sign up</h2>
+    <p class="screens-sub">The same account, from your first cycle to whatever comes next.</p>
     <div class="screen-row" role="region" aria-label="App screens" tabindex="0">
 ${figures.join("\n")}
     </div>
