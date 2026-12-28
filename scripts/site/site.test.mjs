@@ -91,8 +91,25 @@ test("the share image's headline and alt text match the hero headline", () => {
 test("the hero sub-line says what Masa does, and loss stays lower on the page", () => {
   const index = page("index.html");
   const sub = index.match(/<p class="hero-sub">([^<]*)<\/p>/)[1];
-  assert.equal(sub, "Track cycles, meds, scans and appointments in one calm place. Your history stays with you through every stage.");
+  assert.equal(sub, "Track cycles, meds, scans, labs and appointments in one calm place, alongside how you actually feel.");
   assert.ok(index.indexOf("<h3>Calm when a pregnancy ends.</h3>") > index.indexOf('id="screens"'));
+});
+
+test("the hero is headline, sub-line, button, two promises and the iPhone line; the rest is lower down", () => {
+  const html = page("index.html");
+  // Everything a visitor reads there, whole, so a line added in any tag fails.
+  const hero = html.slice(html.indexOf('<div class="hero-copy">'), html.indexOf("Not a screenshot"));
+  const text = hero.replace(/<!--[\s\S]*?(-->|$)/g, "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  assert.equal(text, [
+    "One place for your cycles, fertility care, pregnancy and the seasons after. It stays with you when plans change.",
+    "Track cycles, meds, scans, labs and appointments in one calm place, alongside how you actually feel.",
+    "Start free",
+    "See the app →", // wider screens only
+    "No ads, ever · Your data is never sold",
+    `On iPhone ${cfg.iosLaunchDate}. Start on the web today, and your account comes with you.`,
+  ].join(" "));
+  assert.match(html, /<h2>A letter from Bella<\/h2>\s*<p class="story-about">Founded from lived experience\. Built by our team, with care\.<\/p>/);
+  assert.ok(cfg.faq[0].q === "Is Masa free?" && cfg.faq[0].a.startsWith("Yes. Cycle tracking free for good. IVF and later pregnancy tools in Pro. "));
 });
 
 // masa-app's voice guide bans the word; the page says "calm".
