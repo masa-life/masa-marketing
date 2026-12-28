@@ -32,7 +32,8 @@ ${startFree}
 // One member's words, from the same testimonials entry the home page reads:
 // `quote` in the page's section names the entry, and `short` is the opening of
 // its full quote (we may shorten a story, never reword it). Hide the entry and
-// it leaves both pages.
+// it leaves both pages. Only the name shows here: the stage after the dot
+// ("Resting") may confuse someone who has not met Masa yet (Bella, 28 Dec 2026).
 export const startQuote = {
   render(cfg, { pad, page }) {
     const { key } = AD_PAGES[page];
@@ -45,7 +46,7 @@ export const startQuote = {
     return indent(
       `<figure class="quote">
   <blockquote>“${esc(t.short)}”</blockquote>
-  <figcaption>${esc(t.caption)}</figcaption>
+  <figcaption>${esc(t.caption.split(" · ")[0])}</figcaption>
 </figure>`,
       pad,
     );

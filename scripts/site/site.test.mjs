@@ -369,21 +369,25 @@ const signupHrefs = (html) => [...html.matchAll(/<a class="[^"]*" href="([^"]*)"
 test("/start has the approved copy, is noindex, and nothing on the site links to it", () => {
   const html = page("start.html");
   for (const s of [
-    "<h1>Track it all. Make sense of what’s happening. Write how you feel.</h1>",
-    '<p class="sub">One private place for your cycle, fertility care and pregnancy. See your cycles side by side, and keep every result, visit and note together.</p>',
+    "<h1>IVF is enough to carry. Masa carries the records.</h1>",
+    '<p class="sub">Every med, scan, lab, embryo and result in one private place, alongside how you actually feel.</p>',
     "What’s free, for good",
     "<li>Cycle tracking: period, temperature and signs</li>",
     "<li>Your full history, with no time limit</li>",
     "<li>Pregnancy through the first trimester</li>",
     "Your first IUI cycle is free for 30 days. IVF and later pregnancy tools are available with a paid plan, if you need them.</p>",
-    "Founded by a woman who’s walked this path.",
+    "Founded from lived experience. Built by our team, with care.",
     "Every season, yours.",
   ]) assert.ok(html.includes(s), s);
-  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Marie S. · Resting", "Your cycle logs and estimates, together.", "Your record of each cycle, in one place.", "Every med, every dose, in one place.", "Your words stay yours."]);
-  assert.deepEqual([...html.matchAll(/<img src="\/assets\/([^"]*\.webp)"/g)].map((m) => m[1]), ["home/this-cycle.webp", "start/this-cycle.webp", "home/meds.webp", "start/journal.webp"]);
+  // Both descriptions repeat the sub-line.
+  const sub = html.match(/<p class="sub">([^<]*)</)[1];
+  assert.equal(html.match(/<meta name="description" content="([^"]*)"/)[1], sub);
+  assert.equal(html.match(/<meta property="og:description" content="([^"]*)"/)[1], sub);
+  assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Marie S.", "Your record of each cycle, in one place.", "Your cycle logs and estimates, together.", "Every med, every dose, in one place.", "Your words stay yours."]);
+  assert.deepEqual([...html.matchAll(/<img src="\/assets\/([^"]*\.webp)"/g)].map((m) => m[1]), ["start/this-cycle.webp", "home/this-cycle.webp", "home/meds.webp", "start/journal.webp"]);
   const text = html.replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>/g, "");
-  assert.ok(text.includes("Free for cycle tracking · No ads, ever · Your data is never sold"));
-  assert.ok(text.includes("Temperature charts · Ovulation tests · Medication doses · Scan and lab logs · Cycle comparison"));
+  assert.ok(/Start free\s*No ads, ever · Your data is never sold\s*Cycle tracking is free\. IVF tools are available with a paid plan\.\s*Founded from lived experience/.test(text));
+  assert.ok(text.includes("Medication doses · Scan and lab logs · Embryo records · Beta results · Cycle comparison"));
   // Bella, 26 Dec 2026: words this page does not use, and nothing that is not on prod.
   assert.doesNotMatch(html.replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ""), /gentle|\bsmart\b|friend|confidant|no judgment|no scores|plain-language|quiet|ask masa|\bvoice\b|intelligence/i);
   // The founder line sits under the first button, then the quote and what it tracks, before the screens.

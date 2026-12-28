@@ -136,16 +136,16 @@
     "quote": "marie-resting",
     "screens": [
       {
-        "file": "home/this-cycle.webp",
-        "caption": "Your cycle logs and estimates, together.",
-        "alt": "Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23.",
+        "file": "this-cycle.webp",
+        "caption": "Your record of each cycle, in one place.",
+        "alt": "Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to the wait, the next monitoring scan, and follicle counts charted for each scan.",
         "width": 780,
         "height": 1693
       },
       {
-        "file": "this-cycle.webp",
-        "caption": "Your record of each cycle, in one place.",
-        "alt": "Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to the wait, the next monitoring scan, and follicle counts charted for each scan.",
+        "file": "home/this-cycle.webp",
+        "caption": "Your cycle logs and estimates, together.",
+        "alt": "Masa’s This cycle screen for a natural cycle on day 15, showing the fertile window, December 16 to 23, and estimated ovulation on December 23.",
         "width": 780,
         "height": 1693
       },
