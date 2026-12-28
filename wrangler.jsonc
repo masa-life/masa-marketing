@@ -11,8 +11,12 @@
   "observability": {
     "enabled": true
   },
+  // Only /start runs this script ahead of the files: it redirects to /trying.
+  "main": "worker/index.mjs",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/start"]
   },
   "compatibility_flags": [
     "nodejs_compat"

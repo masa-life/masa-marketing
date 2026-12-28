@@ -38,7 +38,8 @@ the sitemap. If the host ever changes, they all change together.
   returns 200 with no `noindex`.
 - `support.html` — the support page, served at `masa.life/support`: the App Store Connect Support
   URL. Members are sent to Help in the app; its two addresses come from `site.config.json`.
-- `start.html` — the page ads, flyers and campaign links open, served at `masa.life/start`. One
+- `start.html` — the ad page for `masa.life/start`. **Nobody sees it at the moment: /start redirects to
+  /trying** (see The /start redirect); what follows is how it works when it is served. One
   button: web sign-up, or the App Store badge on iPhone once `IOS_LIVE` is on. It is `noindex`, not in the sitemap, and no page links to it; keep it that
   way. Its script copies `utm_source` and `utm_campaign`, and nothing else, onto the sign-up link,
   then posts the same two to the app once per tab (`https://app.masa.life/api/public/campaign-landing`),
@@ -60,6 +61,8 @@ the sitemap. If the host ever changes, they all change together.
   `assets/trying/` and are listed in `trying.screens`; no IVF, scan or loss screen belongs there. An ad
   link looks like
   `https://masa.life/trying?utm_source=instagram&utm_medium=paid&utm_campaign=trying-1`.
+- `worker/index.mjs` — the /start redirect, the only code that runs on this host; everything else is a
+  static file.
 - `press.html` — the press kit, served at `masa.life/press`. The short description, logo files,
   product screenshots, founder bio, and `press@masa.life`. Screenshots and the fact file live in
   `assets/press/`. `python3 scripts/make-press-kit.py` rebuilds `assets/press/masa-press-kit.zip`
@@ -122,6 +125,23 @@ the sitemap. If the host ever changes, they all change together.
 - No analytics beyond the one count /start and /trying send (above). Nothing here measures whether any of the search work below
   lands; Search Console is the only feedback loop the page currently has.
 - `index`able (the previous `noindex` has been removed so Apple can verify the site).
+
+## The /start redirect
+
+Since 28 Dec 2026 `masa.life/start` sends people to `masa.life/trying` (Bella). `worker/index.mjs`
+does it, and `run_worker_first` in `wrangler.jsonc` runs it for that one address.
+
+- **Untagged visits** get the /trying ad link's tags (`trying-1`), so a bare `masa.life/start` counts
+  as that ad, wherever the person found it.
+- **Tagged links** keep their own tags. From that date `reel-retest` counts people who saw /trying;
+  its earlier numbers are /start's.
+- **The page-load count** is sent by /trying when it opens, once, as for its own links.
+- **On launch day** iPhones get /trying's badge (`trying_page`); `start_page` gets nothing while the
+  redirect is on.
+- It is a 302 with `no-store`, so browsers do not remember it.
+
+To bring /start back, take `/start` out of `run_worker_first` and remove `main`, `binding`, `worker/`
+and `scripts/site/redirect.test.mjs`. `start.html` is still rendered and tested, so it is ready.
 
 ## Site config, render script and the iPhone launch
 
@@ -404,7 +424,8 @@ editor-only and are not shipped to production).
 The site is a Cloudflare **Worker with static assets**, not a Pages project:
 `wrangler.jsonc` points `assets` at the repo root, and Workers Builds deploys
 `masalife-holding` on every push to `master` (the "Workers Builds" check on a
-PR is that build). There is no build step.
+PR is that build). There is no build step. The one script, `worker/index.mjs`, runs
+for `/start` and for addresses with no file.
 
 ### How the two hostnames are wired
 
