@@ -1,5 +1,5 @@
-# Short and old addresses. Tags on the link are carried along (README, "Short
-# links"). 302, so any of them can be pointed somewhere else later.
+# Short and old addresses (README, Files). 302, so any of them can be pointed
+# somewhere else later. /start keeps the tags on its link; /ig always uses its own.
 #
 # /ig is the link in our Instagram bio: the main page, counted as Instagram.
 /ig /?utm_source=instagram&utm_medium=social&utm_campaign=bio 302

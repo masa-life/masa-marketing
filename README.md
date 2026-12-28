@@ -20,7 +20,7 @@ the sitemap. If the host ever changes, they all change together.
 
 ## Files
 
-- `index.html` — company landing page (inline CSS and a small vanilla-JS nav highlighter). The app screens
+- `index.html` — company landing page (inline CSS and a small vanilla-JS nav highlighter and the script that counts tagged visits (see `treatment.html`)). The app screens
   are listed in `home.screens`; each `file` is a path under `assets/`, so an ad page's image can be reused
   rather than copied, and one with an empty `file` is left out. Each image is a whole phone, 780 x 1693.
   `stage` is the life stage shown above the caption; leave it out for no label.
@@ -45,7 +45,7 @@ the sitemap. If the host ever changes, they all change together.
   way. Its script copies `utm_source` and `utm_campaign`, and nothing else, onto the sign-up link,
   then posts the same two to the app once per tab (`https://app.masa.life/api/public/campaign-landing`),
   with no cookies. The tab keeps only a "1" in sessionStorage. The app counts daily totals per link
-  (masa-app `src/lib/campaignLink.ts`): `landing` is this page opened, `start` is sign-up reached.
+  (masa-app `src/lib/campaignLink.ts`): `landing` is one of these pages opened from the link, `start` is sign-up reached.
   Only this page, /trying and the homepage send anything; the homepage uses the same script and counts
   only visits whose link is tagged, such as `masa.life/ig`. Name campaigns with lowercase letters, numbers and hyphens
   only, 32 characters at most, and never a health topic. The source must be `instagram`, `tiktok`,
