@@ -496,7 +496,7 @@ for (const [name, { key }] of Object.entries(AD_PAGES)) {
   });
 
   test(`/${key} sends and stores nothing without both parameters`, () => {
-    for (const search of ["", "?utm_source=instagram", "?utm_campaign=reel-retest", "?utm_source=&utm_campaign=reel-retest", "?fbclid=abc"]) {
+    for (const search of [...(cfg[key].untagged ? [] : ["", "?fbclid=abc"]), "?utm_source=instagram", "?utm_campaign=reel-retest", "?utm_source=&utm_campaign=reel-retest", "?utm_medium=paid"]) {
       const { sent, tab } = runAdPage(page(name), search);
       assert.deepEqual([sent, tab], [[], {}], search);
     }
@@ -518,6 +518,24 @@ for (const [name, { key }] of Object.entries(AD_PAGES)) {
   });
 }
 
+test("plain masa.life/start works as the long Instagram link; /trying has no short form", () => {
+  const html = page("start.html");
+  const long = runAdPage(html, "?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest");
+  assert.match(page("README.md"), /masa\.life\/start\?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest/);
+  for (const search of ["", "?fbclid=abc", "?igsh=x&notutm_source=y"]) {
+    assert.deepEqual(runAdPage(html, search), long, search);
+  }
+  assert.deepEqual(runAdPage(html, "", { tab: long.tab }).sent, [], "still once per tab");
+  const own = runAdPage(html, "?utm_source=other&utm_campaign=flyer-1");
+  assert.match(own.href, /&utm_source=other&utm_campaign=flyer-1$/);
+  assert.equal(own.sent[0].init.body, '{"source":"other","campaign":"flyer-1"}');
+  assert.equal(cfg.trying.untagged, undefined);
+  for (const untagged of [{ source: "ig", campaign: "a" }, { source: "instagram", campaign: "reel_retest" }, { source: "instagram", campaign: 'a"</script>' }]) {
+    assert.throws(() => BLOCKS["ad-script"].render(withCfg({ start: { ...cfg.start, untagged } }), { pad: "", page: "start.html" }), /untagged needs/);
+  }
+  assert.ok(page("privacy.html").includes("<p>If you open masa.life/start without a tag, we count the visit with one of our Instagram posts.</p>"));
+});
+
 test("only the ad pages send anything, and the privacy notice says what", () => {
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
     assert.doesNotMatch(page(name), /campaign-landing|\bfetch\(|sendBeacon|XMLHttpRequest/, name);
@@ -533,7 +551,7 @@ for (const [name, { key, campaign }] of Object.entries(AD_PAGES)) {
     const run = (search) => runAdPage(html, search).href;
     const plain = "https://app.masa.life/login?mode=signup";
     assert.equal(run("?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest&fbclid=abc&email=a%40b.c"), `${plain}&utm_source=instagram&utm_campaign=reel-retest`);
-    assert.equal(run(""), plain);
+    if (!cfg[key].untagged) assert.equal(run(""), plain);
     assert.equal(run("?utm_source=instagram"), plain);
     assert.equal(run("?utm_campaign=reel-retest"), plain);
     // A crafted value stays one value: it cannot add a parameter or change the host.

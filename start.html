@@ -218,6 +218,9 @@
       with JavaScript off, the link stays plain sign-up. The app decides which
       names it accepts.
 
+      A visit with no utm_ tag at all counts as the instagram link
+      "reel-retest": the bare address is that link's short form.
+
       Then tells the app this page was opened, with the same two values and no
       cookies, once per tab (masa.life/privacy, "Counting visits from our
       posts"). The tab keeps only a "1". If it cannot keep that, or the request
@@ -230,6 +233,10 @@
         var here = new URLSearchParams(location.search);
         var source = here.get("utm_source");
         var campaign = here.get("utm_campaign");
+        if (!/[?&]utm_/i.test(location.search)) {
+          source = "instagram";
+          campaign = "reel-retest";
+        }
         if (!source || !campaign) return;
         var tags = "&utm_source=" + encodeURIComponent(source) + "&utm_campaign=" + encodeURIComponent(campaign);
         var links = document.querySelectorAll("a[data-signup]");
