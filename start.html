@@ -214,9 +214,12 @@
     <!-- render:ad-script -->
     <!--
       Passes the ad's utm_source and utm_campaign, and nothing else, on to
-      sign-up, for the app to count as daily totals. If either is missing, or
-      with JavaScript off, the link stays plain sign-up. The app decides which
-      names it accepts.
+      sign-up, for the app to count as daily totals. If the address has only one
+      of them, or with JavaScript off, the link stays plain sign-up. The app
+      decides which names it accepts.
+
+      A visit with no utm_ tag at all counts as the instagram link
+      "reel-retest": the bare address is that link's short form.
 
       Then tells the app this page was opened, with the same two values and no
       cookies, once per tab (masa.life/privacy, "Counting visits from our
@@ -230,6 +233,12 @@
         var here = new URLSearchParams(location.search);
         var source = here.get("utm_source");
         var campaign = here.get("utm_campaign");
+        var tagged = false;
+        here.forEach(function (_value, name) { if (/^utm_/i.test(name)) tagged = true; });
+        if (!tagged) {
+          source = "instagram";
+          campaign = "reel-retest";
+        }
         if (!source || !campaign) return;
         var tags = "&utm_source=" + encodeURIComponent(source) + "&utm_campaign=" + encodeURIComponent(campaign);
         var links = document.querySelectorAll("a[data-signup]");

@@ -48,7 +48,12 @@ the sitemap. If the host ever changes, they all change together.
   only, 32 characters at most, and never a health topic. The source must be `instagram`, `tiktok`,
   `facebook`, `x`, `email` or `other`, so a flyer uses `other`; the app drops anything else. An ad
   link looks like
-  `https://masa.life/start?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest`. Its app
+  `https://masa.life/start?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest`. Plain
+  `masa.life/start` is the short form of that link: a visit with no `utm_` tag at all is counted, and
+  sent to sign-up, with the source and campaign in `start.untagged` (`site.config.json`), wherever the
+  person found the address. So that campaign's total is the ad plus everyone who opens the bare address,
+  and the two cannot be told apart. Change it there for a new campaign, or delete it to stop, then render; if it goes, take
+  the line about it off /privacy too. Its app
   screens are listed, with alt text and size, in `start.screens`: a plain file name is in
   `assets/start/`, one with a folder (`home/meds.webp`) reuses another page's image, and one with no
   file is left out. The member quote is the opening (`short`) of the `testimonials` entry named in

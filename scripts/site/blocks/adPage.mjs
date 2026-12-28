@@ -125,11 +125,17 @@ const FOOTER = `<footer>
   </div>
 </footer>`;
 
-const SCRIPT = `<!--
+// A page with `untagged` in site.config.json ({ source, campaign }) counts a
+// visit that carries no utm_ tag at all as that link, so its bare address is
+// the link's short form. A link with any tag of its own is left as it is.
+const script = (untagged) => `<!--
   Passes the ad's utm_source and utm_campaign, and nothing else, on to
-  sign-up, for the app to count as daily totals. If either is missing, or
-  with JavaScript off, the link stays plain sign-up. The app decides which
-  names it accepts.
+  sign-up, for the app to count as daily totals. If the address has only one
+  of them, or with JavaScript off, the link stays plain sign-up. The app
+  decides which names it accepts.${untagged ? `
+
+  A visit with no utm_ tag at all counts as the ${untagged.source} link
+  "${untagged.campaign}": the bare address is that link's short form.` : ""}
 
   Then tells the app this page was opened, with the same two values and no
   cookies, once per tab (masa.life/privacy, "Counting visits from our
@@ -143,7 +149,13 @@ const SCRIPT = `<!--
     var here = new URLSearchParams(location.search);
     var source = here.get("utm_source");
     var campaign = here.get("utm_campaign");
-    if (!source || !campaign) return;
+${untagged ? `    var tagged = false;
+    here.forEach(function (_value, name) { if (/^utm_/i.test(name)) tagged = true; });
+    if (!tagged) {
+      source = ${JSON.stringify(untagged.source)};
+      campaign = ${JSON.stringify(untagged.campaign)};
+    }
+` : ""}    if (!source || !campaign) return;
     var tags = "&utm_source=" + encodeURIComponent(source) + "&utm_campaign=" + encodeURIComponent(campaign);
     var links = document.querySelectorAll("a[data-signup]");
     for (var i = 0; i < links.length; i++) links[i].setAttribute("href", links[i].getAttribute("href") + tags);
@@ -167,4 +179,21 @@ const block = (text) => ({ render: (_cfg, { pad }) => indent(text, pad) });
 export const adStyle = block(STYLE);
 export const adBrand = block(BRAND);
 export const adFooter = block(FOOTER);
-export const adScript = block(SCRIPT);
+
+// The app drops any other name without saying so (masa-app src/lib/campaignLink.ts).
+const SOURCES = ["instagram", "tiktok", "facebook", "x", "email", "other"];
+const CAMPAIGN = /^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$/;
+const HEALTH = /(^|-)(loss|ivf|ttc|pregnancy|postpartum|miscarriage|fertility)(-|$)/;
+const countable = ({ source, campaign }) =>
+  SOURCES.includes(source) && typeof campaign === "string" && CAMPAIGN.test(campaign) && !HEALTH.test(campaign);
+
+export const adScript = {
+  render(cfg, { pad, page }) {
+    const { key } = AD_PAGES[page];
+    const untagged = cfg[key].untagged;
+    if (untagged && !countable(untagged)) {
+      throw new Error(`site.config.json ${key}.untagged needs a source the app counts and a campaign of lowercase letters, numbers and hyphens, with no health topic`);
+    }
+    return indent(script(untagged), pad);
+  },
+};
