@@ -379,6 +379,10 @@ test("/start has the approved copy, is noindex, and nothing on the site links to
     "Founded from lived experience. Built by our team, with care.",
     "Every season, yours.",
   ]) assert.ok(html.includes(s), s);
+  // Both descriptions repeat the sub-line.
+  const sub = html.match(/<p class="sub">([^<]*)</)[1];
+  assert.equal(html.match(/<meta name="description" content="([^"]*)"/)[1], sub);
+  assert.equal(html.match(/<meta property="og:description" content="([^"]*)"/)[1], sub);
   assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Marie S.", "Your record of each cycle, in one place.", "Your cycle logs and estimates, together.", "Every med, every dose, in one place.", "Your words stay yours."]);
   assert.deepEqual([...html.matchAll(/<img src="\/assets\/([^"]*\.webp)"/g)].map((m) => m[1]), ["start/this-cycle.webp", "home/this-cycle.webp", "home/meds.webp", "start/journal.webp"]);
   const text = html.replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>/g, "");
