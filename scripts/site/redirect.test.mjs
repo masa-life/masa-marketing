@@ -49,5 +49,15 @@ test("only /start is redirected; every other address goes to the files", async (
   for (const p of ["/", "/trying", "/startx", "/no-such-page"]) {
     assert.equal(await (await worker.fetch(new Request(`https://masa.life${p}`), env)).text(), "file", p);
   }
-  assert.match(read("wrangler.jsonc"), /"run_worker_first": \["\/start"\]/);
+});
+
+test("wrangler runs the script for /start only, can reach the files, and keeps no visitor logs", () => {
+  const cfg = JSON.parse(read("wrangler.jsonc").replace(/^\s*\/\/.*$/gm, ""));
+  assert.equal(cfg.main, "worker/index.mjs");
+  assert.deepEqual(cfg.assets, { directory: ".", binding: "ASSETS", run_worker_first: ["/start"] });
+  assert.equal(cfg.observability.logs.invocation_logs, false);
+});
+
+test("the privacy page says where /start goes and how an untagged visit is counted", () => {
+  assert.match(read("privacy.html"), /masa\.life\/start takes you to masa\.life\/trying, and if you open it without a tag, we count the visit/);
 });

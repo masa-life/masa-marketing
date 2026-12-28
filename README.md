@@ -139,9 +139,13 @@ does it, and `run_worker_first` in `wrangler.jsonc` runs it for that one address
 - **On launch day** iPhones get /trying's badge (`trying_page`); `start_page` gets nothing while the
   redirect is on.
 - It is a 302 with `no-store`, so browsers do not remember it.
+- **No visitor logs.** `invocation_logs` is `false` in `wrangler.jsonc`; with a script on this host it is
+  otherwise on, and would keep each visit's address and headers.
 
-To bring /start back, take `/start` out of `run_worker_first` and remove `main`, `binding`, `worker/`
-and `scripts/site/redirect.test.mjs`. `start.html` is still rendered and tested, so it is ready.
+To bring /start back, revert that pull request (masa-marketing#54). By hand: delete the whole
+`run_worker_first` line (wrangler refuses an empty list), `main`, `binding`, `worker/` and
+`scripts/site/redirect.test.mjs`, then take out this section, the notes about the redirect under Files and
+Deploy, and the sentence about it on /privacy. `start.html` is still rendered and tested, so it is ready.
 
 ## Site config, render script and the iPhone launch
 
