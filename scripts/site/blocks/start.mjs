@@ -1,4 +1,4 @@
-// The button and the screens on the pages ads and flyers link to (/start and
+// The button and the screens on the pages ads and flyers link to (/treatment and
 // /trying, AD_PAGES in adPage.mjs): one button, twice.
 //
 // Before launch (IOS_LIVE false) both are web sign-up. After launch the badge,

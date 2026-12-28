@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  One entry per page but /start and /trying, the noindex ad pages. It exists so Search Console has something to submit and
+  One entry per page but /treatment and /trying, the noindex ad pages. It exists so Search Console has something to submit and
   a lastmod to read, not because a site this small is hard to crawl.
 
   lastmod is hand-set. Keep it to the date the page's copy actually changed —
@@ -13,7 +13,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://masa.life/</loc>
-    <lastmod>2026-12-28T11:12:00-08:00</lastmod>
+    <lastmod>2026-12-28T11:30:00-08:00</lastmod>
   </url>
   <url>
     <loc>https://masa.life/reading</loc>

@@ -7,7 +7,7 @@ import { homeScreens } from "./home.mjs";
 import { navCta } from "./appstore.mjs";
 import { headIos } from "./headIos.mjs";
 import { pressIos } from "./press.mjs";
-import { adBrand, adFooter, adScript, adStyle } from "./adPage.mjs";
+import { adBrand, adFooter, adScript, adStyle, homeScript } from "./adPage.mjs";
 import { startCta, startQuote, startScreens } from "./start.mjs";
 
 export const BLOCKS = {
@@ -28,4 +28,5 @@ export const BLOCKS = {
   "ad-brand": adBrand,
   "ad-footer": adFooter,
   "ad-script": adScript,
+  "home-script": homeScript,
 };

@@ -7,7 +7,7 @@
 // "Start free" it would wrap the sticky header onto a second row, and the hero
 // badge and Smart App Banner are already there.
 //
-// The ad pages (/start and /trying) have the same device script with their own
+// The ad pages (/treatment and /trying) have the same device script with their own
 // rules, and no banner: it would push the page's one button down, and its
 // installs would not count under the page's own campaign.
 import { masaDevice } from "../device.mjs";

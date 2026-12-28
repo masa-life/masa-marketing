@@ -189,7 +189,7 @@
       }
 
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; } /* the sticky header's height */
       body {
         margin: 0;
         background: #F3EFEA;
@@ -541,7 +541,7 @@
           </a>
           <nav class="nav-links" aria-label="On this page" style="display:flex; align-items:center; gap:28px; flex-wrap:wrap;">
             <a class="nav-link" data-target="offerings" href="#offerings">What we offer</a>
-            <a class="nav-link" data-target="story" href="#story">Founder's story</a>
+            <a class="nav-link" data-target="story" href="#story">A letter from Bella</a>
             <!-- render:nav-cta -->
             <a class="nav-signin" href="https://app.masa.life">Sign in</a>
             <a class="cta nav-start" href="https://app.masa.life/login?mode=signup" style="font-size:14px; font-weight:500; color:#FAF8F5; background:#4A4E5A; display:inline-flex; align-items:center; min-height:44px; padding:0 22px; border-radius:24px;">Start free</a>
@@ -1021,5 +1021,43 @@
         }
       })();
     </script>
+    <!-- render:home-script -->
+    <!--
+      Passes the link's utm_source and utm_campaign, and nothing else, on to
+      sign-up, for the app to count as daily totals. If the address has only one
+      of them, or with JavaScript off, the link stays plain sign-up. The app
+      decides which names it accepts.
+
+      Then tells the app this page was opened, with the same two values and no
+      cookies, once per tab (masa.life/privacy, "Counting visits from our
+      posts"). The tab keeps only a "1". If it cannot keep that, or the request
+      fails, nothing is counted and the page works the same. text/plain, so the
+      browser sends no extra preflight request.
+    -->
+    <script>
+      (function () {
+        if (!window.URLSearchParams) return;
+        var here = new URLSearchParams(location.search);
+        var source = here.get("utm_source");
+        var campaign = here.get("utm_campaign");
+        if (!source || !campaign) return;
+        var tags = "&utm_source=" + encodeURIComponent(source) + "&utm_campaign=" + encodeURIComponent(campaign);
+        var links = document.querySelectorAll("a[href=\"https://app.masa.life/login?mode=signup\"]");
+        for (var i = 0; i < links.length; i++) links[i].setAttribute("href", links[i].getAttribute("href") + tags);
+        try {
+          if (sessionStorage.getItem("masa.start_counted")) return;
+          sessionStorage.setItem("masa.start_counted", "1");
+          fetch("https://app.masa.life/api/public/campaign-landing", {
+            method: "POST",
+            mode: "cors",
+            credentials: "omit",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({ source: source, campaign: campaign })
+          }).catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
+    <!-- /render:home-script -->
   </body>
 </html>

@@ -28,8 +28,9 @@ the sitemap. If the host ever changes, they all change together.
   only copy: the app has no page of its own and links here.
 - `privacy.html` — the website privacy notice, served at `masa.life/privacy`. It covers this site
   only; the app's Privacy Policy and Terms live at app.masa.life and are linked as the app's. It
-  says the site has no forms, third-party analytics, trackers or cookies of its own, and describes
-  the one count /start and /trying send, so adding or changing any of those means changing this page in the
+  says the site has no forms, third-party analytics, trackers or cookies of its own, names the
+  security cookie Cloudflare's bot check sets (cf_clearance, a year), and describes
+  the one count the homepage, /treatment and /trying send, so adding or changing any of those means changing this page in the
   same commit.
 - `reading.html` — public articles and tool outlines, served at `masa.life/reading`. The
   homepage shows four of them, under "Read before you sign up", and links here for the rest.
@@ -38,30 +39,31 @@ the sitemap. If the host ever changes, they all change together.
   returns 200 with no `noindex`.
 - `support.html` — the support page, served at `masa.life/support`: the App Store Connect Support
   URL. Members are sent to Help in the app; its two addresses come from `site.config.json`.
-- `start.html` — the page ads, flyers and campaign links open, served at `masa.life/start`. Since
-  28 Dec 2026 its headline and first lines speak to women in IVF. One
+- `treatment.html` — the ad page for women in fertility treatment (IUI and IVF), served at
+  `masa.life/treatment`. It was /start until 28 Dec 2026, and `_redirects` still sends /start here. One
   button: web sign-up, or the App Store badge on iPhone once `IOS_LIVE` is on. It is `noindex`, not in the sitemap, and no page links to it; keep it that
   way. Its script copies `utm_source` and `utm_campaign`, and nothing else, onto the sign-up link,
   then posts the same two to the app once per tab (`https://app.masa.life/api/public/campaign-landing`),
   with no cookies. The tab keeps only a "1" in sessionStorage. The app counts daily totals per link
   (masa-app `src/lib/campaignLink.ts`): `landing` is this page opened, `start` is sign-up reached.
-  Only this page and /trying send anything. Name campaigns with lowercase letters, numbers and hyphens
+  Only this page, /trying and the homepage send anything; the homepage uses the same script and counts
+  only visits whose link is tagged, such as `masa.life/ig`. Name campaigns with lowercase letters, numbers and hyphens
   only, 32 characters at most, and never a health topic. The source must be `instagram`, `tiktok`,
   `facebook`, `x`, `email` or `other`, so a flyer uses `other`; the app drops anything else. An ad
   link looks like
-  `https://masa.life/start?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest`. Plain
-  `masa.life/start` is the short form of that link: a visit with no `utm_` tag at all is counted, and
-  sent to sign-up, with the source and campaign in `start.untagged` (`site.config.json`), wherever the
+  `https://masa.life/treatment?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest`. Plain
+  `masa.life/treatment` is the short form of that link: a visit with no `utm_` tag at all is counted, and
+  sent to sign-up, with the source and campaign in `treatment.untagged` (`site.config.json`), wherever the
   person found the address. So that campaign's total is the ad plus everyone who opens the bare address,
   and the two cannot be told apart. Change it there for a new campaign, or delete it to stop, then render; if it goes, take
   the line about it off /privacy too. Its app
-  screens are listed, with alt text and size, in `start.screens`: a plain file name is in
-  `assets/start/`, one with a folder (`home/meds.webp`) reuses another page's image, and one with no
+  screens are listed, with alt text and size, in `treatment.screens`: each file is
+  named with its folder under `assets/` (`start/journal.webp`, `home/meds.webp`), and one with no
   file is left out. The member quote is the opening (`short`) of the `testimonials` entry named in
-  `start.quote`; this page signs it
+  `treatment.quote`; this page signs it
   with the name alone, without the stage the homepage shows, and hiding that entry takes it off both.
 - `trying.html` — the ad page for women trying to conceive, served at `masa.life/trying`. It is built
-  from /start: same button, campaign tags, count, `IOS_LIVE` switch and rules (`noindex`, linked
+  from /treatment: same button, campaign tags, count, `IOS_LIVE` switch and rules (`noindex`, linked
   from nowhere). Both pages take their styles, header, footer and script from
   `scripts/site/blocks/adPage.mjs`, and each page's own copy is in its HTML file. Its screens go in
   `assets/trying/` and are listed in `trying.screens`; no IVF, scan or loss screen belongs there. An ad
@@ -74,8 +76,12 @@ the sitemap. If the host ever changes, they all change together.
 - `assets/` — logo icon, two fictional Maya Today screenshots (`today-maya-32w.png`, `today-maya-tight.png`), no longer shown on the homepage (the hero's "Your story so far" card is drawn in markup), the app screens in `start/` and `trying/`, which the homepage shows too, `home/` for screens only the homepage uses (none yet), and the Open Graph share card referenced by `index.html`.
 - `scripts/make-og-image.py` — regenerates `assets/og-image.png`. Run it when the hero copy changes.
 - `robots.txt` — crawl policy; points at the sitemap.
-- `sitemap.xml` — every page but `/start` and `/trying`, each with a hand-set `lastmod`.
+- `sitemap.xml` — every page but `/treatment` and `/trying`, each with a hand-set `lastmod`.
 - `llms.txt` — what Masa is, for the models that now answer questions about it.
+- `_redirects` — short links, applied by Workers static assets. `masa.life/ig` is the Instagram bio link:
+  it opens the main page tagged `instagram` / `bio`. `/start` goes to /treatment and keeps the link's
+  own tags. Bella is keeping `/start` for something else later (28 Dec 2026), so both are 302; before
+  reusing it, move any ad that still links to it.
 - `_headers` — security and cache headers, applied by Workers static assets.
 - `.assetsignore` — what the deploy uploads. `wrangler.jsonc` points it at the whole checkout, so this
   file allowlists the site: a new top-level page or directory has to be added here to ship (anything
@@ -126,7 +132,7 @@ the sitemap. If the host ever changes, they all change together.
   the one page that has to look real. Instagram is `@app.masa.life`, because
   `masa.life` and `masalife` were both taken; TikTok, YouTube, Facebook and
   Pinterest are not listed because they were not confirmed live.
-- No analytics beyond the one count /start and /trying send (above). Nothing here measures whether any of the search work below
+- No analytics beyond the one count the homepage, /treatment and /trying send (above). Nothing here measures whether any of the search work below
   lands; Search Console is the only feedback loop the page currently has.
 - `index`able (the previous `noindex` has been removed so Apple can verify the site).
 
@@ -174,7 +180,7 @@ Store Connect's campaign report stays readable. The campaigns:
 | `site_nav` | "Get the app" in the nav |
 | `site_qr` | The QR code beside desktop sign-up |
 | `site_press` | masa.life/press |
-| `start_page` | Badges on masa.life/start |
+| `treatment_page` | Badges on masa.life/treatment |
 | `trying_page` | Badges on masa.life/trying |
 | `flyer_clinic` | Printed clinic flyers |
 | `ig_bio` | The Instagram bio link |
@@ -214,7 +220,7 @@ What changes: the hero leads with the badge on iPhone and shows a QR code
 beside web sign-up on desktop (decided in the browser from the user agent,
 nothing stored or sent; with JavaScript off the badge and sign-up both
 show); "Get the app" in the nav; the Smart App Banner meta on every page
-but /start and /trying; on those two, the badge in place of "Start free" on iPhone; the app
+but /treatment and /trying; on those two, the badge in place of "Start free" on iPhone; the app
 on /press; and the "On iPhone" line goes.
 
 ## Search and sharing

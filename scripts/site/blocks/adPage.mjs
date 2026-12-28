@@ -1,4 +1,4 @@
-// The pages ads open: /start and /trying. They share one look, one header, one
+// The pages ads open: /treatment and /trying. They share one look, one header, one
 // footer and one script, all here, so a fix to one reaches both. What a page
 // says, and any style of its own, is in its HTML file.
 //
@@ -6,9 +6,10 @@
 // assets/; `campaign` is its App Store campaign, so installs from each page
 // are counted apart.
 import { indent } from "../html.mjs";
+import { SIGNUP } from "../signup.mjs";
 
 export const AD_PAGES = {
-  "start.html": { key: "start", campaign: "start_page" },
+  "treatment.html": { key: "treatment", campaign: "treatment_page" },
   "trying.html": { key: "trying", campaign: "trying_page" },
 };
 
@@ -128,8 +129,9 @@ const FOOTER = `<footer>
 // A page with `untagged` in site.config.json ({ source, campaign }) counts a
 // visit that carries no utm_ tag at all as that link, so its bare address is
 // the link's short form. A link with any tag of its own is left as it is.
-const script = (untagged) => `<!--
-  Passes the ad's utm_source and utm_campaign, and nothing else, on to
+// `links` picks the page's sign-up buttons.
+const script = (untagged, links = "a[data-signup]") => `<!--
+  Passes the link's utm_source and utm_campaign, and nothing else, on to
   sign-up, for the app to count as daily totals. If the address has only one
   of them, or with JavaScript off, the link stays plain sign-up. The app
   decides which names it accepts.${untagged ? `
@@ -157,7 +159,7 @@ ${untagged ? `    var tagged = false;
     }
 ` : ""}    if (!source || !campaign) return;
     var tags = "&utm_source=" + encodeURIComponent(source) + "&utm_campaign=" + encodeURIComponent(campaign);
-    var links = document.querySelectorAll("a[data-signup]");
+    var links = document.querySelectorAll(${JSON.stringify(links)});
     for (var i = 0; i < links.length; i++) links[i].setAttribute("href", links[i].getAttribute("href") + tags);
     try {
       if (sessionStorage.getItem("masa.start_counted")) return;
@@ -179,6 +181,10 @@ const block = (text) => ({ render: (_cfg, { pad }) => indent(text, pad) });
 export const adStyle = block(STYLE);
 export const adBrand = block(BRAND);
 export const adFooter = block(FOOTER);
+
+// The main page counts the links we post to it, such as masa.life/ig (the
+// Instagram bio, _redirects), the same way. A visit with no tags is not counted.
+export const homeScript = block(script(undefined, `a[href="${SIGNUP}"]`));
 
 // The app drops any other name without saying so (masa-app src/lib/campaignLink.ts).
 const SOURCES = ["instagram", "tiktok", "facebook", "x", "email", "other"];
