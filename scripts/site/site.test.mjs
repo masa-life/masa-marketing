@@ -56,7 +56,7 @@ test("support page: Help for members, support@ if they can't sign in, hello@ for
 });
 
 test("every page's footer links to /support", () => {
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html", "trying.html"]) {
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "treatment.html", "trying.html"]) {
     const footer = page(name).split("<footer")[1];
     assert.ok(footer && footer.includes('href="/support"'), name);
   }
@@ -83,7 +83,7 @@ test("the share image's headline and alt text match the hero headline", () => {
   const og = readFileSync(join(ROOT, "scripts/make-og-image.py"), "utf8");
   const lines = JSON.parse(og.match(/^HEAD_LINES = (\[.*\])$/m)[1]).join(" ");
   assert.equal(`${lines} ${og.match(/^SUB = "(.*)"$/m)[1]}`, h1);
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html", "trying.html"]) {
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "treatment.html", "trying.html"]) {
     assert.ok(page(name).includes(`og:image:alt" content="Masa — ${h1[0].toLowerCase()}${h1.slice(1)}"`), name);
   }
 });
@@ -154,7 +154,7 @@ test("Start free is under the free list and in the closing block, and follows th
 const IOS_MARKS = [/on iPhone, where Apple|cost more on iPhone|Prices on iPhone/, /apps\.apple\.com/, /apple-itunes-app/, /app-store-badge/, /app-store-qr/, /Get the app/, /Already have the iPhone app/, /data-device/];
 test("IOS_LIVE is false, and no page carries a badge, banner meta, QR or App Store link", () => {
   assert.equal(cfg.IOS_LIVE, false);
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html", "trying.html"]) {
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "treatment.html", "trying.html"]) {
     for (const mark of IOS_MARKS) assert.doesNotMatch(page(name), mark, `${name} has ${mark}`);
   }
 });
@@ -163,7 +163,7 @@ test("IOS_LIVE is false, and no page carries a badge, banner meta, QR or App Sto
 // launch-day render can be tested before Jerry has the real values.
 function liveFixture(patch = {}) {
   const root = mkdtempSync(join(tmpdir(), "masa-live-"));
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html", "trying.html"]) {
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "treatment.html", "trying.html"]) {
     cpSync(join(ROOT, name), join(root, name));
   }
   mkdirSync(join(root, "assets", "press"), { recursive: true });
@@ -309,7 +309,7 @@ test("no page or stylesheet loads anything from another host, before or after la
     }
     assert.doesNotMatch(text, /fonts\.googleapis|fonts\.gstatic|cdnjs|jsdelivr|unpkg|googletagmanager|google-analytics|connect\.facebook|tools\.applemarketingtools/i, name);
   };
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "start.html", "trying.html", "_headers"]) check(name, page(name));
+  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "treatment.html", "trying.html", "_headers"]) check(name, page(name));
   for (const [name, p] of Object.entries(liveFixture().pages)) check(`${name} (IOS_LIVE)`, p.after);
 });
 
@@ -318,7 +318,7 @@ test("the nav is two links, Sign in and one Start free button", () => {
   const html = page("index.html");
   const nav = html.slice(html.indexOf("<nav class=\"nav-links"), html.indexOf("</nav>"));
   assert.deepEqual([...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)</g)].map((m) => `${m[2]} ${m[1]}`), [
-    "What we offer #offerings", "Founder's story #story",
+    "What we offer #offerings", "A letter from Bella #story",
     "Sign in https://app.masa.life", "Start free https://app.masa.life/login?mode=signup",
   ]);
 });
@@ -380,11 +380,11 @@ test("the full letter opens in place without JavaScript", () => {
   assert.match(page("index.html"), /<details class="letter">\s*<summary><span>Read the full letter<\/span><\/summary>[\s\S]*I built Masa at 4 AM[\s\S]*Every season, yours\.<\/p>\s*<\/div>\s*<\/details>/);
 });
 
-// The ad pages: masa.life/start and masa.life/trying.
+// The ad pages: masa.life/treatment and masa.life/trying.
 const signupHrefs = (html) => [...html.matchAll(/<a class="[^"]*" href="([^"]*)" data-signup>/g)].map((m) => m[1]);
 
-test("/start has the approved copy, is noindex, and nothing on the site links to it", () => {
-  const html = page("start.html");
+test("/treatment has the approved copy, is noindex, and nothing on the site links to it", () => {
+  const html = page("treatment.html");
   for (const s of [
     "<h1>IVF is enough to carry. Masa carries the records.</h1>",
     '<p class="sub">Every med, scan, lab, embryo and result in one private place, alongside how you actually feel.</p>',
@@ -403,7 +403,7 @@ test("/start has the approved copy, is noindex, and nothing on the site links to
   assert.deepEqual([...html.matchAll(/<figcaption>([^<]*)</g)].map((m) => m[1]), ["Marie S.", "Your record of each cycle, in one place.", "Your cycle logs and estimates, together.", "Every med, every dose, in one place.", "Your words stay yours."]);
   assert.deepEqual([...html.matchAll(/<img src="\/assets\/([^"]*\.webp)"/g)].map((m) => m[1]), ["start/this-cycle.webp", "home/this-cycle.webp", "home/meds.webp", "start/journal.webp"]);
   const text = html.replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>/g, "");
-  assert.ok(/Start free\s*No ads, ever · Your data is never sold\s*Cycle tracking is free\. IVF tools are available with a paid plan\.\s*Founded from lived experience/.test(text));
+  assert.ok(/Start free\s*No ads, ever · Your data is never sold\s*Cycle tracking is free, and your first IUI cycle is free for 30 days\. IVF tools are available with a paid plan\.\s*Founded from lived experience/.test(text));
   assert.ok(text.includes("Medication doses · Scan and lab logs · Embryo records · Beta results · Cycle comparison"));
   // Bella, 26 Dec 2026: words this page does not use, and nothing that is not on prod.
   assert.doesNotMatch(html.replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ""), /gentle|\bsmart\b|friend|confidant|no judgment|no scores|plain-language|quiet|ask masa|\bvoice\b|intelligence/i);
@@ -413,11 +413,11 @@ test("/start has the approved copy, is noindex, and nothing on the site links to
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
   for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html", "sitemap.xml", "llms.txt"]) {
-    assert.doesNotMatch(page(name), /href="(https:\/\/masa\.life)?\/(start|trying)"/, name);
+    assert.doesNotMatch(page(name), /href="(https:\/\/masa\.life)?\/(start|treatment|trying)"/, name);
     // The privacy notice names the pages in words, for the count they send.
-    if (name !== "privacy.html") assert.doesNotMatch(page(name), /masa\.life\/(start|trying)/, name);
+    if (name !== "privacy.html") assert.doesNotMatch(page(name), /masa\.life\/(start|treatment|trying)/, name);
   }
-  assert.match(page(".assetsignore"), /^!\/start\.html$/m);
+  assert.match(page(".assetsignore"), /^!\/treatment\.html$/m);
 });
 
 test("/trying has the approved copy, is noindex, and leaves out what the brief leaves out", () => {
@@ -443,12 +443,12 @@ test("/trying has the approved copy, is noindex, and leaves out what the brief l
   assert.match(page(".assetsignore"), /^!\/trying\.html$/m);
 });
 
-test("/start quotes the home page's own testimonial entry, launch switch on or off, and hiding it hides it", () => {
+test("/treatment quotes the home page's own testimonial entry, launch switch on or off, and hiding it hides it", () => {
   const quote = "<blockquote>“Masa is like my virtual companion that doesn’t judge me.”</blockquote>";
-  assert.ok(page("start.html").includes(quote));
-  assert.ok(liveFixture().pages["start.html"].after.includes(quote));
+  assert.ok(page("treatment.html").includes(quote));
+  assert.ok(liveFixture().pages["treatment.html"].after.includes(quote));
   const render = (over, id = "marie-resting") =>
-    BLOCKS["start-quote"].render(withCfg({ start: { ...cfg.start, quote: id }, testimonials: cfg.testimonials.map((t) => (t.id === "marie-resting" ? { ...t, ...over } : t)) }), { pad: "", page: "start.html" });
+    BLOCKS["start-quote"].render(withCfg({ treatment: { ...cfg.treatment, quote: id }, testimonials: cfg.testimonials.map((t) => (t.id === "marie-resting" ? { ...t, ...over } : t)) }), { pad: "", page: "treatment.html" });
   assert.equal(render({ visible: false }), "");
   assert.equal(render({}, ""), "");
   assert.throws(() => render({}, "nobody"), /not in testimonials/);
@@ -477,10 +477,10 @@ for (const [name, { key }] of Object.entries(AD_PAGES)) {
 const LANDING = "https://app.masa.life/api/public/campaign-landing";
 // Runs an ad page's script as a page load. The script sees only what is passed
 // in, so reading anything else (cookies, referrer, navigator) throws or is caught here.
-function runAdPage(html, search, { tab = {}, storage, send = () => Promise.resolve() } = {}) {
-  const script = html.match(/<script>([\s\S]*?)<\/script>\s*<!-- \/render:ad-script -->\s*<\/body>/)[1];
-  const links = signupHrefs(html).map((href) => ({ href, getAttribute: () => href, setAttribute(_k, v) { this.href = v; } }));
-  assert.equal(links.length, 2);
+function runAdPage(html, search, { tab = {}, storage, send = () => Promise.resolve(), hrefs = signupHrefs(html), buttons = 2 } = {}) {
+  const script = html.match(/<script>((?:(?!<script>)[\s\S])*?)<\/script>\s*<!-- \/render:(?:ad|home)-script -->\s*<\/body>/)[1];
+  const links = hrefs.map((href) => ({ href, getAttribute: () => href, setAttribute(_k, v) { this.href = v; } }));
+  assert.equal(links.length, buttons);
   const sent = [];
   const sessionStorage = storage ?? { getItem: (k) => tab[k] ?? null, setItem: (k, v) => void (tab[k] = v) };
   const fetch = (url, init) => (sent.push({ url, init }), send());
@@ -539,9 +539,9 @@ for (const [name, { key }] of Object.entries(AD_PAGES)) {
   });
 }
 
-test("plain masa.life/start works as the link in start.untagged; /trying has no short form", () => {
+test("plain masa.life/treatment works as the link in treatment.untagged; /trying has no short form", () => {
   // Its own config, so changing the campaign in site.config.json, or taking it out, needs no edit here.
-  const render = (untagged) => renderPage(page("start.html"), withCfg({ start: { ...cfg.start, untagged } }), "start.html");
+  const render = (untagged) => renderPage(page("treatment.html"), withCfg({ treatment: { ...cfg.treatment, untagged } }), "treatment.html");
   const html = render({ source: "instagram", campaign: "test-1" });
   const long = runAdPage(html, "?utm_source=instagram&utm_medium=paid&utm_campaign=test-1");
   assert.equal(long.sent.length, 1);
@@ -562,16 +562,51 @@ test("plain masa.life/start works as the link in start.untagged; /trying has no 
   for (const bad of [{ source: "ig", campaign: "a" }, { source: "instagram" }, { source: "instagram", campaign: null }, ...["reel_retest", "ivf-1", "pregnancy", 'a"</script>'].map((campaign) => ({ source: "instagram", campaign }))]) {
     assert.throws(() => render(bad), /untagged needs/, String(bad.campaign));
   }
-  assert.equal(page("privacy.html").includes("<p>If you open masa.life/start without a tag, we count the visit with one of our Instagram posts.</p>"), cfg.start.untagged?.source === "instagram");
+  assert.equal(page("privacy.html").includes("<p>If you open masa.life/treatment, or our old link masa.life/start, without a tag, we count the visit with one of our Instagram posts.</p>"), cfg.treatment.untagged?.source === "instagram");
 });
 
-test("only the ad pages send anything, and the privacy notice says what", () => {
-  for (const name of ["index.html", "accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
+// Bella, 28 Dec 2026: masa.life/ig is the bio link, /start goes to /treatment.
+test("masa.life/ig opens the main page tagged instagram / bio, and /start opens /treatment", () => {
+  const rules = page("_redirects").split("\n").filter((l) => l && !l.startsWith("#")).map((l) => l.split(/\s+/));
+  const bio = "/?utm_source=instagram&utm_medium=social&utm_campaign=bio";
+  assert.deepEqual(rules, [["/ig", bio, "302"], ["/ig/", bio, "302"], ["/start", "/treatment", "302"], ["/start/", "/treatment", "302"]]);
+});
+
+test("the main page counts a tagged visit once and tags its sign-up buttons; an untagged one it leaves alone", () => {
+  const html = page("index.html");
+  const signup = "https://app.masa.life/login?mode=signup";
+  const selector = `a[href="${signup}"]`;
+  assert.ok(html.includes(`document.querySelectorAll(${JSON.stringify(selector)})`));
+  const hrefs = [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1]).filter((h) => h === signup);
+  const run = (search, tab = {}) => runAdPage(html, search, { tab, hrefs, buttons: 4 });
+  const first = run("?utm_source=instagram&utm_medium=social&utm_campaign=bio");
+  assert.equal(first.href, `${signup}&utm_source=instagram&utm_campaign=bio`);
+  assert.deepEqual(first.sent.map((s) => [s.url, s.init.credentials, s.init.body]), [[LANDING, "omit", '{"source":"instagram","campaign":"bio"}']]);
+  assert.equal(run("?utm_source=instagram&utm_campaign=bio", first.tab).sent.length, 0);
+  for (const search of ["", "?fbclid=abc", "?utm_source=instagram"]) {
+    const { href, sent, tab } = run(search);
+    assert.deepEqual([href, sent, tab], [signup, [], {}], search);
+  }
+});
+
+test("a menu link lands below the sticky header, not under it", () => {
+  assert.match(page("index.html"), /html \{ scroll-behavior: smooth; scroll-padding-top: 72px;/);
+});
+
+test("the privacy notice names Cloudflare's security cookie and how long it lasts", () => {
+  const privacy = page("privacy.html");
+  assert.ok(privacy.includes("sets no cookies of its own. The one cookie you may get here is a security cookie from Cloudflare, described under Hosting."));
+  assert.ok(privacy.includes("sets a security cookie, named cf_clearance, when it does. The cookie can stay in your browser for up to a year."));
+  assert.doesNotMatch(privacy, /short-lived/);
+});
+
+test("only the ad pages and the main page send anything, and the privacy notice says what", () => {
+  for (const name of ["accessibility.html", "privacy.html", "reading.html", "press.html", "support.html"]) {
     assert.doesNotMatch(page(name), /campaign-landing|\bfetch\(|sendBeacon|XMLHttpRequest/, name);
   }
   const privacy = page("privacy.html");
   assert.ok(privacy.includes("runs no third-party analytics, advertising, tracking pixels or social-media trackers"));
-  assert.ok(privacy.includes("<h2>Counting visits from our posts</h2>\n      <p>Some links we post ourselves, for example on Instagram, open masa.life/start or masa.life/trying with a short tag naming the post. When the page opens, it sends that tag to the Masa app once, and we add one to a daily total for that post. We do not save your IP address, your device or anything else about you with the total, and we do not tell the platform where you saw the post. Your browser remembers that the visit was counted only until you close the tab.</p>"));
+  assert.ok(privacy.includes("<h2>Counting visits from our posts</h2>\n      <p>Some links we post ourselves, for example on Instagram, open masa.life, masa.life/treatment or masa.life/trying with a short tag naming the post or link. masa.life/ig, the link in our Instagram bio, opens the main page with such a tag. When the page opens, it sends that tag to the Masa app once, and we add one to a daily total for that post or link. We do not save your IP address, your device or anything else about you with the total, and we do not tell the platform where you saw the post. Your browser remembers that the visit was counted only until you close the tab.</p>"));
 });
 
 for (const [name, { key, campaign }] of Object.entries(AD_PAGES)) {
@@ -608,15 +643,15 @@ for (const [name, { key, campaign }] of Object.entries(AD_PAGES)) {
 
 test("an ad page shows a screen only when its image is there, with alt text and a size", () => {
   const root = mkdtempSync(join(tmpdir(), "masa-start-"));
-  mkdirSync(join(root, "assets", "start"), { recursive: true });
-  writeFileSync(join(root, "assets", "start", "meds.png"), "png");
-  const render = (screens) => BLOCKS["start-screens"].render(withCfg({ start: { screens } }), { pad: "", page: "start.html", root });
+  mkdirSync(join(root, "assets", "treatment"), { recursive: true });
+  writeFileSync(join(root, "assets", "treatment", "meds.png"), "png");
+  const render = (screens) => BLOCKS["start-screens"].render(withCfg({ treatment: { screens } }), { pad: "", page: "treatment.html", root });
   const meds = { file: "meds.png", caption: "Every med", alt: "Medications", width: 780, height: 1695 };
   assert.equal(render([{ ...meds, file: "" }]), "");
-  assert.match(render([meds, { ...meds, file: "", caption: "Later" }]), /<img src="\/assets\/start\/meds\.png" alt="Medications" width="780" height="1695"[\s\S]*<figcaption>Every med</);
+  assert.match(render([meds, { ...meds, file: "", caption: "Later" }]), /<img src="\/assets\/treatment\/meds\.png" alt="Medications" width="780" height="1695"[\s\S]*<figcaption>Every med</);
   assert.doesNotMatch(render([meds, { ...meds, file: "", caption: "Later" }]), /Later/);
   assert.throws(() => render([{ ...meds, file: "gone.png" }]), /is missing/);
-  assert.match(render([{ ...meds, file: "start/meds.png" }]), /src="\/assets\/start\/meds\.png"/);
+  assert.match(render([{ ...meds, file: "treatment/meds.png" }]), /src="\/assets\/treatment\/meds\.png"/);
   assert.throws(() => render([{ ...meds, file: "home/meds.png" }]), /assets\/home\/meds\.png .*is missing/);
   for (const key of ["caption", "alt", "width", "height"]) assert.throws(() => render([{ ...meds, [key]: undefined }]), /needs caption, alt/, key);
 });

@@ -10,7 +10,7 @@
       "site_nav",
       "site_qr",
       "site_press",
-      "start_page",
+      "treatment_page",
       "trying_page"
     ],
     "offSiteCampaigns": [
@@ -128,7 +128,7 @@
       }
     ]
   },
-  "start": {
+  "treatment": {
     "untagged": {
       "source": "instagram",
       "campaign": "reel-retest"
@@ -136,7 +136,7 @@
     "quote": "marie-resting",
     "screens": [
       {
-        "file": "this-cycle.webp",
+        "file": "start/this-cycle.webp",
         "caption": "Your record of each cycle, in one place.",
         "alt": "Masa’s This cycle screen for an IVF cycle on day 7: the steps from stimulation to the wait, the next monitoring scan, and follicle counts charted for each scan.",
         "width": 780,
@@ -157,7 +157,7 @@
         "height": 1693
       },
       {
-        "file": "journal.webp",
+        "file": "start/journal.webp",
         "caption": "Your words stay yours.",
         "alt": "Masa’s journal: dated entries from an IVF cycle, each with a feeling beside the date.",
         "width": 780,
