@@ -108,7 +108,7 @@ test("the hero is headline, sub-line, button, two promises and the iPhone line; 
     "No ads, ever · Your data is never sold",
     `On iPhone ${cfg.iosLaunchDate}. Start on the web today, and your account comes with you.`,
   ].join(" "));
-  assert.match(html, /<h2>Founder’s story<\/h2>\s*<p class="story-about">Founded from lived experience\. Built by our team, with care\.<\/p>/);
+  assert.match(html, /<h2>A letter from Bella<\/h2>\s*<p class="story-about">Founded from lived experience\. Built by our team, with care\.<\/p>/);
   assert.ok(cfg.faq[0].q === "Is Masa free?" && cfg.faq[0].a.startsWith("Yes. Cycle tracking free for good. IVF and later pregnancy tools in Pro. "));
 });
 
