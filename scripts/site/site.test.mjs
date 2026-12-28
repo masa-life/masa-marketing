@@ -97,9 +97,17 @@ test("the hero sub-line says what Masa does, and loss stays lower on the page", 
 
 test("the hero is headline, sub-line, button, two promises and the iPhone line; the rest is lower down", () => {
   const html = page("index.html");
-  const hero = html.slice(html.indexOf('<div id="top"'), html.indexOf("<figure", html.indexOf('<div id="top"')));
-  assert.match(hero, /<p class="trust"><span>No ads, ever ·<\/span> <span>Your data is never sold<\/span><\/p>\s*<!-- render:ios-coming -->/);
-  assert.equal(hero.match(/<p[ >]/g).length, 3, "sub-line, trust line, iPhone line");
+  // Everything a visitor reads there, whole, so a line added in any tag fails.
+  const hero = html.slice(html.indexOf('<div class="hero-copy">'), html.indexOf("Not a screenshot"));
+  const text = hero.replace(/<!--[\s\S]*?(-->|$)/g, "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  assert.equal(text, [
+    "One place for your cycles, fertility care, pregnancy and the seasons after. It stays with you when plans change.",
+    "Track cycles, meds, scans, labs and appointments in one calm place, alongside how you actually feel.",
+    "Start free",
+    "See the app →", // wider screens only
+    "No ads, ever · Your data is never sold",
+    `On iPhone ${cfg.iosLaunchDate}. Start on the web today, and your account comes with you.`,
+  ].join(" "));
   assert.match(html, /<h2>Founder’s story<\/h2>\s*<p class="story-about">Founded from lived experience\. Built by our team, with care\.<\/p>/);
   assert.ok(cfg.faq[0].q === "Is Masa free?" && cfg.faq[0].a.startsWith("Yes. Cycle tracking free for good. IVF and later pregnancy tools in Pro. "));
 });
