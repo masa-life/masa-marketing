@@ -38,7 +38,8 @@ the sitemap. If the host ever changes, they all change together.
   returns 200 with no `noindex`.
 - `support.html` — the support page, served at `masa.life/support`: the App Store Connect Support
   URL. Members are sent to Help in the app; its two addresses come from `site.config.json`.
-- `start.html` — the page ads, flyers and campaign links open, served at `masa.life/start`. One
+- `start.html` — the page ads, flyers and campaign links open, served at `masa.life/start`. Since
+  28 Dec 2026 its headline and first lines speak to women in IVF. One
   button: web sign-up, or the App Store badge on iPhone once `IOS_LIVE` is on. It is `noindex`, not in the sitemap, and no page links to it; keep it that
   way. Its script copies `utm_source` and `utm_campaign`, and nothing else, onto the sign-up link,
   then posts the same two to the app once per tab (`https://app.masa.life/api/public/campaign-landing`),
