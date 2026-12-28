@@ -58,9 +58,10 @@ the sitemap. If the host ever changes, they all change together.
   screens are listed, with alt text and size, in `start.screens`: a plain file name is in
   `assets/start/`, one with a folder (`home/meds.webp`) reuses another page's image, and one with no
   file is left out. The member quote is the opening (`short`) of the `testimonials` entry named in
-  `start.quote`; hiding that entry takes it off this page and the homepage.
-- `trying.html` — the ad page for women trying to conceive, served at `masa.life/trying`. It is /start
-  for one audience: same button, campaign tags, count, `IOS_LIVE` switch and rules (`noindex`, linked
+  `start.quote`; this page signs it
+  with the name alone, without the stage the homepage shows, and hiding that entry takes it off both.
+- `trying.html` — the ad page for women trying to conceive, served at `masa.life/trying`. It is built
+  from /start: same button, campaign tags, count, `IOS_LIVE` switch and rules (`noindex`, linked
   from nowhere). Both pages take their styles, header, footer and script from
   `scripts/site/blocks/adPage.mjs`, and each page's own copy is in its HTML file. Its screens go in
   `assets/trying/` and are listed in `trying.screens`; no IVF, scan or loss screen belongs there. An ad
