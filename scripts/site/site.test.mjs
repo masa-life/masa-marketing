@@ -91,8 +91,17 @@ test("the share image's headline and alt text match the hero headline", () => {
 test("the hero sub-line says what Masa does, and loss stays lower on the page", () => {
   const index = page("index.html");
   const sub = index.match(/<p class="hero-sub">([^<]*)<\/p>/)[1];
-  assert.equal(sub, "Track cycles, meds, scans and appointments in one calm place. Your history stays with you through every stage.");
+  assert.equal(sub, "Track cycles, meds, scans, labs and appointments in one calm place, alongside how you actually feel.");
   assert.ok(index.indexOf("<h3>Calm when a pregnancy ends.</h3>") > index.indexOf('id="screens"'));
+});
+
+test("the hero is headline, sub-line, button, two promises and the iPhone line; the rest is lower down", () => {
+  const html = page("index.html");
+  const hero = html.slice(html.indexOf('<div id="top"'), html.indexOf("<figure", html.indexOf('<div id="top"')));
+  assert.match(hero, /<p class="trust"><span>No ads, ever ·<\/span> <span>Your data is never sold<\/span><\/p>\s*<!-- render:ios-coming -->/);
+  assert.equal(hero.match(/<p[ >]/g).length, 3, "sub-line, trust line, iPhone line");
+  assert.match(html, /<h2>Founder’s story<\/h2>\s*<p class="story-about">Founded from lived experience\. Built by our team, with care\.<\/p>/);
+  assert.ok(cfg.faq[0].q === "Is Masa free?" && cfg.faq[0].a.startsWith("Yes. Cycle tracking free for good. IVF and later pregnancy tools in Pro. "));
 });
 
 // masa-app's voice guide bans the word; the page says "calm".
