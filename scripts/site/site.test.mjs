@@ -518,22 +518,30 @@ for (const [name, { key }] of Object.entries(AD_PAGES)) {
   });
 }
 
-test("plain masa.life/start works as the long Instagram link; /trying has no short form", () => {
-  const html = page("start.html");
-  const long = runAdPage(html, "?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest");
-  assert.match(page("README.md"), /masa\.life\/start\?utm_source=instagram&utm_medium=paid&utm_campaign=reel-retest/);
-  for (const search of ["", "?fbclid=abc", "?igsh=x&notutm_source=y"]) {
-    assert.deepEqual(runAdPage(html, search), long, search);
-  }
+test("plain masa.life/start works as the link in start.untagged; /trying has no short form", () => {
+  // Its own config, so changing the campaign in site.config.json, or taking it out, needs no edit here.
+  const render = (untagged) => renderPage(page("start.html"), withCfg({ start: { ...cfg.start, untagged } }), "start.html");
+  const html = render({ source: "instagram", campaign: "test-1" });
+  const long = runAdPage(html, "?utm_source=instagram&utm_medium=paid&utm_campaign=test-1");
+  assert.equal(long.sent.length, 1);
+  for (const search of ["", "?fbclid=abc", "?igsh=x&notutm_source=y"]) assert.deepEqual(runAdPage(html, search), long, search);
   assert.deepEqual(runAdPage(html, "", { tab: long.tab }).sent, [], "still once per tab");
-  const own = runAdPage(html, "?utm_source=other&utm_campaign=flyer-1");
-  assert.match(own.href, /&utm_source=other&utm_campaign=flyer-1$/);
-  assert.equal(own.sent[0].init.body, '{"source":"other","campaign":"flyer-1"}');
-  assert.equal(cfg.trying.untagged, undefined);
-  for (const untagged of [{ source: "ig", campaign: "a" }, { source: "instagram", campaign: "reel_retest" }, { source: "instagram", campaign: 'a"</script>' }]) {
-    assert.throws(() => BLOCKS["ad-script"].render(withCfg({ start: { ...cfg.start, untagged } }), { pad: "", page: "start.html" }), /untagged needs/);
+  // Any tag of the link's own, however it is written, keeps the default out.
+  for (const search of ["?utm_source=other&utm_campaign=flyer-1", "?utm%5Fsource=other&utm%5Fcampaign=flyer-1"]) {
+    const own = runAdPage(html, search);
+    assert.match(own.href, /&utm_source=other&utm_campaign=flyer-1$/, search);
+    assert.equal(own.sent[0].init.body, '{"source":"other","campaign":"flyer-1"}');
   }
-  assert.ok(page("privacy.html").includes("<p>If you open masa.life/start without a tag, we count the visit with one of our Instagram posts.</p>"));
+  for (const search of ["?utm_source=instagram", "?utm_medium=paid", "?UTM_SOURCE=other&UTM_CAMPAIGN=flyer-1"]) {
+    const { sent, href } = runAdPage(html, search);
+    assert.deepEqual([sent, href], [[], "https://app.masa.life/login?mode=signup"], search);
+  }
+  assert.deepEqual(runAdPage(render(undefined), "").sent, []);
+  assert.equal(cfg.trying.untagged, undefined);
+  for (const bad of [{ source: "ig", campaign: "a" }, { source: "instagram" }, { source: "instagram", campaign: null }, ...["reel_retest", "ivf-1", "pregnancy", 'a"</script>'].map((campaign) => ({ source: "instagram", campaign }))]) {
+    assert.throws(() => render(bad), /untagged needs/, String(bad.campaign));
+  }
+  assert.equal(page("privacy.html").includes("<p>If you open masa.life/start without a tag, we count the visit with one of our Instagram posts.</p>"), cfg.start.untagged?.source === "instagram");
 });
 
 test("only the ad pages send anything, and the privacy notice says what", () => {

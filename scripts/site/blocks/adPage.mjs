@@ -130,9 +130,9 @@ const FOOTER = `<footer>
 // the link's short form. A link with any tag of its own is left as it is.
 const script = (untagged) => `<!--
   Passes the ad's utm_source and utm_campaign, and nothing else, on to
-  sign-up, for the app to count as daily totals. If either is missing, or
-  with JavaScript off, the link stays plain sign-up. The app decides which
-  names it accepts.${untagged ? `
+  sign-up, for the app to count as daily totals. If the address has only one
+  of them, or with JavaScript off, the link stays plain sign-up. The app
+  decides which names it accepts.${untagged ? `
 
   A visit with no utm_ tag at all counts as the ${untagged.source} link
   "${untagged.campaign}": the bare address is that link's short form.` : ""}
@@ -149,7 +149,9 @@ const script = (untagged) => `<!--
     var here = new URLSearchParams(location.search);
     var source = here.get("utm_source");
     var campaign = here.get("utm_campaign");
-${untagged ? `    if (!/[?&]utm_/i.test(location.search)) {
+${untagged ? `    var tagged = false;
+    here.forEach(function (_value, name) { if (/^utm_/i.test(name)) tagged = true; });
+    if (!tagged) {
       source = ${JSON.stringify(untagged.source)};
       campaign = ${JSON.stringify(untagged.campaign)};
     }
@@ -180,13 +182,17 @@ export const adFooter = block(FOOTER);
 
 // The app drops any other name without saying so (masa-app src/lib/campaignLink.ts).
 const SOURCES = ["instagram", "tiktok", "facebook", "x", "email", "other"];
+const CAMPAIGN = /^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$/;
+const HEALTH = /(^|-)(loss|ivf|ttc|pregnancy|postpartum|miscarriage|fertility)(-|$)/;
+const countable = ({ source, campaign }) =>
+  SOURCES.includes(source) && typeof campaign === "string" && CAMPAIGN.test(campaign) && !HEALTH.test(campaign);
 
 export const adScript = {
   render(cfg, { pad, page }) {
     const { key } = AD_PAGES[page];
     const untagged = cfg[key].untagged;
-    if (untagged && !(SOURCES.includes(untagged.source) && /^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$/.test(untagged.campaign))) {
-      throw new Error(`site.config.json ${key}.untagged needs a source the app counts and a campaign of lowercase letters, numbers and hyphens`);
+    if (untagged && !countable(untagged)) {
+      throw new Error(`site.config.json ${key}.untagged needs a source the app counts and a campaign of lowercase letters, numbers and hyphens, with no health topic`);
     }
     return indent(script(untagged), pad);
   },
